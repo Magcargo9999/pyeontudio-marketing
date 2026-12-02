@@ -162,10 +162,14 @@ games/
 - [ ] 간체 중국어도 낼지 — 번체만 내면 간체 이용자 비추천 위험(간체 리뷰 비중 8.4%, `research/localization.md`)
 - [ ] 웹판 범위(몇 지옥까지 무료로 둘지) — 스팀판을 살 이유와 웹 포털(Poki·CrazyGames·itch) 등록 여부가 여기에 달림 (`research/wishlist-basics.md` 끝 절)
 - [ ] 2027년 국내 지원사업: 데브캠프(2~3월), BIC(4월 접수 → BIGEM), 인디크래프트(4월) — `press-events.md` 4절
+- [ ] **2027-02 중순(예상)** INDIE Live Expo 봄 회차 무료 응모(15초 플레이 영상 + 30초 트레일러, 한·일·중·영 방송) — 영상은 Claude가 준비 (`press-events.md` 1절)
+- [ ] **2027-04 초(예상)** EAIGC(동아시아 인디 스팀 행사, 8월) 개발자 신청 — 상점 페이지 있는 미출시작 가능
+- [ ] 스팀 태그 앞 5개 — 제안: Bullet Heaven · Action Roguelike · Pixel Graphics · **Villain Protagonist**(Bullet Heaven 중 6개뿐인 빈 칸) · Dark Fantasy (`core/templates/steam_page_checklist.md` 3-2)
+- [ ] Buffer 발행 시간 조정(지금 기본값, 오전 위주) — 제안: 영상은 저녁 7~9시, 2주 뒤 인사이트로 재조정. 계정 설정이라 승인 필요 (`games/hell-survive/channels.md`)
 
 **사용자 (스킬 제작 전 필요)**
 - [ ] 영상 레퍼런스 링크 → 시안 A/B/C/D 확정
-- [ ] 글쓰기 스킬 질문 5개 답변(`core/skills/skill-design-brief.md` 3장) + 읽힐 웹소설 선택(`research/webnovel-craft.md` 4장)
+- [ ] 글쓰기 스킬 질문 답변 — 필수 5 + 선택 3, 답 없으면 쓸 기본값도 적어 둠(`core/skills/skill-design-brief.md` 3장)
 - [ ] 빈 Google 시트 링크 → 기록표 생성
 - [ ] 결정: 추적용 단축 링크 서비스 가입 / X 프리미엄(스팀 페이지 시점) / 틱톡 계정
 - [ ] 확인: 도트·게임 속 문장·음악 중 AI로 만든 것이 있는지(스팀 AI 고지용)
@@ -179,4 +183,5 @@ games/
 - [x] 스팀 상점 준비표(`core/templates/steam_page_checklist.md`)
 - [x] 방송·영상 가이드라인 틀, 프레스킷 틀 (`core/templates/`, 문구는 스킬 승인 후)
 - [x] 크리에이터·방송인 공개 업무 메일 10곳 수집(나머지는 유튜브 버튼 — 사용자 확인) (`games/hell-survive/creators.md` 끝)
-- [ ] 글쓰기 스킬 정의서(사용자 답변 후)
+- [x] 조사 3회차(저녁): 주간 입력 도구, 스팀 태그 실측, 디시 AI 갤·뱀서 갤, 펨코 1인 개발 포텐 사례, 루리웹 개발 게시판, EAIGC·INDIE Live Expo·KOCCA 제작지원 조건, 유튜브 1인 개발 영상 반응, 트레일러 초안 도구(concat.py)
+- [ ] 글쓰기 스킬 정의서(사용자 답변 후 — 질문지 최종본은 `core/skills/skill-design-brief.md` 3장)
