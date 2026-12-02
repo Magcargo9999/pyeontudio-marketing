@@ -84,3 +84,15 @@
 - **크리에이터(방송인) 디스코드 중 인디 개발자에게 열린 곳**을 모은 목록이 itch.io에 있음(16 BIT NIGHTS 작성, `#window-into-development` 같은 개발자 채널). 작성자 경고: 목록 밖 크리에이터 서버는 개발자 글을 스팸으로 보는 곳이 많다.
 - 우리 디스코드 서버는 지금은 만들지 않음(사람이 없는 서버는 역효과). 스팀 페이지·데모 이후 "핵심 유저를 출시일에 모으는" 용도로 검토(`research/cases/game-marketing-cases.md` 11절).
 출처: https://thehiveindex.com/topics/game-design/feature/chat/ · https://thehiveindex.com/communities/game-dev-league/ · https://discord.com/servers/indiegamecloud-943715656250060870 · https://itch.io/post/13441493/view-in-topic
+
+## 대만 바하무트 창작대청(創作大廳) 개발일지 반응 (2026-12-02, '獨立遊戲 開發日誌' 검색 상위)
+| 글 종류 | 예 | 인기(人氣, 조회에 해당) |
+|---|---|---|
+| 1인 개발일지 | 「再睡五分鐘」 개발일지 #02 (2026-11) | 63 |
+| 〃 | 「肉球接龍」 설계 이야기 (2026-07) | 99 |
+| 〃 | Godot 「黃昏戰姬」 일지 Beta3·4 (탑다운 서바이버류 요소) | 505~549 |
+| 〃 | 「拉米：程式與咖啡」 2개월 일지 | 454 |
+| 행사 방문기(개발자 시점) | G-Eight 전시 후기 (FilterGame KO) | 1,212 |
+| 게임 리뷰(달인 작성자) | 횡스크롤 슈팅 리뷰 737, 다른 리뷰 5,032 | 737~5,032 |
+- 읽히는 것: 바하무트 창작대청의 개발일지는 **수십~수백**. 대만에서 닿는 건 개발일지보다 **리뷰 작성자(達人)·행사(EAIGC·G-Eight·TpGS)·GNN 기사**. 게임이 번체를 지원하기 전에는 대만 쪽 직접 글은 효과가 거의 없을 것.
+출처: https://home.gamer.com.tw/search.php?kw=獨立遊戲+開發日誌
