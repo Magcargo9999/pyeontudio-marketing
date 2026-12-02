@@ -142,3 +142,12 @@
 - 스팸함 문제: 자기 도메인 메일 + 발송 인증(SPF·DKIM) 설정이 먼저라는 조언(Fix Gaming Channel 2025-12). 국내 Games Press 팁과 같은 결론(`research/channels/press-events.md` 6절).
 - 메일 구조: 왜 연락했는지 한 줄 → 무엇을 바라는지 → 게임 한 줄 + GIF → 링크. 짧고 개인화(impress.games).
 출처: https://www.steampageanalyzer.com/blog/how-to-get-streamers-to-play-your-game · https://games.gg/news/steam-key-distribution-pricing/ · https://www.abratabia.com/game-marketing/game-influencer-marketing.php · https://itch.io/t/2962062/how-can-i-distinguish-phishing-emails-from-these-types-of-emails · https://www.fixgamingchannel.com/tag/streamer-outreach/ · https://impress.games/blog/how-to-get-content-creators-attention
+
+## 커뮤니티 리뷰어 (영상 채널이 아닌 글 연재자, 2026-12-02)
+| 곳 | 닉 | 하는 것 | 반응 | 메모 |
+|---|---|---|---|---|
+| 펨코 [PC/콘솔 게임] | A.I | '스팀 [국내개발] 장르게임 추천' 연재(바벨탑 편 등), 리뷰글 20개 넘음 | 바벨탑 편 추천 85 | 국산 뱀서류를 다룬 적 있음 → 출시·데모 때 키 제공 후보 (연락은 사용자) |
+| 펨코 [PC/콘솔 게임] | 버니니 | 국산 인디 리뷰(덱랜드) | 추천 146 | 〃 |
+| 펨코 [PC/콘솔 게임] | beigee | 한 해 플레이 게임 짧은 소감 모음 | 추천 86~146 | 반기·연말 정리글 — 출시 뒤 대상 |
+출처: 펨코 통합검색 2026-12-02 (`research/channels/korea-communities.md` 펨코 절)
+
