@@ -56,3 +56,9 @@
 - 토요일: #ScreenshotSaturday 클립(X, 영어) — 진행 화면 GIF·영상
 - 매달 둘째 토요일: #スーパーゲ制デー(X, 일본어)
 - ①입력 때 X에서 지금 도는 개발자 형식 1개 확인 (`research/growth/x-rituals.md`)
+
+## 도구 (2026-12-02)
+- ① 입력: `python3 core/weekly_input.py <게임> --since <지난 회고 날짜> --write`
+- ④ 영상: 홍보 후보(●)를 `content-bank.md` 장면에 연결 → `capture.py --zoom 2`
+- ③ 글 점검: `python3 core/skills/lint.py <게임> <채널> 원고.txt` (오류 0이어야 승인 요청)
+- ⑥ 회고: `core/templates/weekly_report.md`

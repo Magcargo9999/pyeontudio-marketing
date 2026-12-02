@@ -42,6 +42,13 @@ python3 core/capture/assemble.py out/hell-survive/wolf_prey/frames out/hell-surv
 - 소재 목록: `games/<게임>/content-bank.md`
 - 전/후 비교(위·아래): `python3 core/capture/compare.py 위.mp4 아래.mp4 결과.mp4 --top "먹이" --bottom "마왕"`
 
+## 주간 입력
+
+```bash
+python3 core/weekly_input.py hell-survive --since 2026-11-25 --write   # → games/<게임>/weekly/<연-주차>/input.md
+```
+- 게임 저장소 커밋·CHANGELOG에서 그 주 변경점과 홍보 후보(●)를 뽑는다(낱말 추정 — 사람이 확인). 설정은 `games/<게임>/weekly/config.json`.
+
 ## 원고 점검
 
 ```bash
