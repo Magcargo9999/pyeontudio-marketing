@@ -62,7 +62,16 @@ Action Roguelike · Bullet Heaven(탄막 천국) · Bullet Hell · Roguelite · 
 - 게임 소재와 맞는 태그: **Villain Protagonist**(먹이가 마왕이 됨 — 거의 빈 칸), **Demons**, **Mythology**(불교·그리스·이집트 지옥 겹침), **Boss Rush**(보스 러시 모드), **Cute**(초반 작고 귀여운 주인공 — 톤앤매너 문서), Dark Fantasy.
 - 제안(결정은 사용자): 앞 5개 = Bullet Heaven · Action Roguelike · Pixel Graphics · Villain Protagonist · Dark Fantasy, 뒤에 Roguelite · Bullet Hell · Demons · Mythology · Boss Rush · Cute · 2D · Singleplayer.
 - 국산 참고: **스컬(Skul: The Hero Slayer)** 도 'Action Roguelike + Villain Protagonist' 30개 안에 있음(마왕 편 해골이 용사를 치는 설정, 리뷰 9,723개·92% 영어 기준, 11개 언어). 장르는 다르지만 '작은 약자 쪽 주인공이 마왕 편'이라는 소재는 국내 선례가 있다.
-- 같은 칸의 새 경쟁작(최근 출시, 지옥·악마 소재): Send Them to Hell(2026-10-27), ERLIK(2026-11-04), DREADMARCH(2026-05), Letifer(2026-01), 차사(CHASA, 2026-11-26), 악귀를 베라!(Akgwi Slash, 2026-11-07).
+- 같은 칸의 새 경쟁작(최근 출시, 지옥·악마 소재) — 가격(US)·리뷰(2026-12-02):
+  | 게임 | 출시 | 가격 | 리뷰 | 우리와 겹치는 점 |
+  |---|---|---|---|---|
+  | Send Them to Hell | 2026-10-27 | $9.99 | 46개 95% | 제목에 Hell, 악마 사냥, Dark Humor |
+  | ERLIK | 2026-11-04 | — | 41개 97% | 튀르크 신화 지옥, Pixel·Dark Fantasy·Mythology(우리 태그 후보와 거의 같음), 21개 언어 |
+  | DREADMARCH | 2026-05-28 | $4.99 | 24개 79% | Dark Fantasy, 16개 언어 |
+  | Letifer | 2026-01-14 | $4.99 | 74개 79% | 악마, 영어만 |
+  | 차사 CHASA (국산) | 2026-11-26 | $9.99 | 56개 82% | 저승사자(한국 신화), 5개 언어 |
+  | 악귀를 베라! Akgwi Slash (국산) | 2026-11-07 | $7.99 | 20개 100% | 악귀(한국 신화), 5개 언어 |
+  → 2026년 하반기에만 '지옥·악마·신화 + 서바이버류'가 6개. 우리 구별점은 **'우리가 악마(마왕)가 된다'(Villain Protagonist)와 먹이→마왕 진화**이지 '지옥' 자체가 아님.
 출처: https://store.steampowered.com/tagdata/populartags/english · 각 게임 상점 페이지 · https://store.steampowered.com/search/?tags=723991,11333 (태그 id: Bullet Heaven 723991, Villain Protagonist 11333, Demons 9541, Mythology 16094, Boss Rush 11095)
 
 ## 4. 영상
