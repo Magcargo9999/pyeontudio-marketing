@@ -92,3 +92,12 @@ Action Roguelike · Bullet Heaven(탄막 천국) · Bullet Hell · Roguelite · 
 - 국산 3종(차사·악귀를 베라!·슬롯바운드)도 헤더 로고는 **영어**.
 - 가장 단순한 Brotato(회색 바탕 + 캐릭터 하나 + 로고)도 작은 크기에서 가장 또렷함 → 작은 캡슐(462×174)에서 읽히는지가 기준.
 - 우리 쪽 메모: 게임 저장소에 키아트·로고 도구(`tools/steam_keyart.py`, `tools/steam_logo.py`)가 이미 있음. 먹이(새끼 늑대) → 마왕 대비를 한 장에 담는 구도가 정체성과 맞음 — 그림 결정은 사용자.
+
+## 7. 페이지 공개 뒤 스팀 안에서 할 일 (2026-12-02 확인)
+- **출시 최소 2주 전에는 Coming Soon 페이지가 떠 있어야 함**(신규 제품 규칙). 우리 계획(1월 공개 → 여름 출시)은 문제없음.
+- **개인 캘린더(Personal Calendar)** 노출은 '정확한 출시일'이 적힌 Coming Soon 페이지만 대상 → 출시일을 정하면 '2027 3분기' 같은 표기보다 정확한 날짜로 바꾸는 시점을 계획.
+- **소식(이벤트·공지) 글**: 상점 페이지엔 최근 공지 2개가 보이고, 홈 '새 소식'엔 1~2개만 보이게 두라는 Valve 권고(오래된 글이 쌓이면 무시당함). 팔로워·보유자가 봄 → 개발 진행·새 그림을 정기적으로. 그림은 `core/capture/event_cover.py`.
+- **데모를 내도 위시리스트·팔로워에게 알림이 가지 않음** → 데모 공개 날 스팀 소식 글 + 모든 채널 공지를 따로 해야 함(How To Market A Game).
+- 태그는 몇 주 단위로 바꿔 보고 방문·위시리스트 변화를 본다(태그 정리 뒤 하루 방문 400 → 1,000 사례, gamedeveloper 기고 — 오래된 1개 사례).
+- 경쟁작 위시리스트 어림: 출시 전 게임의 위시리스트 ≈ 스팀 커뮤니티 팔로워 × 4~6 (gamedeveloper 기고, 오래된 경험칙 — 참고만).
+출처: https://partner.steamgames.com/doc/store/coming_soon · https://partner.steamgames.com/doc/marketing/visibility/personalcalendar · https://partner.steamgames.com/doc/marketing/event_tools/visibility · https://partner.steamgames.com/doc//marketing/event_tools · https://howtomarketagame.com/?p=2985 · https://gamedeveloper.com/business/marketing-an-upcoming-steam-game
