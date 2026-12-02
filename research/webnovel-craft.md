@@ -59,6 +59,13 @@
 - 검색 "最弱 魔物 転生"·"魔物 進化 魔王"·"モンスター転生" 평점순 상위 제목에서 반복되는 말(단어만 기록): 最弱 · 最強 · 進化 · 成り上がり · 魔王道 · 転生したら〇〇でした · 〜から始まる · 喰って奪って · 寿命/조건(진화 못 하면 죽는다) · 立身伝.
   - 구조: **[본제] ～[부제: 처지 → 결과를 길게 설명]～** 가 표준. 숫자·조건이 들어가면 강함(예: "수명 30일, 진화 못 하면 죽는" 류).
 - 월간 종합은 지금 악역영애·파혼물(여성향)이 휩쓰는 중 → 우리와 겹치는 건 남성향 판타지 하위 장르(마물 전생). 유행이 아니라 **오래 버틴 장르**라는 점이 강점.
+- 첫 회 계측 (2026-12-02, なろう 원문 공개분):
+  | 작품 | 회차 | 글자 | 줄 | 짧은 줄(15자 이하) | 대사 | 메모 |
+  |---|---|---|---|---|---|---|
+  | 蜘蛛ですが、なにか？ | 1화 プロローグ | 약 2,150 | 118 | 46% | 0% | 1인칭 혼잣말만 |
+  | 〃 | 2화 | 약 2,250 | 114 | 45% | 0% | **회차 제목이 반전 한 줄**("아무래도 나는 몬스터인 듯") |
+  | 転生したらスライムだった件 | 1화 | 약 3,300 | 108 | 15% | 19% | 죽음 → 전생을 길게 설명 |
+  - 최약 마물 쪽(蜘蛛)은 한국 인외 진화물과 리듬이 같다: 대사 0, 짧은 줄 절반. 일본어는 한 글자 정보량이 커서 글자 수 비교는 언어 사이에선 의미 없음.
 - 일본 쪽 홍보문 후보 단어(스킬 승인 전 메모): 「最弱の獲物」「喰らって進化」「魔王まで」. 제목 번역은 사용자 결정 사항.
 
 **대만(번체)**
@@ -66,7 +73,7 @@
 - 홍보 문구에 반복되는 말: 最弱魔物 · 轉生 · 進化 · 魔物大王 · 出頭天(밑바닥에서 성공) · 外掛技能(치트 스킬) · 最強.
 - 비슷한 소재 게임 『異世界的魔王大人』(거미·슬라임을 알에서 키워 마왕으로)에 대한 바하무트 GNN投稿 리뷰(조회 4,819): "소재는 웃기지만 경쟁작과 차이가 작다"는 평 → **소재만으로는 안 되고, 플레이가 다르다는 걸 보여야** 한다.
 
-출처(2026-12-02 확인): https://yomou.syosetu.com/rank/list/type/total_total/ · https://yomou.syosetu.com/search.php?word=%E6%9C%80%E5%BC%B1+%E9%AD%94%E7%89%A9+%E8%BB%A2%E7%94%9F&order=hyoka · https://yomou.syosetu.com/rank/list/type/monthly_total/ · https://readmoo.com/installment/1305 · https://www.eslite.com/exhibitions/CU202606-00035 · https://home.gamer.com.tw/artwork.php?sn=6006536
+출처(2026-12-02 확인): https://ncode.syosetu.com/n7975cr/1/ · https://ncode.syosetu.com/n7975cr/2/ · https://ncode.syosetu.com/n6316bn/1/ · https://yomou.syosetu.com/rank/list/type/total_total/ · https://yomou.syosetu.com/search.php?word=%E6%9C%80%E5%BC%B1+%E9%AD%94%E7%89%A9+%E8%BB%A2%E7%94%9F&order=hyoka · https://yomou.syosetu.com/rank/list/type/monthly_total/ · https://readmoo.com/installment/1305 · https://www.eslite.com/exhibitions/CU202606-00035 · https://home.gamer.com.tw/artwork.php?sn=6006536
 
 ## 한국 — '인외 진화물'이 우리 게임과 같은 장르 (노벨피아, 2026-12-02)
 검색 "진화"(112개 작품, 조회순)와 "마왕"(1,233개) 상위. 성인 작품은 기록에서 뺐다. 문장은 옮기지 않고 제목 구조와 계측만 적는다.
