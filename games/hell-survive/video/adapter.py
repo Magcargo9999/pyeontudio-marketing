@@ -81,6 +81,16 @@ SCENES = {
     },
 }
 
+# 캐릭터별 대군 장면: '<캐릭터>_horde' (Lv22, 9분 20초 시점, 적 200). 캐릭터 id는 게임 tools/ 의 startGame 인자에서 확인
+# wolf=늑대 snail=달팽이 archer=궁수(지옥엘프) chimera=키메라 lizard=리자드 octo=문어 마법사 gun=악마 총잡이 fish=마계 물고기 ghost=구슬 유령 twins=사슬 악마(화면 하단 특수 스킬 이름으로 확인)
+_CHAR_RT = {'snail': 2, 'chimera': 2}
+for _c in ['snail', 'archer', 'chimera', 'lizard', 'octo', 'gun', 'fish', 'ghost', 'twins']:
+    SCENES[_c + '_horde'] = {
+        'setup': "()=>{const G=__G;G.SAVE.chars['%s']=true;G.startGame('%s');window.__rt=%d;__lv(22);G.setT(560);for(let i=0;i<200;i++)G.spawnEnemy();}" % (_c, _c, _CHAR_RT.get(_c, 1)),
+        'step': _FIELD_STEP,
+        'events': {0: _GATHER, 45: _GATHER},
+    }
+
 # ---------------- 소리 ----------------
 # 이 게임의 소리는 파일이 아니라 WebAudio 합성이다(효과음·배경음 모두).
 # 'webaudio' = core/capture/webaudio_tape.js 가 AudioContext를 기록용으로 바꿔 소리를 녹음하고,
