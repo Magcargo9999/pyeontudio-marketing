@@ -82,7 +82,7 @@ SCENES = {
 }
 
 # 캐릭터별 대군 장면: '<캐릭터>_horde' (Lv22, 9분 20초 시점, 적 200). 캐릭터 id는 게임 tools/ 의 startGame 인자에서 확인
-# wolf=늑대 snail=달팽이 archer=궁수(지옥엘프) chimera=키메라 lizard=리자드 octo=문어 마법사 gun=악마 총잡이 fish=마계 물고기 ghost=구슬 유령 twins=사슬 악마(화면 하단 특수 스킬 이름으로 확인)
+# wolf=늑대 snail=달팽이 archer=궁수(지옥엘프) chimera=키메라 lizard=리자드 octo=문어 마법사 gun=악마 총잡이 fish=마계 물고기 ghost=구슬 유령 twins=사슬 악마(게임 소스 확인 — 자동 공격 없이 움직여야 피해가 나는 캐릭터)
 _CHAR_RT = {'snail': 2, 'chimera': 2}
 for _c in ['snail', 'archer', 'chimera', 'lizard', 'octo', 'gun', 'fish', 'ghost', 'twins']:
     SCENES[_c + '_horde'] = {
