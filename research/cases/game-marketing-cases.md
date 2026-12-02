@@ -1,0 +1,76 @@
+# 게임 마케팅 사례 (인디·중소·대형·크리에이터, 성공·실패 모두)
+
+확인일 2026-12-02. 수치는 대부분 **개발자 자기 보고**이고 2차 자료(How To Market A Game = HTMAG, Game Developer 블로그)를 거친 것이다. 연도는 2021~2026을 고르게 넣었고, 성공담만 모이지 않게 반례를 같은 비중으로 적었다.
+
+## 0. 시장 바탕
+- 2026년 1~10월 스팀 출시작 22,985편(이미 2025년 전체 초과), 그중 55.1%가 리뷰 10개 미만 → 발견이 가장 큰 문제(KOCCA 글로벌 이슈 2026 9·10월호, 이정엽 BIC 심사위원장 기고).
+- 100여 개 게임 위시리스트 출처 조사에서 효과 순서: ① 페스티벌 ② 틱톡(맞는 장르일 때) ③ 스트리머(Zukowski, HTMAG). → **SNS는 3개 축 중 하나일 뿐**이라는 기존 설계서 판단과 같다.
+- 스팀 위시리스트 이메일: 데모 출시 후 2주 안에 위시리스트한 사람에게 메일을 보내는 기능이 있는데 개발자 3분의 1이 모른다(Zukowski, Unity 한국 블로그 인용).
+
+## 1. 우리 장르(서바이버류 = Bullet Heaven) 사례
+
+| 게임 | 규모·연도 | 무엇이 통했나 | 숫자 | 출처 |
+|---|---|---|---|---|
+| Vampire Survivors | 1인, 2021-12 얼리액세스 | itch.io에선 거의 반응 없음 → 스팀 얼리액세스 후 2022-01 유튜버들이 발견하며 폭발. 일본 유튜버·VTuber(홀로라이브 Gawr Gura 등)가 크게 기여. Game Pass 입점도 입소문에 결정적(Xbox 인터뷰: 스크린샷만으론 끌리지 않는 게임이라 직접 해 보게 하는 게 중요) | 12월 하루 한 자리 동접 → 1월 말 2만+ | Wikipedia, GamesRadar, Dread Central, Xbox Wire |
+| 20 Minutes Till Dawn | 1인, 2022 | 데모 달린 상점 페이지 → r/playmygame·itch 피드백 → **무료 프롤로그(프롤로그는 New & Trending에 오를 수 있음, 데모는 못 오름)** → 스팀 장르 축제 → 스트리머(Splattercat 한 편에 위시리스트 약 2,700) | 출시 시 위시리스트 143,196, 첫 36시간 110,042장, 트위터 팔로워 약 720 | HTMAG 2022-06 |
+| Deep Rock Galactic: Survivor | 소규모 팀 + 유명 IP, 2024 | 기존 히트작 IP를 장르에 얹음 | 출시 후 100만 장 | HTMAG 2024-04 |
+| Vital Shell | 1인, 2026-01 출시 | **출시 전 홍보는 약했다**(평균 이하). 넥스트 페스트 + "인기 출시 예정" 7일 + 출시 품질로 터짐. 이후 Vampire Survivors 번들 초대 | 상점 페이지 출시 217일 전, 페스트 전 4,573 → 페스트 +2,187, 인기 출시 예정 +6,652, 출시일 17,826. 리뷰 1,500+ 압도적 긍정 | HTMAG 2026-05-19 |
+| 넌홀리 (국산) | 2025 스팀 | 디스이즈게임 "2025 국산 스팀 인디" 4위 목록에 든 서바이버류 | — | 디스이즈게임 |
+
+**정직한 경고 (Zukowski 2026-05):** 스팀이 "Bullet Heaven"을 공식 태그로 만들었고 장르는 포화다. 2D 도트로 Brotato·VS를 옷만 바꾼 게임은 플레이어가 바로 알아본다. 팔리는 건 장르 핵심은 지키면서 **분위기·스타일·완성도로 확실한 정체성**을 가진 게임. 그는 처음 출시하는 개발자에겐 이 장르를 권하지 않는다고까지 말한다.
+→ 우리 차별점 후보: "먹이가 마왕이 된다"는 성장 서사, 지옥 9층 45층 구조, 캐릭터 10계열 진화. 홍보는 "또 하나의 뱀서"가 아니라 **이 정체성**을 먼저 보여야 한다. (글쓰기 스킬 설계 때 핵심 질문으로 가져감)
+
+## 2. SNS로 터진 인디 사례 (규모별)
+
+| 게임 | 채널 | 결과 | 출처 |
+|---|---|---|---|
+| Choo-Choo Charles (1인, 2021) | X 발표 트윗 + 유튜브 트레일러 + 5일 뒤 틱톡 | 재업로드 포함 2,000만 회 추정, 틱톡 150만, 위시리스트 8.5만+ (상점 페이지 공개 전 발표라 행동 유도 없었음) | HTMAG 2021-10 |
+| The Matriarch | 틱톡 영상 1개 | 위시리스트 400 → 2만+. 개발자는 "유행·음악·타이밍의 영향은 과대평가"라고 봄 | Game Developer 블로그 |
+| Mortal Rite | 틱톡 1.96일에 1개 | 누적 1.2억 회, 팔로워 64만, 위시리스트 6만+. 일별 틱톡 조회와 일별 위시리스트가 같이 움직임 | Game Developer(Simon Carless) 2022-08 |
+| I Just Want to Be Single!! (비주얼노벨) | 틱톡 | 첫 주 효과 없어 접으려다 한 편 더 → 위시리스트 3,000 → 6,000 | HTMAG 2022-02 |
+| Farewell North | 틱톡(유튜브 재활용은 실패, 틱톡 전용으로 만든 게 터짐), 댓글에 영상으로 답하기 | 95만 회 → 위시리스트 830 | HTMAG 2022-02 |
+| Infinitum: The Backrooms Story | 인스타 릴스 | 120만 회, 좋아요 16만 | HTMAG |
+| Tiny Glade (2인, 2024) | 틱톡 등, 틱톡을 "게임을 어떻게 설명할지" 시험장으로 씀 | 유료 광고 0으로 위시리스트 100만+ | OP Game Marketing |
+| Drawquarium | X 오가닉 900만 도달(16만·12만 좋아요 글 2개) + 유료 캠페인 | 위시리스트 8.5만 증가 | 제작사 LinkedIn |
+| Sledding Game (1인) | 개발 초기부터 클립 공유, "클립이 나오게 설계" | 5일 만에 10만 장 | Everything PR |
+| 일본 개인 개발 리듬게임 MusicRunner | 레딧 | 1.6만 조회·서브 1위였지만 위시리스트는 기대 이하 | AUTOMATON 2026-04 |
+
+**반례·한계**
+- 트위터는 아주 귀여운 게임이 아니면 터진 트윗도 위시리스트 50~70개 수준이라는 Zukowski 관찰(2022) ↔ 일본 X는 여전히 통한다는 같은 저자의 다른 글, Neon Noroshi의 1,000~2,000 사례. → **언어권에 따라 X 효과가 다르다.**
+- 틱톡 성공 사례의 다수는 공포·코지·귀여운 장르. 서바이버류의 틱톡 사례는 이번 조사에서 확인하지 못함(다음 회차).
+- 위시리스트가 가장 오래 늘어난 건 틱톡이 아니라 외부 유입에 반응한 스팀 자체 노출이었다는 분석(HTMAG).
+- Dawnmaker(2인, 2024): 출시 18일 952장, 위시리스트 전환율 5.8%, 2년 반 개발비 회수 못 함 — 평범한 결과의 기준점(AUTOMATON 인용 사후 분석).
+
+## 3. 국내·아시아 사례
+- **백룸컴퍼니**(국산 협동 공포): 초기부터 마이크로 인플루언서와 교류, 일본 스트리머 영상 500만 회가 전환점 → 대만·한국·유럽으로 확산. 대행사 추산 광고 환산 약 19억 원(게임동아 2026-07, 네이콘 인터뷰).
+- 해외 1인 개발자: 일본 VTuber가 발표 기사를 올린 게 본인 글보다 반응 컸고 위시리스트 3분의 1이 일본(Game Developer 기고).
+- "日本の皆さん、こんにちは" X 글 유행(2026-05, AUTOMATON).
+
+## 4. 대형 회사의 방식 (우리가 따라 할 수 있는 것만 추림)
+- 닌텐도: 지역별 계정을 따로 운영(미국·유럽·일본), 친근하지만 격식 있는 어조, 인플루언서 협업은 적음. 북미 X 계정 팔로워 1,420만(학생 분석 자료, 신뢰도 낮음). **영상 형식은 영상 레퍼런스 조사에서 별도로 본다.**
+- Xbox 재팬 「Sea of Thieves」 일본 출시: 일본 일러스트레이터 4명이 게임 속 생물을 다시 그리게 하고 X 대화형 기능으로 진행 → 노출 3,700만+, 언급 +34%(X 공식 사례).
+- Xbox 소셜 책임자: 플랫폼마다 연령층이 달라 접근을 달리해야 하고, 어제 통한 게 내일은 안 통한다(eMarketer).
+- 닌텐도 스플래툰: 팬 2차 창작(UGC)이 마케팅의 중심이라는 사례 연구.
+- 한 업계 감사 자료의 요약: "플레이스테이션은 발표를, Xbox는 커뮤니티 답글을, 닌텐도는 개성을 가졌다"(개인 포트폴리오, 신뢰도 낮음 — 방향 참고만).
+
+## 5. 크리에이터형(개발자가 곧 채널) 사례
+- Jonas Tyroller(Thronefall·ISLANDERS): 유튜브 구독 약 22.8만. 본인은 "게임이 좋은 게 가장 중요"라고 주장, Zukowski는 데이터로 일부 반박(같은 사람의 세 게임 중 Thronefall만 압도적 → 채널만으로 설명 안 됨). 그리고 "유튜브 데브로그는 삶 전체를 걸어야 하는 풀타임 일"이라는 평가.
+- TetherGeist: 2년 데브로그로 약 100만 회, 디스코드 1,200명, 킥스타터 성공.
+- 데브로그 함정: 회차마다 제작 기준이 올라가 영상 하나에 며칠 → 게임 개발이 멈추는 악순환(bugnet).
+→ 우리 결론: 긴 데브로그 채널은 하지 않는다. **짧은 클립 + 디시·바하무트용 글 일지**가 1인 개발자에게 맞다. (유튜브는 사용자가 쇼츠를 직접 올림)
+
+## 6. 이 조사로 바뀌는 우리 계획 (설계서 반영 대상)
+1. 웹판은 20MTD의 "무료 프롤로그"와 같은 역할을 할 수 있다 → 스팀 페이지가 열리면 **스팀 무료 프롤로그/데모**로도 내는 안을 검토(사용자 결정).
+2. 2월 넥스트 페스트는 못 들어감 → **6월 넥스트 페스트(등록 마감 2027-04-25)** 를 큰 목표로. 그 전에 데모 품질(평균 플레이 시간) 측정.
+3. 스트리머·VTuber(특히 일본) 목록 만들기를 SNS보다 앞 순위로.
+4. 틱톡은 맞는 장르일 때만 강력 → 우리 게임의 "한 장면"이 틱톡형인지 클립 시험으로 확인.
+
+출처 목록
+- https://kocca.kr/global/2026_9+10/sub01_01.html
+- https://howtomarketagame.com/?p=2892 · https://howtomarketagame.com/2022/06/14/20-minutes-till-dawn/ · https://howtomarketagame.com/2026/05/19/2026-state-of-bullet-heavens-how-vital-shell-succeeded/ · https://howtomarketagame.com/2024/04/08/how-creating-a-spinoff-for-a-hot-genre-lead-to-success-for-deep-rock-galactic-survivor/
+- https://www.wikiwand.com/en/articles/Vampire_Survivors · https://gamesradar.com/diablo-creator-praises-viral-hit-vampire-survivors-says-he-wants-to-make-his-own-small-games · https://news.xbox.com/en-us/?p=192177
+- https://howtomarketagame.com/2021/10/17/how-choo-choo-charles-earned-wishlists/ · https://www.gamedeveloper.com/game-platforms/from-400-to-20-000-wishlists-with-1-video-how-tiktok-can-make-your-game-go-viral · https://www.gamedeveloper.com/game-platforms/this-game-used-tiktok-to-get-120m-views-60k-steam-wishlists- · https://howtomarketagame.com/2022/02/14/how-to-go-viral-on-tiktok/ · https://howtomarketagame.com/2022/02/07/seven-great-tips-for-marketing-your-indie-game-on-tiktok/ · https://opgamemarketing.substack.com/p/tiny-glade-an-indie-game-by-2-devs · https://everything-pr.com/indie-games-viral-tiktok
+- https://automaton-media.com/newsjp/developer-of-dawnmaker-post-mortem-20240819-306357/ · https://automaton-media.com/articles/newsjp/20260421-438800/
+- https://v.daum.net/v/20260703103001439 (게임동아 기획) · https://www.thisisgame.com/articles/410373
+- https://marketing.x.com/en_apac/success-stories/how-xbox-gamified-its-japan-launch-on-twitter · https://www.emarketer.com/content/how-win-internet-win-consumers-along-way
+- https://howtomarketagame.com/2024/10/07/what-jonas-tyrollers-games-reveal-about-the-steam-algorithm/ · https://howtomarketagame.com/2023/03/14/frequently-asked-question-about-marketing-your-game/ · https://gtstu.com/indie-game-devlog-audience-growth-youtube-tiktok/ · https://bugnet.io/blog/how-to-start-a-devlog-on-youtube
