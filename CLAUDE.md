@@ -42,6 +42,13 @@ python3 core/capture/assemble.py out/hell-survive/wolf_prey/frames out/hell-surv
 - 소재 목록: `games/<게임>/content-bank.md`
 - 전/후 비교(위·아래): `python3 core/capture/compare.py 위.mp4 아래.mp4 결과.mp4 --top "먹이" --bottom "마왕"`
 
+## 원고 점검
+
+```bash
+python3 core/skills/lint.py hell-survive x 원고.txt   # 채널: x threads instagram shorts_title reddit_title dc note bahamut
+```
+- 길이(X 가중)·본문 링크·게임 용어(`games/<게임>/lint_terms.json`)·facts.md에 없는 숫자·미끼 문구·AI 고지를 잡는다. 오류가 있으면 내보내지 않는다.
+
 ## 커밋
 
 - 작성자: `-c user.name="Magcargo9999" -c user.email="gyubinpyeon@gmail.com"`
