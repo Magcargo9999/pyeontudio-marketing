@@ -40,6 +40,24 @@
 - 일본: "日本の皆さん、こんにちは"로 시작하는 해외 개발자의 일본어 소개 글 유행(2026-05), 영어 글보다 100배 퍼진 사례. 구글 번역만 쓴 경우도 있음 → **완벽한 일본어보다 "당신들에게 직접 말한다"는 태도**가 핵심.
 - 공통: 첫 줄에 장면, 링크는 본문 밖(첫 답글), 답글로 대화.
 
+## 3-1. 스팀 상점 "짧은 설명" 계측 (서바이버류·국산 히트작 8개, 영어판, 2026-12-02)
+| 게임 | 짧은 설명 글자 수 | 단어 | 문장 | 시작 유형 | 상위 태그 |
+|---|---|---|---|---|---|
+| Vampire Survivors | 266 | 44 | 3 | **명령형 동사**(밀어 버려라 류) | Action Roguelike, Bullet Hell, Roguelite, Pixel Graphics |
+| Halls of Torment | 295 | 49 | 4 | 명령형 동사 | Action Roguelike, Roguelite, Bullet Hell, Pixel Graphics, Dark Fantasy |
+| Megabonk (2025) | 197 | 33 | 2 | 명령형 동사 | Bullet Heaven, Action Roguelike |
+| Skul (국산) | 165 | 27 | 1 | 명령형 동사 | Indie, Action, Action Roguelike, Pixel Graphics |
+| Brotato | 233 | 43 | 2 | 게임 이름 + "is a" | Roguelike, Bullet Hell, Bullet Heaven |
+| 20 Minutes Till Dawn | 223 | 37 | 3 | 게임 이름 | Action Roguelike, Bullet Hell, Survival, Horror |
+| DRG: Survivor | 260 | 42 | 3 | 게임 이름(대문자) | Dwarves, Action Roguelike, Bullet Heaven |
+| Dave the Diver (국산) | 252 | 41 | 2 | 게임 이름 | Pixel Graphics, Management, Casual |
+
+- 짧은 설명: **165~295자, 1~4문장.** 절반이 명령형 동사로 시작(플레이어에게 할 일을 시킴), 절반은 게임 이름으로 시작.
+- 상세 설명(About): 763~1,968자.
+- 태그 공통: Action Roguelike · Bullet Hell · Roguelite · (2025~ ) **Bullet Heaven** · Pixel Graphics · Dark Fantasy(어두운 쪽) → 우리 게임 태그 후보.
+- 우리 게임은 웹소설식 제목 자체가 설명이 되므로 "명령형 동사 + 먹이→마왕 반전" 구조가 유력(문구는 스킬 승인 후).
+출처: 각 스팀 상점 페이지(영어판) https://store.steampowered.com/app/1794680/ 외 7개
+
 ## 4. 웹소설에서 가져올 문법 (`webnovel-craft.md` 요약)
 - 소개 두 줄 공식: 정체 한 줄 + 비틀기 한 줄
 - 첫 줄은 사건, 게임 UI 문구 활용, 짧은 줄, 커뮤니티 글 문법, 짧은 한 방으로 끝

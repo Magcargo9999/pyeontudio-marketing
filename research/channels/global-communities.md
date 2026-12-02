@@ -19,7 +19,14 @@
 | r/DestroyMyGame | 5.9만 | 트레일러를 혹평받는 곳 → 트레일러 시안 검증용 |
 | r/gamedevscreens | 5.8만 | 작업 중 화면, 홍보 관대 |
 
-장르 서브레딧(로그라이크·서바이버류)은 작지만 관객이 정확히 맞는다. 규칙 편차가 크다. **r/VampireSurvivors 등 서바이버류 서브레딧은 다음 회차에 이름·규칙 확인 필요(미확인).**
+장르 서브레딧(로그라이크·서바이버류)은 작지만 관객이 정확히 맞는다. 규칙 편차가 크다.
+
+**서바이버류 전용 (레딧 미러 사이트로 확인, 2026-12-02)**
+- **r/survivorslikes** (2023-10 개설): 개발자 신작 소개글이 "Game Intro / New Release" 플레어로 올라오고 수십 업보트를 받음(트레일러 23·36·49 업보트 예). 운영자가 **스팀의 서바이버류 600여 종을 평가하는 공개 스프레드시트**와 디스코드를 운영 — 개발자는 "기능 점수표"만 채우고 리뷰 점수표는 팬에게 맡기라는 안내. → **스팀 페이지가 열리면 이 목록에 등록 요청**(메일 주소가 시트에 공개, 발송은 사용자 승인).
+- **r/BulletHeavens**: 별도 서브(성격 조금 다름).
+- r/VampireSurvivors: 게임 자체 팬 서브 — 다른 게임 홍보 허용 여부 미확인(올리지 않는 쪽이 안전).
+- 기타: 스팀 큐레이터 "Bullet Heaven Fandom"(그룹 공지 684개) — 큐레이터 제출 후보. Rogue Ranker 같은 레딧 추천 집계 사이트가 순위표를 만듦(Halls of Torment 1위).
+출처: https://nyc1.lr.ggtyler.dev/r/survivorslikes/comments/17i5u74/welcome_to_rsurvivorslikes_please_read_the_rules · https://pol1.lr.ggtyler.dev/r/survivorslikes · https://docs.google.com/spreadsheets/d/1nxkbyp9DQw5Hu00FxN77JOEMoytw4UZuF8seY4Fnapk/edit · https://steamcommunity.com/groups/BulletHeavenFandom · https://rogueranker.com/games-like-vampire-survivors/
 
 ### 형식별 성과 (같은 자료, 개발자 자기 보고 수치 포함)
 1. GIF·짧은 클립 + 개인적인 제목: 천장 최고. Laysara 30초 클립이 r/gaming에서 약 320만 조회, 첫날 위시리스트 약 1.1만, 일주일 약 3만(개발자 보고). **보통은 0~150 위시리스트**, 가끔 수천.
