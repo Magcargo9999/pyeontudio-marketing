@@ -112,3 +112,19 @@
 - 대형 VTuber는 화제작만 한다(Megabonk). 개인·중형 VTuber가 현실적 대상 → 일본어 방송 가이드라인 필수(`research/channels/press-events.md` 3절).
 
 다음 회차: 각 채널 정보 탭의 비즈니스 메일 확인(사용자 승인 후 연락).
+
+## 연락처 (채널 소개란에 **공개된 업무용 메일만**, 2026-12-02)
+발송은 사용자 건별 승인. 메일이 소개란에 없고 유튜브 "이메일 주소 보기" 버튼만 있는 채널은 사용자가 직접 눌러 확인(로봇 확인 필요).
+| 채널 | 공개 메일 | 메모 |
+|---|---|---|
+| 이즈렌TV | biz.izren@gmail.com | 국산 서바이버류 데모 플레이 |
+| 노에 | Seonnoe23@gmail.com | 뱀서라이크 모음 영상 |
+| 강한오빠 | strongbro89@naver.com | 국산 뱀서 '차사' 플레이 |
+| 빅핑거 [게임추천] | ddeulegi@gmail.com (광고: ad@lolq.co.kr) | 추천 목록형 |
+| 샤커레또 | shakerratto9@naver.com | 공략형 |
+| 라미월드 | zyacard@naver.com | |
+| 배돈 | songiya7@naver.com | |
+| 풍월량 | windmoon1125@naver.com, poongtube1125@sandbox.co.kr(소속사) | 대형 — 소형 반응 확인 후 |
+| KUROROJI (일본) | kuroroji.ch@youdaoads.com (광고 대행사 주소로 보임) | 출시일 소개형 |
+| PFY玩給你看 (대만) | playforyoutw@gmail.com | |
+| 버튼만 있음 | 혜안, 김더미, 겜노인, 근가놈, 롱수칸, sasatikk, けそポテト, ハヤトの野望, あきピヨ, Tama, Hultutigamer, 老皮, 하비홀릭, 박메샤 | 사용자 확인 필요 |
