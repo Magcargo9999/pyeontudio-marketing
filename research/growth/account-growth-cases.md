@@ -66,3 +66,10 @@
 - https://maily.so/burningcurve/posts/2nzn7mp4rp5 · https://maily.so/burningcurve/posts/8do7kmynrgq · https://brunch.co.kr/@afternoon38/38 · https://1point.kr/blog/insights/threads-follower-growth-strategy/
 - 틱톡 검색 직접 관찰(2026-12-02): https://www.tiktok.com/search/video?q=survivors%20like%20indie%20game%20devlog
 - 게임 사례 출처는 cases 파일 참조
+
+## 틱톡 2차 관찰 — 한국·일본 1인 개발 영상 (검색 상위, 2026-12-02, 좋아요 기준)
+- 한국 "인디게임 개발": 대부분 **1~702**. 가장 나은 형식은 **"100일 동안 혼자 게임 만들기 N일차" 연재**(388·702). 예외 하나 5만(분위기 영상, 영어권 팀).
+- 일본 "個人開発 ゲーム": 대부분 **0~24**, 예외 877(야구 보스전 장면 + 짧은 외침), 1,181(개발 일반), 3.69만(UE5 분위기 장면 '귀갓길' — 게임 화면 하나가 감성으로 통한 경우).
+- 공통: 검색에 걸리는 개발 영상의 다수는 반응이 거의 없음. 터진 것은 ① **연재 숫자(N일차)로 다시 오게 만든 것** ② **설명 없이 화면 하나로 감정이 오는 것**. 서바이버류 개발 영상 0~300 좋아요(1차 관찰)와 같은 흐름.
+- 우리에게: 틱톡을 열면 "N일차" 연재보다(이미 개발이 끝나 감) **"먹이 N일차 → 마왕"처럼 게임 안 진행을 연재 숫자로** 쓰는 변형이 맞을 수 있음 — 스킬 단계에서 검토. 틱톡은 계정이 생긴 뒤, 한국 채널 다음 순서 유지.
+출처: https://www.tiktok.com/search/video?q=인디게임%20개발 · https://www.tiktok.com/search/video?q=個人開発%20ゲーム (로그인 상태 검색, 상위 12개씩)
