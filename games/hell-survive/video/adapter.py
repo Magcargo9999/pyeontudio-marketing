@@ -91,6 +91,19 @@ for _c in ['snail', 'archer', 'chimera', 'lizard', 'octo', 'gun', 'fish', 'ghost
         'events': {0: _GATHER, 45: _GATHER},
     }
 
+# 지옥별 필드 장면: 'hell1'~'hell9' (각 지옥 셋째 층, 늑대 Lv22). 층 번호 = diff.sel + 1 (facts.md floorSet 구간)
+# 1 마왕성 · 2 버섯 동굴 · 3 악마 식물원 · 4 어인섬 · 5 팔한지옥 · 6 팔열지옥 · 7 업경의 심판정 · 8 타르타로스 · 9 판데모니움
+for _h in range(1, 10):
+    _sel = (_h - 1) * 5 + 2
+    SCENES['hell%d' % _h] = {
+        'setup': "()=>{const G=__G;G.SAVE.chars.wolf=true;G.SAVE.diff.max=44;G.SAVE.diff.sel=%d;G.SAVE.shards=1e7;G.startGame('wolf');window.__rt=1;}" % _sel,
+        'wait': "()=>__G.state==='play'",
+        'after': "()=>{const G=__G;__lv(22);for(let i=0;i<120;i++)G.spawnEnemy();return [G.P.tier,G.P.fset]}",
+        'settle': 4000,
+        'step': _FIELD_STEP,
+        'events': {0: _GATHER, 45: _GATHER},
+    }
+
 # ---------------- 소리 ----------------
 # 이 게임의 소리는 파일이 아니라 WebAudio 합성이다(효과음·배경음 모두).
 # 'webaudio' = core/capture/webaudio_tape.js 가 AudioContext를 기록용으로 바꿔 소리를 녹음하고,
