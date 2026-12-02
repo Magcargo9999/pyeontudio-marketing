@@ -105,6 +105,7 @@
   7. 28~39초: "기다려" → "적이 더" → "보스" → 화면을 채우는 **거대한 피해 숫자**
   8. 41.5초: 끝 화면 "내 게임 해 봤어?" 질문형 요청
   - 최상위 댓글(좋아요 2.1만)은 "망가뜨리지 말라면서 망가뜨리는 법을 알려 준다"는 농담 → 시청자가 **장난인 걸 알고 같이 논다**.
+- **반대 증거(치우치지 않게)**: 유튜브에서 "개발 일지 #N" 류 쇼츠를 검색하면 대부분 **50~3,000회**(일본 개인 개발 쇼츠 연재 100~500회, 영어 서바이버류 개발 쇼츠 50~2,800회, 2026-12-02 검색). Megabonk는 예외적 성공이다. 번호만 붙인 기록형보다 **사건 한 줄 제목**이 차이를 만든 것으로 보이나, 그것만으로 터진다는 보장은 없다.
 - 우리에게: 1인 개발자인 사용자에게 가장 가까운 성공 모델. 단, 플레이어 댓글은 **진짜만** 쓴다(가짜 반응 금지 규칙). 웹판이 이미 공개돼 있으니 진짜 댓글·기록이 쌓이면 이 형식이 가능. 영상 스타일 D안 후보 (`research/video-references.md`).
 출처: https://www.youtube.com/@vedinad/shorts · https://www.youtube.com/watch?v=G8cOKBacyKU · https://respawn.outlookindia.com/gaming/gaming-guides/megabonk-the-3d-vampire-survivors-like-taking-over-steam · https://www.gamingonlinux.com/2025/10/megabonk-is-a-mega-success-selling-1-million-in-2-weeks-after-being-repeatedly-told-to-delay-it · https://www.notebookcheck.net/Megabonk-beats-Hades-2-s-all-time-record-as-it-morphs-into-Steam-s-new-indie-sensation.1136297.0.html · https://www.eneba.com/hub/?p=38617
 

@@ -36,3 +36,22 @@
 - https://gnn.gamer.com.tw/detail.php?sn=309377 · https://gnn.gamer.com.tw/detail.php?sn=288959 · https://gnn.gamer.com.tw/detail.php?sn=153110
 - https://gamebiz.jp/news/424740 · https://automaton-media.com/articles/iotw/ · https://zenn.dev/nium/articles/36aec507826b99 · https://automaton-media.com/articles/newsjp/20240712-301561/
 - https://www.itmedia.co.jp/news/article/2309/27/1230927080/ · https://automaton-media.com/articles/newsjp/20220615-206790/ · https://news.denfaminicogamer.jp/news/2608042o
+
+## 4. 국내 지원사업·행사 달력 (2026년 기준 일정으로 2027년 추정, 2026-12-02 확인)
+편튜디오는 사업자 등록이 되어 있어 기업 대상 사업도 노려볼 수 있다. 날짜는 해마다 바뀌니 공고를 다시 확인.
+| 사업 | 2026년 일정 | 무엇을 주나 | 우리 시점 |
+|---|---|---|---|
+| KOCCA **코리아 인디게임 데브캠프** | 접수 2026-02-23~03-23 | 개발 단계별 경쟁 오디션으로 선정·지원 | 2027년 2~3월 공고 주시 |
+| **BIC 페스티벌**(부산) | 접수 시작 2026-04-08 | 전시. 전시작 중 우수작은 **BIGEM**으로 | 2027년 4월 접수 |
+| **BIGEM**(펄어비스·게임문화재단·BIPA·BIC) | BIC 전시작 중 선정(2025년 4기 12개) | 해외 전시 부스·운영·홍보 전부 지원 — 4기는 BitSummit 2026, 5기는 gamescom asia×Thailand Game Show. 5년간 44개사 | BIC에 먼저 들어가야 함 |
+| KOCCA 코리아 인디게임 쇼케이스 | 2025-12-02~04 판교 | 쇼케이스. 5월 BitSummit 한국공동관(10개 게임)도 KOCCA | 2027년 공동관 모집 주시 |
+| **인디크래프트**(성남·모바일게임협회) | 접수 ~2026-04-30 | TOP1 최대 4,000만 원, GXG(9월) 전시·게임스컴 | 2027년 4월 |
+| IndieGo(선배 창작자 기부 공모전) | 2026-03-11~04-12 | 초기 팀 지원, 1인 가능 | 2027년 3~4월 |
+| 비버롹스(스마일게이트) | 2026-12-18~20 SETEC (전시팀 모집은 끝난 것으로 보임) | 부스·장비 무료 | 2027년 가을 모집 |
+| 타이베이 인디 게임 어워즈(TpGS) | 2026년판 515개 출품, 한국 게임도 수상 | 상·전시 | 대만 진출용, 2027년 가을 접수 확인 |
+| 네오위즈 인디 퀘스트 | 2025-12 마감 공지 | 이야기 중심 인디 대상 | 성격 맞는지 확인 |
+| games.gg 인디 성장 프로그램 | 2026-12-31 마감 | 무료 신청, 선정 후 **유료 패키지** | 유료 → 권하지 않음 |
+
+※ games.gg의 2027 가이드(11월 기준)에는 "2월 넥스트 페스트 신청 마감 1/10"이 남아 있으나, Valve 2026-11-30 공지로 2월 행사는 취소됨(`research/wishlist-basics.md`). 2차 정리 글은 이렇게 늦을 수 있다.
+
+출처: https://www.kocca.kr/shortUrl/M6Bq · https://gall.dcinside.com/gamedonga/17926 · https://www.gamemeca.com/en/mv.php?gid=1775356 · https://www.invenglobal.com/articles/28340/six-games-from-5th-bigem-cohort-wrap-up-exhibition-at-thailand-game-show · https://www.gamemeca.com/en/mv.php?gid=1775736 · https://www.gamemeca.com/en/view.php?gid=1773732 · https://www.superookie.com/activities/69b0e892205df903374a4c21 · https://www.thisisgame.com/community/32/posts/401347 · https://indiegame.com/?p=19262 · https://games.gg/news/2027년-지원-가능한-인디-게임-쇼케이스-및-프로그램-가이드/
