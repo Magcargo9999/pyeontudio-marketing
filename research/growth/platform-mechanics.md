@@ -77,3 +77,12 @@
 - https://outlierkit.com/resources/youtube-shorts-algorithm/ · https://fliki.ai/blog/youtube-shorts-algorithm
 - https://blog.hootsuite.com/tiktok-algorithm/ · https://www.socialpilot.co/de/blog/tiktok-algorithm
 - 디시 인디갤 "트위터로 홍보를 시작하신다면" (2023-05-20): https://gall.dcinside.com/m/game_dev/126317
+
+## X 새 계정(팔로워 0)에서 시작하기 — 2026 자료 (2026-12-02)
+우리 X는 12월 가입, 글 0·팔로워 0(`core/templates/profile_setup.md`). 여러 성장 가이드가 같은 결론:
+- 팔로워 0일 때 내 글은 거의 아무도 안 본다. 보이는 건 **큰 계정 글 아래 내 답글**. 0~1,000 구간은 "답글 80% · 내 글 20%"를 하루 40분~1시간, **최소 10주**(lilachbullock). 하루 내 글 2~3개 + 답글 20~30개 표(SocialPilot).
+- 100~500 팔로워 즈음부터 알고리즘이 작은 부스트를 준다는 경험담(Indie Hackers). 반응 속도(올린 뒤 30분)·대화(답글·인용)가 좋아요보다 무겁다. 2026-01 공개된 X 추천 코드는 차단·뮤트 같은 부정 신호도 예측에 넣는다.
+- **X 커뮤니티**에 글을 올리면 팔로워 없이도 그 커뮤니티 사람들에게 보인다는 주장(NoPremiumWay, 검증 안 됨) — 게임 개발·도트 커뮤니티 후보를 찾아 시험할 가치.
+- 해시태그는 0~2개(많으면 스팸 신호).
+- **우리 제약**: 답글·커뮤니티 가입은 계정 행동이라 Claude가 마음대로 못 함 → 방법은 두 가지. ① 사용자가 하루 20~30분 답글(대상 글 목록·초안은 Claude가 준비) ② 답글 초안을 건별 승인받아 Buffer… 는 답글 예약을 지원하지 않으므로 사실상 ①. 이 시간을 낼 수 있는지가 X를 첫 채널로 할지 정하는 기준.
+출처: https://www.lilachbullock.com/grow-twitter-following-from-zero/ · https://www.socialpilot.co/it/blog/how-to-get-followers-on-twitter · https://www.indiehackers.com/post/how-to-reach-1-000-followers-on-x-twitter-from-scratch-a-complete-2026-roadmap-04c6c210f2 · https://www.indiehackers.com/post/the-2026-x-growth-system-how-top-creators-engineer-virality-with-threads-replies-quote-posts-66200ecdc5 · https://nopremiumway.pages.dev/ · https://blog.innmind.com/x-growth-playbook-for-startup-founders-2026/
