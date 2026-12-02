@@ -51,11 +51,12 @@
 | 비버롹스(스마일게이트) | 2026-12-18~20 SETEC (전시팀 모집은 끝난 것으로 보임) | 부스·장비 무료 | 2027년 가을 모집 |
 | 타이베이 인디 게임 어워즈(TpGS) | 2026년판 515개 출품, 한국 게임도 수상 | 상·전시 | 대만 진출용, 2027년 가을 접수 확인 |
 | 네오위즈 인디 퀘스트 | 2025-12 마감 공지 | 이야기 중심 인디 대상 | 성격 맞는지 확인 |
+| KOCCA **게임콘텐츠 제작지원** | 접수 ~2026-03-03 15:00 (e나라도움), 설명회 2-24 | 총 236억·약 82과제. 일반 최대 7억, 기능성 최대 3억, **AI 분야 신설 최대 3억 — 단 'AI가 게임 플레이의 핵심'(AI NPC·동적 퀘스트·난이도 조절)인 게임 대상** | 대상이 '국내 게임 기업'으로만 나옴(개인사업자 가능 여부 미확인). AI 분야는 AI로 '만든' 게임이 아니라 AI가 '들어간' 게임이라 우리와 다름. 2027년 2~3월 공고 확인 |
 | games.gg 인디 성장 프로그램 | 2026-12-31 마감 | 무료 신청, 선정 후 **유료 패키지** | 유료 → 권하지 않음 |
 
 ※ games.gg의 2027 가이드(11월 기준)에는 "2월 넥스트 페스트 신청 마감 1/10"이 남아 있으나, Valve 2026-11-30 공지로 2월 행사는 취소됨(`research/wishlist-basics.md`). 2차 정리 글은 이렇게 늦을 수 있다.
 
-출처: https://www.kocca.kr/shortUrl/M6Bq · https://gall.dcinside.com/gamedonga/17926 · https://www.gamemeca.com/en/mv.php?gid=1775356 · https://www.invenglobal.com/articles/28340/six-games-from-5th-bigem-cohort-wrap-up-exhibition-at-thailand-game-show · https://www.gamemeca.com/en/mv.php?gid=1775736 · https://www.gamemeca.com/en/view.php?gid=1773732 · https://www.superookie.com/activities/69b0e892205df903374a4c21 · https://www.thisisgame.com/community/32/posts/401347 · https://indiegame.com/?p=19262 · https://games.gg/news/2027년-지원-가능한-인디-게임-쇼케이스-및-프로그램-가이드/
+출처: https://indiegame.com/en/archives/21992 (제작지원) · https://www.kocca.kr/shortUrl/M6Bq · https://gall.dcinside.com/gamedonga/17926 · https://www.gamemeca.com/en/mv.php?gid=1775356 · https://www.invenglobal.com/articles/28340/six-games-from-5th-bigem-cohort-wrap-up-exhibition-at-thailand-game-show · https://www.gamemeca.com/en/mv.php?gid=1775736 · https://www.gamemeca.com/en/view.php?gid=1773732 · https://www.superookie.com/activities/69b0e892205df903374a4c21 · https://www.thisisgame.com/community/32/posts/401347 · https://indiegame.com/?p=19262 · https://games.gg/news/2027년-지원-가능한-인디-게임-쇼케이스-및-프로그램-가이드/
 
 ## 5. 스팀 장르 행사 (페스트) — 서바이버류 (2026-12-02)
 - **Valve 공식 행사 페이지 재확인**: 2027-02 넥스트 페스트 "CANCELLED", 2027-06-14~21 편 정상. Valve 테마 페스트는 **출시 예정(Coming Soon) 게임·데모 있는 게임도 참가 가능**.
