@@ -59,6 +59,28 @@
 - 데브로그 함정: 회차마다 제작 기준이 올라가 영상 하나에 며칠 → 게임 개발이 멈추는 악순환(bugnet).
 → 우리 결론: 긴 데브로그 채널은 하지 않는다. **짧은 클립 + 디시·바하무트용 글 일지**가 1인 개발자에게 맞다. (유튜브는 사용자가 쇼츠를 직접 올림)
 
+## 7. 더 오래된 사례 (2009~2020) — 유행이 바뀌어도 남는 것
+| 게임 | 연도 | 방법 | 출처 |
+|---|---|---|---|
+| Minecraft | 2009 | 인디 개발자 포럼 TIGSource에 초기 버전을 올리고 피드백을 받음. 이름도 포럼 사람들이 정함. 개발자가 직접 사람들과 대화한 게 퍼짐에 도움이 됐다는 본인 발언(2012) | buildbox, dev.to 정리 |
+| Terraria | 2011~ | 렛츠플레이 영상으로 방대한 내용이 알려짐 | wayline 정리 |
+| Undertale | 2015 | 크라우드펀딩으로 시작 | fictionhorizon |
+| Stardew Valley | 2016 | 레딧에서 꾸준히 개발 소식·대화, 출시 후 유튜브·트위치 누적 2.4억 회(2016-02 이후) | Game Developer, wayline |
+| Rocket League | 2015 | "레딧이 엄청났다"는 개발사 발언, 레딧 화제가 스트리머에게 연결 | Medium 정리 |
+| Among Us | 2018 출시 | 출시 때는 조용했고 2020년 스트리머·유튜버가 발견하며 폭발 | 여러 정리 |
+| Hollow Knight | 2017 | 트레일러와 수수께끼 같은 세계관 공개로 기대감 | wayline |
+
+**국산 고전·중견**
+| 게임 | 핵심 | 출처 |
+|---|---|---|
+| 스컬 (사우스포게임즈, 2021-01 정식) | 국산 인디 최초 100만 장 → 200만 장. **얼리액세스로 완성도를 계속 끌어올린 것**을 대표가 성공 요인으로 꼽음 | vortexgaming 인터뷰 |
+| 산나비 (원더포션) | 성공 요인으로 "하이 콘셉트"와 "시스템 독창성"을 꼽음(스컬을 예로: 강렬한 설정 + 완성도) | KOCCA 2023 인터뷰 |
+| 크니브스튜디오 (국산, 2025) | 데모 전 단계: 레딧 글 하나로 위시리스트 약 700~800 추정, X 팔로워 +300, 일본 유저 위시리스트 500(오가닉). 전시회(GXG/GES)는 시연이 긴 장르라 위시리스트 확보가 적었음 | 디시 인디갤 [HIT] 글 2025-09 |
+
+**시대가 바뀌어도 같은 것**: ① 만드는 과정을 사람들과 나눔(포럼 → 레딧 → 디시·X), ② 직접 해 볼 수 있게 함(초기 빌드·데모·무료판), ③ 영상 제작자가 발견하는 순간 폭발, ④ 하이 콘셉트 한 줄. 플랫폼만 바뀌었다.
+
+출처: https://www.buildbox.com/?p=15373 · https://dev.to/guardingpearsoftware/lessons-from-successful-indie-game-developers-le7 · https://gamedeveloper.com/business/six-ways-indie-game-developers-find-success-with-youtube-and-twitch-influencers · https://medium.com/harpeview/6-ways-indie-games-have-done-well-on-youtube-and-twitch-a7ca8efa9d8d · https://www.wayline.io/blog/build-it-they-wont-come-indie-marketing · https://vortexgaming.io/postdetail/464300 · https://www.kocca.kr/global/2023_7+8/sub01_03.html · https://gall.dcinside.com/m/game_dev/194733
+
 ## 6. 이 조사로 바뀌는 우리 계획 (설계서 반영 대상)
 1. 웹판은 20MTD의 "무료 프롤로그"와 같은 역할을 할 수 있다 → 스팀 페이지가 열리면 **스팀 무료 프롤로그/데모**로도 내는 안을 검토(사용자 결정).
 2. 2월 넥스트 페스트는 못 들어감 → **6월 넥스트 페스트(등록 마감 2027-04-25)** 를 큰 목표로. 그 전에 데모 품질(평균 플레이 시간) 측정.
