@@ -17,13 +17,17 @@
 | 참가 횟수 | **게임당 평생 1회.** 다른 판본·프롤로그·짧은 체험판으로도 다시 못 나감 |
 | 조건 | 기본 게임 상점 페이지가 공개 상태, 축제 시작 전 공개 데모, 축제 끝나기 전엔 출시 금지 |
 | 데모 심사 | 언론 사전 공개 전에 내려면 최소 5주 전, 축제 시작 전에 내려면 최소 3주 전 제출. 심사는 "약속한 기능이 있고 실행되는지"만 봄(QA 아님) |
-| 2027-02 편 | 2/22~3/1, **등록 마감 2027-01-10**. 사용자 예상 페이지 공개(1월 중순~2월 전)로는 **불가** |
-| 2027-06 편 | 6/14~21, **등록 마감 2027-04-25** → 현실적 목표 |
+| 2027-02 편 | **취소됨** — Valve가 2026-11-30 Steamworks 블로그 "An update on February 2027 Next Fest"에서 발표. 게임·데모·DLC 제출 급증으로 심사가 크게 밀렸고(축제 직전마다 악화), 축제 운영·노출 방식을 고치기 위함. 대체 행사 없음. 2월 등록작은 6월로 등록 가능(games.gg) |
+| 2027-06 편 | 6/14~21, **등록 마감 2027-04-25** → 유일한 목표. 2월 취소로 **참가작이 몰려 경쟁이 더 치열할 가능성**(추정). 10월 편 날짜는 미발표 |
 | 권장 | 축제 뒤에도 데모를 내리지 말 것(Valve). 데모 출시 2주 안에 위시리스트한 사람에게 메일 보내기(Zukowski) |
 
 사례 기준점: Vital Shell 페스트 전 4,573 → 페스트로 +2,187(2026). 20MTD는 축제 자체 유입은 수백이었지만 스트리머가 축제 목록에서 발견(2022).
 
-출처: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest · https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027 · https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027
+**함께 드러난 위험 두 가지**
+- 스팀 심사 적체: 상점 페이지·데모 심사가 늦어질 수 있다 → 1월 중순 페이지 공개 예상에 여유를 두어야 함(추정).
+- "AI 슬롭" 반감: 직전 넥스트 페스트가 "바이브 코딩 슬롭"으로 비판받았다는 보도(GameSpot, GamingBible). 우리 게임은 AI 도움으로 만든 단일 HTML 게임이라 **'AI로 찍어낸 게임'으로 보일 위험**이 있다. 사람이 직접 한 부분(도트·설계·밸런스)을 사실대로 보여 주는 홍보가 필요. 디시 인디갤은 AI 사용 고지가 의무.
+
+출처: https://store.steampowered.com/news/group/4145017/view/696530069632320391 · https://www.invenglobal.com/articles/29291/valve-cancels-february-2027-steam-next-fest · https://www.ggrecon.com/articles/steam-next-fest-february-2027-cancelled/ · https://games.gg/news/steam-next-fest-february-2027-canceled/ · https://www.gamespot.com/articles/februarys-steam-next-fest-canceled-after-recent-dumpster-fire/ · https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest · https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027 · https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027
 
 ## 3. 데모 vs 프롤로그 vs 웹판
 | | 데모 | 프롤로그(별도 무료 앱) | 우리 웹판 |
