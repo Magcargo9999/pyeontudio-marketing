@@ -39,6 +39,11 @@ _MOMENT_STEP = """(a)=>{const G=__G,P=G.P;window.__hold=window.__hold||0;
  if(G.state==='evolve'){G.tick(a.dt);G.render();return 'play'}
  return (""" + _FIELD_STEP + """)(a)}"""
 
+# 마왕전: 출구로 걸어 나가지 않게 마왕 둘레를 반지름 260으로 돈다
+_ARENA_STEP = """(a)=>{const G=__G,P=G.P,j=G.joy,B=G.boss;if(G.state!=='play')return G.state;
+ if(B){const w=a.t*0.7,tx=B.x+Math.cos(w)*260-P.x,ty=B.y+Math.sin(w)*260*0.6+60-P.y;const m=Math.hypot(tx,ty)||1;j.on=m>8;j.x=tx/m*Math.min(1,m/40);j.y=ty/m*Math.min(1,m/40)}else{j.on=false}
+ P.hp=P.max;P.skillTipT=0;G.tick(a.dt);G.render();return G.state}"""
+
 SCENES = {
     # 최종 진화 늑대가 대군 속에서 싸우는 장면 (세로 시험용)
     'wolf_horde': {
@@ -59,6 +64,14 @@ SCENES = {
         'after': "()=>{const G=__G,P=G.P;__lv(22);P.fset='pan';G.GROUND.clear();G.panClear();G.PANW.ph='b';G.PANW.t=G.PAN.cyc-4.2;for(let i=0;i<80;i++)G.spawnEnemy();}",
         'step': _FIELD_STEP,
         'events': {0: _GATHER, 120: _GATHER},
+    },
+    # 마왕전: 달팽이(Lv25)가 마왕성 안에서 타락천사 마왕과 싸운다. 첫 1초는 입장 페이드라 편집 때 자른다 (게임 tools/steam_shots.py 'boss' 방식). 성 입장 연출이 끝날 때까지 미리 돌린다
+    'boss_angel': {
+        'setup': "()=>{const G=__G;G.SAVE.diff.max=5;G.SAVE.shards=999;G.SAVE.diff.sel=4;G.startGame('snail');window.__rt=2;G.P.bossK='angel';__lv(25);G.enemies.length=0;G.raiseCastle();G.enterArena();}",
+        'after': "()=>{const G=__G;for(let k=0;k<1800;k++){if(G.arena&&G.boss&&k>240)break;if(G.state!=='play'){if(!__s()){try{G.pick(0)}catch(e){}}continue}G.P.hp=G.P.max;G.P.inv=9;G.tick(1/30)}return [!!G.arena,!!G.boss]}",
+        'settle': 6000,
+        'step': _ARENA_STEP,
+        'events': {},
     },
     # 막 떨어진 0진화 새끼 늑대가 적에게 둘러싸이는 장면 ('먹이' 시절)
     'wolf_prey': {

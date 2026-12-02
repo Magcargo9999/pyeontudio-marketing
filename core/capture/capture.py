@@ -7,7 +7,7 @@
   URL      게임 빌드 파일 주소 (file://... 또는 https://...)
   READY    게임이 다 불러와졌는지 확인하는 JS 식
   HELP     처음 한 번 실행할 JS (테스트용 함수 등록)
-  SCENES   {장면 이름: {'setup': JS, 'wait': JS 식(선택), 'after': JS(선택), 'step': JS, 'events': {프레임 번호: JS}, 'dsf': 배율}}
+  SCENES   {장면 이름: {'setup': JS, 'wait': JS 식(선택), 'after': JS(선택), 'settle': ms(선택), 'step': JS, 'events': {프레임 번호: JS}, 'dsf': 배율}}
            step은 (a)=>{...} 형태로, 한 프레임 진행하고 상태 문자열을 돌려준다.
            'play'가 아니면 adapter의 RESOLVE(선택창 처리 JS)를 부른다.
   AUDIO    (선택) 'webaudio' 이면 core/capture/webaudio_tape.js 로 게임이 WebAudio로 합성하는 소리를
@@ -59,6 +59,8 @@ async def run(game, scene, w, h, sec, fps, out, audio=True):
             await pg.wait_for_function(sc['wait'], timeout=150000, polling=500)
         if sc.get('after'):                     # 준비가 끝난 뒤 한 번 더 설정
             await pg.evaluate(sc['after'])
+        if sc.get('settle'):                    # 새로 나온 그림(보스 등)이 다 그려질 때까지 기다리는 시간(ms)
+            await pg.wait_for_timeout(sc['settle'])
         await pg.wait_for_timeout(400)
         if au:
             await pg.evaluate('()=>__tape.reset()')   # 준비 단계(레벨 올리기 등)에서 난 소리는 버린다
