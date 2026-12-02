@@ -80,3 +80,10 @@
 | 지스타 인디 쇼케이스 2.0 Galaxy | 2026년 109개사, 스팀 메인에 지스타 특별 페이지 | 2027년 11월 — 출시 시점과 맞으면 |
 - **Games Press** 이용 팁(디시 개발 갤 정보글): 보낼 때 **자기 도메인 이메일**이 필요 → 편튜디오 도메인 메일이 있는지 사용자 확인. 보도자료 신뢰도에도 영향.
 출처: https://indiegame.com/en/archives/10980?amp=1 · https://www.gamemeca.com/en/view.php?gid=1782078 · https://www.gamemeca.com/mv.php?gid=1776416 · https://www.thisisgame.com/articles/428218 · https://www.thisisgame.com/articles/410373 · https://gall.dcinside.com/gamechosun/891 · https://www.gamemeca.com/en/view.php?gid=1782505 · https://gall.dcinside.com/m/game_dev/160349
+
+## 7. 일본 매체 편집장 패널 (IDC2025, 2025-11-15) — 확인된 것만
+- 참석: 전격온라인, 파미통.com, Game*Spark, AUTOMATON, Gamer, IGN JAPAN 편집장급.
+- **파미통.com은 하루 약 1,000통 메일**을 받고 자체 취재 포함 하루 40~50건 기사(애니·굿즈 포함). 받은 자료를 다 싣지 않고 매체 색에 맞춰 고름 → 편집자 손이 덜 가는 보도자료(`core/templates/presskit.md` 끝 절)가 결정적.
+- 매체별 기준(2쪽)은 본문이 보이지 않아 미확인.
+- 같은 매체 관련 기사 제목만 메모: 일본 개인 개발자들 사이에서 "개발비 부담 없이 홍보만 하고 퍼블리셔 몫 90%" 같은 조건 제안 사례가 화제(GameBusiness 2026-09) → 퍼블리셔 제안이 오면 조건을 꼼꼼히(사용자 판단).
+출처: https://www.gamebusiness.jp/article/2025/11/28/25611.html (1쪽만 열람 가능)
