@@ -9,7 +9,7 @@
 | 매달 둘째 토 | #スーパーゲ制デー (일본어 — 게임 번역 후) | 〃 | 〃 |
 | **2026-12-31** | Inven AI팟벤 행사 마감 (AI 사용 여부 먼저) | 사용자 | `research/channels/korea-communities.md` |
 | 12-17 ~ 01-04 | 스팀 겨울 세일 (우리와 무관, 이 기간 큰 발표는 묻힘) | — | Steamworks |
-| 2027-01 중순 | **스팀 상점 페이지 공개 (사용자 예상)** → 전 채널 링크 교체, 방송 가이드라인·프레스킷 공개, r/survivorslikes 목록 등록 요청 | 사용자 + Claude | `core/templates/steam_page_checklist.md` |
+| 2027-01 중순 | **스팀 상점 페이지 공개 (사용자 예상)** → 순서는 `core/templates/page_reveal_runbook.md`(D-14~D+14). 전 채널 링크 교체, 펨코·디시 이정표 글, 방송 가이드라인·프레스킷 공개, r/survivorslikes 목록 등록 요청 | 사용자 + Claude | `core/templates/steam_page_checklist.md` |
 | **2027-01-31 16:00 JST** | BitSummit High 출전 신청 마감 (심사비 2,750엔) | 사용자 | `research/channels/press-events.md` |
 | **2027-02 중순 (예상, 2026년엔 2-20)** | INDIE Live Expo 봄 회차 'INDIE Waves' 무료 응모 마감 — 15초 플레이 영상 + 30초 트레일러 → 4월 방송(한·일·중·영) | Claude 영상, 사용자 응모 | `press-events.md` 1절 |
 | 2027-02 ~ 03 | KOCCA 코리아 인디게임 데브캠프 공고(2026년엔 2/23~3/23) | 사용자 | 〃 4절 |

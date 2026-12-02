@@ -180,7 +180,7 @@ games/
 - [x] 조사 1회차 (2026-12-02)
 - [x] 조사 2회차: 고전·국산 사례, 서바이버류 서브레딧·목록, 스팀 짧은 설명 구조, 일본·대만 언론 창구, BitSummit·지원사업 달력, 방송(치지직·SOOP) 판과 방송인 후보, 일본 VTuber, 경쟁작 비교, 가격 분포, Megabonk·슬롯바운드 사례, 일본 なろう·대만 라노벨 장르 말투, 루리웹 공지 (2026-12-02)
 - [x] 영상: 소리 동기 녹음, 도트 자막·끝 화면, 진화 순간·9지옥 반전 장면, 전후 비교 도구, 행사 그림 도구, 시안 C 샘플
-- [x] 스팀 상점 준비표(`core/templates/steam_page_checklist.md`)
+- [x] 스팀 상점 준비표(`core/templates/steam_page_checklist.md`) · 페이지 공개 날 실행표(`core/templates/page_reveal_runbook.md`, D-14~D+14)
 - [x] 방송·영상 가이드라인 틀, 프레스킷 틀 (`core/templates/`, 문구는 스킬 승인 후)
 - [x] 크리에이터·방송인 공개 업무 메일 10곳 수집(나머지는 유튜브 버튼 — 사용자 확인) (`games/hell-survive/creators.md` 끝)
 - [x] 조사 3회차(저녁): 주간 입력 도구, 스팀 태그 실측, 디시 AI 갤·뱀서 갤, 펨코 1인 개발 포텐 사례, 루리웹 개발 게시판, EAIGC·INDIE Live Expo·KOCCA 제작지원 조건, 유튜브 1인 개발 영상 반응, 트레일러 초안 도구(concat.py)
