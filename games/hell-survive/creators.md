@@ -128,3 +128,17 @@
 | KUROROJI (일본) | kuroroji.ch@youdaoads.com (광고 대행사 주소로 보임) | 출시일 소개형 |
 | PFY玩給你看 (대만) | playforyoutw@gmail.com | |
 | 버튼만 있음 | 혜안, 김더미, 겜노인, 근가놈, 롱수칸, sasatikk, けそポテト, ハヤトの野望, あきピヨ, Tama, Hultutigamer, 老皮, 하비홀릭, 박메샤 | 사용자 확인 필요 |
+
+## 키 배포·연락 도구 (스팀 페이지·데모 이후, 2026-12-02 조사)
+| 도구 | 방식 | 비용 | 메모 |
+|---|---|---|---|
+| **Steam Curator Connect** | Steamworks 안에서 큐레이터에게 직접 보냄. 태그·언어로 거르기, **최대 100명·각 5카피** | 무료 | 키가 밖으로 안 새는 가장 안전한 길 |
+| Keymailer(퍼블리셔 쪽은 2025년 말 Partnier로 이름 변경) | 크리에이터가 키를 요청해 옴(수동형) | 무료+유료 | 인디 가입 승인이 늦다는 후기 |
+| Woovit | 캠페인 열면 검증된 크리에이터가 신청 | 무료+유료 | 검증이 더 엄격 |
+| Lurkit · Terminals.io · PressEngine · Gamosy | 비슷한 중개 | 유료 위주 | 비용·신청은 사용자 결정 |
+- **찬 메일(모르는 방송인에게 직접)은 답장률이 거의 0**, 신청형 플랫폼은 훨씬 높다는 정리(Steam Page Analyzer). 실패 원인은 문장보다 **고르는 단계**(장르 안 맞는 사람에게 보냄).
+- 구독자 수백만 채널은 주당 수백 통을 받음 → 소형·중형부터(우리 표의 '소형' 층).
+- "스트리머인데 키 달라"는 일반 메일은 사기·되팔이 가능성 — 플랫폼 검증 또는 채널 확인 후.
+- 스팸함 문제: 자기 도메인 메일 + 발송 인증(SPF·DKIM) 설정이 먼저라는 조언(Fix Gaming Channel 2025-12). 국내 Games Press 팁과 같은 결론(`research/channels/press-events.md` 6절).
+- 메일 구조: 왜 연락했는지 한 줄 → 무엇을 바라는지 → 게임 한 줄 + GIF → 링크. 짧고 개인화(impress.games).
+출처: https://www.steampageanalyzer.com/blog/how-to-get-streamers-to-play-your-game · https://games.gg/news/steam-key-distribution-pricing/ · https://www.abratabia.com/game-marketing/game-influencer-marketing.php · https://itch.io/t/2962062/how-can-i-distinguish-phishing-emails-from-these-types-of-emails · https://www.fixgamingchannel.com/tag/streamer-outreach/ · https://impress.games/blog/how-to-get-content-creators-attention
