@@ -3,7 +3,7 @@
 
 | 날짜 | 일 | 누가 | 근거 |
 |---|---|---|---|
-| 지금 ~ | 디시 인디게임 개발 갤 일지 시작(5회 쌓여야 스팀 페이지 때 [HIT] 조건) | 사용자 | `games/hell-survive/channels.md` |
+| 지금 ~ | 디시 **AI 게임 개발 갤** 일지 시작 → 스팀 페이지 공개 무렵 **인디 게임 개발 갤**로 옮겨 5회 이상([HIT] 조건) | 사용자 | `games/hell-survive/channels.md` 디시 순서 절 |
 | 지금 ~ | 채널 프로필 채우기(X·스레드 빈 상태) → 첫 글 3~5개 미리 | 사용자 승인 | `core/templates/profile_setup.md` |
 | 매주 토 | #ScreenshotSaturday 클립 | Claude 준비, 승인 후 예약 | `research/growth/x-rituals.md` |
 | 매달 둘째 토 | #スーパーゲ制デー (일본어 — 게임 번역 후) | 〃 | 〃 |
