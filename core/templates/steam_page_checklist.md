@@ -28,6 +28,42 @@
 ## 3. 태그 후보 (경쟁작 공통)
 Action Roguelike · Bullet Heaven(탄막 천국) · Bullet Hell · Roguelite · Pixel Graphics · Dark Fantasy · 2D · Singleplayer — 20개 중 앞쪽 몇 개가 가장 중요. 상위 5개는 사용자와 정한다.
 
+### 3-1. 경쟁작 실제 태그 (스팀 상점 '인기 사용자 태그' 앞 12개, 2026-12-02 확인)
+| 게임 | 가격(US) | 앞쪽 태그 |
+|---|---|---|
+| Vampire Survivors | $4.99 | Action Roguelike · Bullet Hell · Roguelite · Pixel Graphics · Vampires · 2D |
+| Megabonk | $9.99 | Bullet Heaven · Action Roguelike · Roguelike · Roguelite · Indie · Bullet Hell |
+| Halls of Torment | $6.66 | Action Roguelike · Roguelite · Bullet Hell · Pixel Graphics · **Dark Fantasy** · Action RPG |
+| Brotato | $4.99 | Roguelike · Singleplayer · Bullet Hell · Action Roguelike · Local Co-Op · Bullet Heaven |
+| 20 Minutes Till Dawn | $4.99 | Action Roguelike · Bullet Hell · Survival · Roguelite · Shoot 'Em Up · Top-Down Shooter |
+| Death Must Die | $6.99 | Early Access · Action Roguelike · Bullet Hell · Roguelite · Pixel Graphics · RPG |
+| HoloCure | 무료 | Pixel Graphics · Bullet Heaven · Anime · Action Roguelike · Bullet Hell · **Cute** |
+| Soulstone Survivors | $14.99 | Bullet Heaven · Action Roguelike · Roguelite · Bullet Hell · Action RPG · Roguelike |
+| DRG: Survivor | $27.96 | Dwarves · Action Roguelike · Bullet Heaven · Roguelite · Bullet Hell · Top-Down Shooter |
+| Hell Forge | $3.99 | Casual · Roguelike · Roguelite · 2D · Pixel Graphics · Dark Fantasy |
+| Hell Survivors | $7.99 | Early Access · Action Roguelike · Bullet Hell · Shoot 'Em Up · Top-Down Shooter · Roguelite |
+| Slotbound | $9.99 | Strategy · **Artificial Intelligence** · Auto Battler · Roguelike · Pixel Graphics · Roguelite |
+- 사용자 태그는 플레이어가 붙인다. **슬롯바운드는 AI 사용 공개 뒤 플레이어들이 'Artificial Intelligence' 태그를 2번째로 올렸다** → AI 공개 시 이 태그가 붙을 수 있음을 감안(`research/steam-ai-disclosure.md`).
+- 장르 핵심 4개(Action Roguelike · Bullet Heaven · Bullet Hell · Roguelite)는 거의 모두 공통 — 이걸로는 구별이 안 된다. 구별은 5번째 이후 태그가 한다(Vampires · Dwarves · Anime · Dark Fantasy).
+
+### 3-2. 우리만의 태그 칸 — 스팀 태그 조합별 게임 수 (출시·미출시 게임 포함, 2026-12-02)
+| 조합 | 게임 수 |
+|---|---|
+| Bullet Heaven 전체 | 1,883 |
+| + Pixel Graphics | 708 |
+| + Dark Fantasy | 306 |
+| + Cute | 261 |
+| + Demons | 99 |
+| + Mythology | 52 |
+| + Boss Rush | 47 |
+| + Demons + Pixel | 37 |
+| **+ Villain Protagonist** | **6** (출시작 중 리뷰 많은 건 Be My Horde 1,453개·83%뿐) |
+| Action Roguelike + Villain Protagonist | 30 |
+- 게임 소재와 맞는 태그: **Villain Protagonist**(먹이가 마왕이 됨 — 거의 빈 칸), **Demons**, **Mythology**(불교·그리스·이집트 지옥 겹침), **Boss Rush**(보스 러시 모드), **Cute**(초반 작고 귀여운 주인공 — 톤앤매너 문서), Dark Fantasy.
+- 제안(결정은 사용자): 앞 5개 = Bullet Heaven · Action Roguelike · Pixel Graphics · Villain Protagonist · Dark Fantasy, 뒤에 Roguelite · Bullet Hell · Demons · Mythology · Boss Rush · Cute · 2D · Singleplayer.
+- 같은 칸의 새 경쟁작(최근 출시, 지옥·악마 소재): Send Them to Hell(2026-10-27), ERLIK(2026-11-04), DREADMARCH(2026-05), Letifer(2026-01), 차사(CHASA, 2026-11-26), 악귀를 베라!(Akgwi Slash, 2026-11-07).
+출처: https://store.steampowered.com/tagdata/populartags/english · 각 게임 상점 페이지 · https://store.steampowered.com/search/?tags=723991,11333 (태그 id: Bullet Heaven 723991, Villain Protagonist 11333, Demons 9541, Mythology 16094, Boss Rush 11095)
+
 ## 4. 영상
 - 트레일러: 첫 몇 초에 게임 화면, 끝에 위시리스트 요청 (`research/video-references.md`).
 - 스팀은 페이지 맨 앞 영상이 자동 재생 → 첫 장면이 곧 첫인상.
