@@ -78,3 +78,9 @@
 - 서바이버류 서브레딧 이름·규칙·주간 홍보 스레드
 - 일본 매체 투고 창구, BitSummit·デジゲー博 일정
 - 바하무트 GNN 投稿 절차와 외국 개발자 허용 여부, PTT 게임판 규칙
+
+## 디스코드 (2026-12-02 추가 — 지금까지 빠져 있던 갈래)
+- 개발자 모임 서버: Game Dev League(약 13.4만 명), IndieGuild(1인 개발 중심, 17.2만 명 표기), IndieGameCloud(약 1,760명 — 회원의 X 글을 다시 올려 주는 채널과 회원 게임 방송) 등. 개발자끼리라 위시리스트보다 **X 초기 반응·피드백**용.
+- **크리에이터(방송인) 디스코드 중 인디 개발자에게 열린 곳**을 모은 목록이 itch.io에 있음(16 BIT NIGHTS 작성, `#window-into-development` 같은 개발자 채널). 작성자 경고: 목록 밖 크리에이터 서버는 개발자 글을 스팸으로 보는 곳이 많다.
+- 우리 디스코드 서버는 지금은 만들지 않음(사람이 없는 서버는 역효과). 스팀 페이지·데모 이후 "핵심 유저를 출시일에 모으는" 용도로 검토(`research/cases/game-marketing-cases.md` 11절).
+출처: https://thehiveindex.com/topics/game-design/feature/chat/ · https://thehiveindex.com/communities/game-dev-league/ · https://discord.com/servers/indiegamecloud-943715656250060870 · https://itch.io/post/13441493/view-in-topic
