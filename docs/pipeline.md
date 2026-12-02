@@ -154,6 +154,7 @@ games/
 - [ ] **2027-01-31 16:00 JST** BitSummit High(교토, 5/21~23) 출전 신청 여부 — 심사비 2,750엔, 해외 개발자 조건은 신청 페이지에서 확인 (`research/channels/press-events.md`)
 - [ ] 스팀 데모를 언제 낼지 — 자료상 페스트 몇 달 전 데모가 페스트 주 공개보다 위시 중앙값 약 2.5배. 제안: 늦어도 3월 (`research/wishlist-basics.md` 끝 절)
 - [ ] 가격대 (장르 중앙값 $7.99, 국산 4,000~14,000원 — `research/cases/game-marketing-cases.md` 8절)
+- [ ] 간체 중국어도 낼지 — 번체만 내면 간체 이용자 비추천 위험(간체 리뷰 비중 8.4%, `research/localization.md`)
 - [ ] 2027년 국내 지원사업: 데브캠프(2~3월), BIC(4월 접수 → BIGEM), 인디크래프트(4월) — `press-events.md` 4절
 
 **사용자 (스킬 제작 전 필요)**

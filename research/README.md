@@ -17,3 +17,4 @@
 - `channels/press-events.md` — 행사 마감(BitSummit 1/31 등), 일본·대만·영어권 보도자료 창구, 방송 가이드라인(일본 VTuber)
 - `growth/x-rituals.md` — X 정기 태그(#ScreenshotSaturday, 일본 #スーパーゲ制デー 매달 둘째 토요일)와 유행 형식
 - `channels/streaming-kr.md` — 치지직·SOOP 판, 방송 사례, 국산 서바이버류 경쟁작 비교
+- `localization.md` — 일본어 번역 품질 위험, 번체만 지원할 때 간체 비추천 위험
