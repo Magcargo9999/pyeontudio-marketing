@@ -71,6 +71,7 @@ Action Roguelike · Bullet Heaven(탄막 천국) · Bullet Hell · Roguelite · 
   | Letifer | 2026-01-14 | $4.99 | 74개 79% | 악마, 영어만 |
   | 차사 CHASA (국산) | 2026-11-26 | $9.99 | 56개 82% | 저승사자(한국 신화), 5개 언어 |
   | 악귀를 베라! Akgwi Slash (국산) | 2026-11-07 | $7.99 | 20개 100% | 악귀(한국 신화), 5개 언어 |
+  - 낱말 검색(Bullet Heaven 태그 안, 2026-12-02): 'prey' 2개 · 'devour' 8개 · 'evolution' 30개 · 'evolve' 68개 → 영어 제목의 **Prey**와 '포식(devour)'은 거의 빈 낱말, 'evolve'는 흔함. 영어 짧은 설명·태그 문구에서 evolve보다 prey/devour 축이 덜 겹침.
   → 2026년 하반기에만 '지옥·악마·신화 + 서바이버류'가 6개. 우리 구별점은 **'우리가 악마(마왕)가 된다'(Villain Protagonist)와 먹이→마왕 진화**이지 '지옥' 자체가 아님.
 출처: https://store.steampowered.com/tagdata/populartags/english · 각 게임 상점 페이지 · https://store.steampowered.com/search/?tags=723991,11333 (태그 id: Bullet Heaven 723991, Villain Protagonist 11333, Demons 9541, Mythology 16094, Boss Rush 11095)
 
