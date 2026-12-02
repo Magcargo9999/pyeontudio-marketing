@@ -55,3 +55,16 @@
 ※ games.gg의 2027 가이드(11월 기준)에는 "2월 넥스트 페스트 신청 마감 1/10"이 남아 있으나, Valve 2026-11-30 공지로 2월 행사는 취소됨(`research/wishlist-basics.md`). 2차 정리 글은 이렇게 늦을 수 있다.
 
 출처: https://www.kocca.kr/shortUrl/M6Bq · https://gall.dcinside.com/gamedonga/17926 · https://www.gamemeca.com/en/mv.php?gid=1775356 · https://www.invenglobal.com/articles/28340/six-games-from-5th-bigem-cohort-wrap-up-exhibition-at-thailand-game-show · https://www.gamemeca.com/en/mv.php?gid=1775736 · https://www.gamemeca.com/en/view.php?gid=1773732 · https://www.superookie.com/activities/69b0e892205df903374a4c21 · https://www.thisisgame.com/community/32/posts/401347 · https://indiegame.com/?p=19262 · https://games.gg/news/2027년-지원-가능한-인디-게임-쇼케이스-및-프로그램-가이드/
+
+## 5. 스팀 장르 행사 (페스트) — 서바이버류 (2026-12-02)
+- **Valve 공식 행사 페이지 재확인**: 2027-02 넥스트 페스트 "CANCELLED", 2027-06-14~21 편 정상. Valve 테마 페스트는 **출시 예정(Coming Soon) 게임·데모 있는 게임도 참가 가능**.
+- **Steam Bullet Fest(공식)**: 2026-06-08~15에 처음 열림. 서바이버류 커뮤니티가 태그·행사를 요구한 결과로 생겼고(Bullet Heaven 태그 2026-05 신설), 2,759개 게임 참가. **2027년 편은 아직 공식 목록에 없음**(2027 페스트 목록은 6월 초 Mountaineering Fest까지 공개). 열리면 데모 공개 직후 최우선 참가 후보.
+- 제3자(개발자·단체가 여는) 스팀 행사:
+  | 행사 | 시기 | 신청 | 메모 |
+  |---|---|---|---|
+  | Bullet Heaven Festival | 매년 12월 (2026년 4.0) | 2026년판 9/17 마감 | 공식 Bullet Fest를 끌어낸 주최측 |
+  | Raid Survivor Festival (101XP) | 미확인 | 구글 폼 | 서바이버류 전용 |
+  | Roguelike Celebration 스팀 세일 | 가을 | 6~8월 폼 | 로그라이크 행사와 연계 |
+  | The Fun, The Dark, and The Cozy | 2027-02 | 2026-11-15 마감(지남) | 어두운 쪽 인디 |
+- 마감 알림: howtomarketagame.com/festivals 목록이 마감 1~7일 전 메일을 보내 줌(가입은 사용자 결정).
+출처: https://partner.steamgames.com/doc/marketing/upcoming_events?l=english (2026-12-02 열람) · https://partner.steamgames.com/doc/marketing/upcoming_events/themed_sales/bullet_2026 · https://www.gamesunit.de/artikel/steam-launches-a-new-festival-following-a-community-led-push-224925.html · https://www.technobezz.com/news/steam-bullet-fest-2026-offers-deep-discounts-on-over-2700-games-through-june-15 · https://howtomarketagame.com/festivals/ · https://docs.google.com/spreadsheets/d/1NGseGNHv6Tth5e_yuRWzeVczQkzqXXGF4k16IsvyiTE/edit · https://buttondown.com/RoguelikeCelebration/archive/developers-join-the-steam-sale-for-roguelike/
