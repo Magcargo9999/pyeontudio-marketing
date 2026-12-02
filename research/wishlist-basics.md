@@ -99,3 +99,12 @@
 - 준비 권장 시점(playio 정리): 상점 페이지 6개월 전, 데모 **90일 이상** 전, 언론 연락 4~6주 전.
 - **우리 달력에 대입(제안)**: 1월 중순 상점 페이지 → 3월 중 데모(페스트 90일 전) → 4/25 등록 → 6/14~21 페스트 → 7~9월 출시 창(6/24~7/8 여름 세일 피하기). 출시 시점은 사용자 결정.
 출처: https://games.gg/news/steam-next-fest-2027-developer-preparation/ · https://howtomarketagame.com/?p=6521 · https://howtomarketagame.com/?p=6551 · https://www.steampageanalyzer.com/blog/after-steam-next-fest · https://blog.playio.co/steam-next-fest-marketing · https://www.steampageanalyzer.com/blog/steam-next-fest-results · https://app.cinevva.com/guides/steam-next-fest-strategy-gamedeveloper
+
+## 웹판을 더 넓게 — 웹게임 포털·itch.io (2026-12-02, 결정은 사용자)
+우리 게임은 이미 단일 HTML 웹판이라 포털에 올리기 쉬운 편. 단, 장단이 갈린다.
+- **Poki**: 월 1억 이용자·월 10억 플레이(자사 발표). 2026 자사 조사: 웹 게이머의 62%가 웹에서 해 본 뒤 게임을 사거나 받은 적 있다 — **포털 자신의 조사**라 치우칠 수 있음. 승인·광고 SDK·계약 조건 확인 필요(미확인).
+- **CrazyGames**: HTML5·Unity, 2026년 30억 플레이 표기, 개발자 포털로 수익 배분. 조건 미확인.
+- **itch.io**: 서바이버류 HTML5 태그만 424개(최신순 3쪽 기준) — 이미 많음. 방송인이 itch에서 할 게임을 고른다는 개발자 증언(itch 포럼), 반대로 VS는 itch에서 거의 반응이 없었음(`cases` 표). "웹 데모 + 스팀 위시리스트 링크" 조합이 itch 인기 목록에 보임.
+- **반대 의견**: "범위를 정하지 않은 브라우저판은 공짜 마케팅이 아니다 — 스팀 위시리스트를 갉아먹을 수 있다"(2026 기고). 웹판이 너무 완전하면 스팀에서 살 이유가 줄어듦 → 웹판 범위(몇 지옥까지)와 스팀판 차이를 정하는 게 먼저. 넥스트 페스트엔 스팀 데모가 따로 필요(웹판 대체 불가).
+- 제안: 스팀 페이지가 열리면 웹판 첫·끝 화면에 위시리스트 버튼(게임 코드 일 — 사용자). 포털 등록은 웹판 범위 결정 뒤에 검토.
+출처: https://poki.com/blog/state-of-web-gaming-report-2026 · https://respawn.outlookindia.com/gaming/gaming-news/why-mobile-game-developers-are-porting-titles-to-web-browsers · https://tech-insider.org/ie/?p=2687 · https://itch.io/games/newest/html5/tag-survivor-like?page=3 · https://itch.io/post/14354340 · https://dev.to/gamineai/your-itchio-browser-demo-is-not-free-marketing-stop-shipping-unscoped-html5-skus-in-2026-5cbg · https://dev.to/jasonguo/steam-vs-web-in-2026-why-indie-devs-are-moving-to-the-browser-7h3

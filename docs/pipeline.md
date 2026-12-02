@@ -160,6 +160,7 @@ games/
 - [ ] 가격대 (장르 중앙값 $7.99, 국산 4,000~14,000원 — `research/cases/game-marketing-cases.md` 8절)
 - [ ] **게임 번역 일정** — 지금 게임은 한국어뿐. 해외 홍보 시작 시점이 여기에 달림
 - [ ] 간체 중국어도 낼지 — 번체만 내면 간체 이용자 비추천 위험(간체 리뷰 비중 8.4%, `research/localization.md`)
+- [ ] 웹판 범위(몇 지옥까지 무료로 둘지) — 스팀판을 살 이유와 웹 포털(Poki·CrazyGames·itch) 등록 여부가 여기에 달림 (`research/wishlist-basics.md` 끝 절)
 - [ ] 2027년 국내 지원사업: 데브캠프(2~3월), BIC(4월 접수 → BIGEM), 인디크래프트(4월) — `press-events.md` 4절
 
 **사용자 (스킬 제작 전 필요)**
