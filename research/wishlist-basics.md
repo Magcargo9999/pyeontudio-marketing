@@ -72,3 +72,11 @@
 | 2027-03~04 | 데모 완성·QA, 4/25 전 6월 넥스트 페스트 등록 |
 | 2027-05 | 데모 공개 → 위시리스트 메일, 크리에이터에 데모 키·링크 |
 | 2027-06-14~21 | 넥스트 페스트 |
+
+
+## Next Fest 참가 조건 다시 확인 (2026-12-02)
+- 등록은 **데모가 아니라 기본 게임**에서 한다. 기본 게임 상점 페이지가 공개되어 있어야 하고, 행사 시작 때 **스팀 안에서** 누구나 받을 수 있는 데모가 있어야 함.
+- **게임당 한 번만** 참가(2027-06 문서에도 명시) → 6월 한 번에 모든 걸 건다. 그 전에 데모 반응을 다른 경로로 미리 시험.
+- 프롤로그·챕터1처럼 "이미 나온 게임의 짧은 판"은 그 자체로는 참가 불가. 우리가 프롤로그를 먼저 내도 **기본 게임**은 출시 전이면 참가 가능하다고 읽힘(해석, 6월 등록 때 Steamworks 화면으로 확인).
+- 따로 올린 브라우저판(깃허브 웹판)은 스팀 데모를 대신하지 못한다는 2차 정리 글 있음(ziva 체크리스트) → 웹판은 SNS 유입용, 스팀 데모는 별도로 만든다.
+출처: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest?language=english · https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027 · https://ziva.sh/docs/steam-next-fest-demo-checklist

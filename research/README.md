@@ -14,3 +14,4 @@
 | `webnovel-craft.md` | 노벨피아 TOP100 제목 공식, 1화 구조 계측 3편, 홍보로 옮길 기법, 읽기 후보 | 1차 2026-12-02 |
 | `writing-patterns.md` | 디시 개념글 계측, 레딧·X 형식, 스킬 질문 후보 | 1회차 2026-12-02 |
 | `steam-ai-disclosure.md` | 스팀 AI 고지 규칙(2026-01 개정)과 우리 파이프라인 관계 | 2026-12-02 |
+- `channels/press-events.md` — 행사 마감(BitSummit 1/31 등), 일본·대만·영어권 보도자료 창구, 방송 가이드라인(일본 VTuber)
