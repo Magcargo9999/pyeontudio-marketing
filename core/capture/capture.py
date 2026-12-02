@@ -28,11 +28,11 @@ def load_adapter(game):
     return mod
 
 
-async def run(game, scene, w, h, sec, fps, out, audio=True):
+async def run(game, scene, w, h, sec, fps, out, audio=True, zoom=None):
     ad = load_adapter(game)
     sc = ad.SCENES[scene]
     au = getattr(ad, 'AUDIO', None) == 'webaudio' and audio
-    dsf = sc.get('dsf', 1)          # 2면 화면을 절반 크기로 띄우고 2배로 찍는다 (도트가 크게 보임)
+    dsf = zoom or sc.get('dsf', 1)  # 2면 화면을 절반 크기로 띄우고 2배로 찍는다 (도트가 크게 보임, 정수만)
     frames = os.path.join(out, 'frames')
     shutil.rmtree(frames, ignore_errors=True)
     os.makedirs(frames)
@@ -108,10 +108,11 @@ def main():
     ap.add_argument('--fps', type=int, default=30)
     ap.add_argument('--out', default=None)
     ap.add_argument('--no-audio', action='store_true')
+    ap.add_argument('--zoom', type=int, default=None, help='정수 배율(2, 3). 장면 설정 dsf보다 우선')
     a = ap.parse_args()
     w, h = map(int, a.size.split('x'))
     out = a.out or os.path.join(ROOT, 'out', a.game, a.scene)
-    asyncio.run(run(a.game, a.scene, w, h, a.sec, a.fps, out, audio=not a.no_audio))
+    asyncio.run(run(a.game, a.scene, w, h, a.sec, a.fps, out, audio=not a.no_audio, zoom=a.zoom))
 
 
 if __name__ == '__main__':

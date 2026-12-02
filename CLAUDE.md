@@ -33,7 +33,8 @@ python3 core/capture/capture.py hell-survive wolf_prey --size 1080x1920 --sec 15
 python3 core/capture/assemble.py out/hell-survive/wolf_prey/frames out/hell-survive/wolf_prey/clip.mp4
 ```
 - 새 게임은 `games/<게임>/video/adapter.py`에 URL · READY · HELP · RESOLVE · SCENES를 정의하면 된다.
-- 15초 세로 클립 캡처에 약 2분 (1080×1920, 프레임당 약 0.22초).
+- 15초 세로 클립 캡처에 약 2분 (1080×1920, 프레임당 약 0.22초). `--zoom 2`면 약 2배 더 걸림.
+- **세로 쇼츠는 `--zoom 2`가 기본**(정수 2배 — 캐릭터·글자가 휴대폰에서 보임). 자막은 `--cap-y 0.30`(게임 위쪽 안내문과 안 겹침).
 - 게임 소리(WebAudio)는 캡처할 때 같이 녹음된다(`audio.wav`, adapter의 `AUDIO='webaudio'`). assemble.py가 자동으로 붙인다. 끄려면 `--no-audio`.
 - 자막·끝 화면: `assemble.py --cap "0-3:문구" --end "제목|한 줄"` (도트 글꼴, 문구는 스킬 승인 전엔 임시).
 - 스팀 행사·공지 그림: `python3 core/capture/event_cover.py 프레임.jpg 결과.png --size 800x450 --title "제목"` (헤더는 `--size 1920x622`)
