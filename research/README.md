@@ -19,3 +19,14 @@
 - `channels/streaming-kr.md` — 치지직·SOOP 판, 방송 사례, 국산 서바이버류 경쟁작 비교
 - `localization.md` — 일본어 번역 품질 위험, 번체만 지원할 때 간체 비추천 위험
 - `player-voice.md` — 서바이버류 스팀 리뷰 낱말 빈도 4개 언어(시원함·시간 순삭·가성비·반복 피로)
+
+## 3회차 추가 (2026-12-02 저녁)
+- `channels/korea-communities.md` — 디시 AI 갤 공지·활동, 뱀서 갤, **펨코 [PC/콘솔 게임] 1인 개발 포텐 사례(같은 개발자 546 vs 29만)**, 펨코 AI 게시판 규칙, 루리웹 게임 개발·AI 창작 게시판, 인벤 AI팟벤 실제 반응
+- `growth/account-growth-cases.md` 끝 3절 — 유튜브(숫자 공개형 77만 vs 화면 일지 수백), 쓰레드(질문형), X(사건형) 한국 관찰
+- `channels/press-events.md` — EAIGC 조건(상점 페이지 있는 미출시작 가능, 4월 초), **INDIE Live Expo 무료 공모(한국어 양식·4개 언어 방송)**, KOCCA 제작지원 AI 분야 조건, BitSummit 한국 팀 경로 3가지
+- `channels/global-communities.md` 끝 — 바하무트 창작대청 개발일지 반응(수십~수백)
+- `localization.md` 끝 — 스팀 이용자 언어 비중(한국어 약 1.4%)
+- `cases/game-marketing-cases.md` 8-2 — 한·일·대만 지역 가격 실측
+- `writing-patterns.md` 3-2 — 악당 주인공 서바이버류 짧은 설명 구조
+- `player-voice.md` 끝 — 장르 팬이 꼽은 중요 요소
+- 조사 밖 산출물: `core/templates/steam_page_checklist.md` 3-1·3-2·7절(실제 태그·태그 조합 게임 수·새 경쟁작·낱말 겹침·스팀 소식 글), `core/templates/page_reveal_runbook.md`, `games/hell-survive/channels.md` 3회차 종합표
