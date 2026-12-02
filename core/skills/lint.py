@@ -84,6 +84,13 @@ def main():
     tags = re.findall(r'(?<!\w)#\w+', body)
     if len(tags) > ch.get('max_hashtags', 3):
         errs.append(f"해시태그 {len(tags)}개 > {ch.get('max_hashtags', 3)}")
+    # 5-2 톤(게임 톤앤매너 문서: 이모지 금지·느낌표 절제) — 채널 말투가 정해지기 전이라 경고만
+    emo = re.findall(r'[\U0001F300-\U0001FAFF\u2600-\u27BF]', body)
+    if emo and ch.get('warn_emoji', True):
+        warns.append(f"이모지 {len(emo)}개 — 게임 톤앤매너는 이모지 금지(홍보에도 적용할지 스킬에서 정함)")
+    bangs = body.count('!') + body.count('！')
+    if bangs > ch.get('max_bang', 1):
+        warns.append(f"느낌표 {bangs}개 — 톤앤매너는 진짜 경고에만")
     # 6 고지
     if ch.get('needs_ai_notice') and terms.get('uses_ai') is not False:
         if not re.search(rules.get('ai_notice_pattern', 'AI'), body):
