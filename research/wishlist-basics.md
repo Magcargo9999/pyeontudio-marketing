@@ -89,3 +89,13 @@
 - 국산 1인 사례: 슬롯바운드가 출시 4개월 전 스팀 데모 → 위시 10만(`cases/game-marketing-cases.md` 10절).
 - **우리 일정 제안(결정은 사용자)**: 1월 중순 상점 페이지 → 늦어도 3월 스팀 데모(웹판과 별개 앱) → 4/25 넥스트 페스트 등록 → 5월 데모 큰 업데이트 → 6/14~21 페스트. 데모를 낼 때마다 그 자체를 홍보 사건으로 씀.
 출처: https://howtomarketagame.com/2026/04/13/making-sense-of-the-february-2026-steam-next-fest/ · https://www.steampageanalyzer.com/blog/do-steam-demos-increase-sales · https://ziva.sh/blogs/steam-next-fest-2026 · https://www.steampageanalyzer.com/blog/how-to-get-steam-wishlists · https://automaton-media.com/articles/newsjp/steam-20260415-437627/ · https://howtomarketagame.com/?p=5186 · https://app.cinevva.com/guides/steam-next-fest-strategy.html
+
+## 넥스트 페스트 전후 숫자와 출시 시점 (2026-12-02)
+- 2026-02 페스트 중앙값 **806 위시**. 페스트 전 위시 수 r=0.825, 직전 2주 증가 속도 r=0.819 — **결과 대부분은 페스트 전에 정해짐.** 페스트 전 0~999 위시 게임(71개)의 중앙값은 322(Zukowski, games.gg 인용).
+- 2026-06 페스트는 1,000+ 위시 구간 모두 2월보다 중앙값이 높았음(119개 게임 자료). 하루 노출 최고는 4일째.
+- 페스트 전 2,000+ 위시: 3,000+ 획득 비율 82%(28/34) vs 그 아래 27%(10/37) — 6월 2026 자료.
+- 페스트 뒤 위시 증가 속도는 **약 1주면 평소 수준**으로 돌아옴. 끝나고 7~10일 뒤 콘텐츠 하나로 감소를 늦추라는 권고.
+- 출시: 페스트 직후 바로 출시는 비권장("몇 주 뒤가 낫다"), 6개월 넘게 늦추면 위시 → 구매 전환이 떨어짐(페스트 위시의 3개월 내 전환 15~20%, 출시일 전환 중앙값 약 12%).
+- 준비 권장 시점(playio 정리): 상점 페이지 6개월 전, 데모 **90일 이상** 전, 언론 연락 4~6주 전.
+- **우리 달력에 대입(제안)**: 1월 중순 상점 페이지 → 3월 중 데모(페스트 90일 전) → 4/25 등록 → 6/14~21 페스트 → 7~9월 출시 창(6/24~7/8 여름 세일 피하기). 출시 시점은 사용자 결정.
+출처: https://games.gg/news/steam-next-fest-2027-developer-preparation/ · https://howtomarketagame.com/?p=6521 · https://howtomarketagame.com/?p=6551 · https://www.steampageanalyzer.com/blog/after-steam-next-fest · https://blog.playio.co/steam-next-fest-marketing · https://www.steampageanalyzer.com/blog/steam-next-fest-results · https://app.cinevva.com/guides/steam-next-fest-strategy-gamedeveloper
