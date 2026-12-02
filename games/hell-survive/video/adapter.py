@@ -22,15 +22,22 @@ HELP = """()=>{const G=__G;window.__rt=1;window.__fin=0;
 # 선택창(카드·진화)이 뜨면 첫 번째로 넘긴다
 RESOLVE = "()=>{if(!__s()){try{__G.pick(0)}catch(e){}}}"
 
-# 필드: 적을 피하며 맴돌기 (steam_trailer.py STEP 의 field 모드)
+# 필드: 적을 피하며 맴돌기 (steam_trailer.py STEP 의 field 모드). '새 특수 스킬' 안내 상자는 끈다(P.skillTipT=0)
 _FIELD_STEP = """(a)=>{const G=__G,P=G.P,j=G.joy;if(G.state!=='play')return G.state;
  let rx=0,ry=0;for(const e of G.enemies){const dx=P.x-e.x,dy=P.y-e.y,d2=dx*dx+dy*dy;if(d2<90000&&d2>1){const d=Math.sqrt(d2);rx+=dx/d*(1-d/300);ry+=dy/d*(1-d/300)}}
  const w=a.t*0.9;let tx=rx*0.55+Math.cos(w)*0.8,ty=ry*0.55+Math.sin(w)*0.8;const m=Math.hypot(tx,ty)||1,k=Math.min(1,m);
- j.on=true;j.x=tx/m*k;j.y=ty/m*k;P.hp=P.max;G.tick(a.dt);G.render();return G.state}"""
+ j.on=true;j.x=tx/m*k;j.y=ty/m*k;P.hp=P.max;P.skillTipT=0;G.tick(a.dt);G.render();return G.state}"""
 
 # 적을 플레이어 둘레로 모은다 (첫 장면부터 빽빽하게)
 _GATHER = """()=>{const G=__G,P=G.P;if(G.enemies.length<120){for(let i=0;i<40;i++)G.spawnEnemy()}
  for(const e of G.enemies){if(e.boss||e.kind==='boss')continue;const dx=e.x-P.x,dy=e.y-P.y;if(dx*dx+dy*dy>640*640){const a=Math.random()*6.283,r=300+Math.random()*220;e.x=P.x+Math.cos(a)*r;e.y=P.y+Math.sin(a)*r}}}"""
+
+
+# 진화 순간: 레벨업 갈림길 카드가 뜬 화면을 잠깐 보여 주고 고른 뒤 진화 연출까지 찍는다 (쇼츠 시안 C "한 순간")
+_MOMENT_STEP = """(a)=>{const G=__G,P=G.P;window.__hold=window.__hold||0;
+ if(G.state==='levelup'){window.__hold++;if(window.__hold>=(window.__holdN||36)){window.__hold=0;const t=document.getElementById('levelTitle').textContent;const c=G.choices;let i=t.indexOf('갈림길')>=0?window.__rt:t.indexOf('최종')>=0?window.__fin:0;if(c[i]&&c[i].locked)i=c.findIndex(u=>!u.locked);G.pick(i);}G.render&&G.render();return 'play'}
+ if(G.state==='evolve'){G.tick(a.dt);G.render();return 'play'}
+ return (""" + _FIELD_STEP + """)(a)}"""
 
 SCENES = {
     # 최종 진화 늑대가 대군 속에서 싸우는 장면 (세로 시험용)
@@ -38,6 +45,12 @@ SCENES = {
         'setup': "()=>{const G=__G;G.SAVE.chars.wolf=true;G.startGame('wolf');window.__rt=1;__lv(22);G.setT(560);for(let i=0;i<200;i++)G.spawnEnemy();}",
         'step': _FIELD_STEP,
         'events': {0: _GATHER, 45: _GATHER, 90: _GATHER},
+    },
+    # 9레벨 새끼 늑대 → 1초 뒤 10레벨 갈림길 카드 → 진화 연출 → 진화한 모습으로 싸움 (15초 권장)
+    'wolf_evolve': {
+        'setup': "()=>{const G=__G;G.SAVE.chars.wolf=true;G.startGame('wolf');window.__rt=1;__lv(9);G.setT(240);for(let i=0;i<90;i++)G.spawnEnemy();window.__hold=0;window.__holdN=40;}",
+        'step': _MOMENT_STEP,
+        'events': {0: _GATHER, 30: "()=>{const G=__G;G.addExp(G.P.need)}", 150: _GATHER},
     },
     # 막 떨어진 0진화 새끼 늑대가 적에게 둘러싸이는 장면 ('먹이' 시절)
     'wolf_prey': {
