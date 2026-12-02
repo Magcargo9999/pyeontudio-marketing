@@ -18,3 +18,4 @@
 - `growth/x-rituals.md` — X 정기 태그(#ScreenshotSaturday, 일본 #スーパーゲ制デー 매달 둘째 토요일)와 유행 형식
 - `channels/streaming-kr.md` — 치지직·SOOP 판, 방송 사례, 국산 서바이버류 경쟁작 비교
 - `localization.md` — 일본어 번역 품질 위험, 번체만 지원할 때 간체 비추천 위험
+- `player-voice-kr.md` — 서바이버류 한국어 스팀 리뷰 낱말 빈도(시원함·시간 순삭·노가다 피로)
