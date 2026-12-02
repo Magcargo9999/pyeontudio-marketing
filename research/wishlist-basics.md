@@ -80,3 +80,12 @@
 - 프롤로그·챕터1처럼 "이미 나온 게임의 짧은 판"은 그 자체로는 참가 불가. 우리가 프롤로그를 먼저 내도 **기본 게임**은 출시 전이면 참가 가능하다고 읽힘(해석, 6월 등록 때 Steamworks 화면으로 확인).
 - 따로 올린 브라우저판(깃허브 웹판)은 스팀 데모를 대신하지 못한다는 2차 정리 글 있음(ziva 체크리스트) → 웹판은 SNS 유입용, 스팀 데모는 별도로 만든다.
 출처: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest?language=english · https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027 · https://ziva.sh/docs/steam-next-fest-demo-checklist
+
+## 데모 공개 시점 — 자료 (2026-12-02)
+- Zukowski(How To Market A Game) 2026-02 넥스트 페스트 설문(개발자 182명, 자기 보고): **페스트 몇 달 전에 데모를 낸 게임의 위시리스트 중앙값이 페스트 주에 낸 게임의 약 2.5배.** 페스트에서 1.5만+ 얻은 상위 10개 중 5개는 몇 달 전, 4개는 약 1달 전, 깜짝 공개는 1개뿐.
+- 페스트 전 위시리스트 수와 페스트 중 획득량의 상관 r=0.825 → **들고 들어가는 숫자가 결과를 정함.** 권장 하한 2,000+.
+- 페스트 중 위시리스트의 68~88%는 **데모를 안 해 본 사람**이 캡슐·스크린샷·짧은 설명만 보고 누른 것 → 상점 페이지 그림·문장이 데모만큼 중요.
+- 깜짝 공개로 성공한 예는 이미 팔로워 3.2만·위시 20만을 가진 팀들이었음 → 우리에게 해당 안 됨.
+- 국산 1인 사례: 슬롯바운드가 출시 4개월 전 스팀 데모 → 위시 10만(`cases/game-marketing-cases.md` 10절).
+- **우리 일정 제안(결정은 사용자)**: 1월 중순 상점 페이지 → 늦어도 3월 스팀 데모(웹판과 별개 앱) → 4/25 넥스트 페스트 등록 → 5월 데모 큰 업데이트 → 6/14~21 페스트. 데모를 낼 때마다 그 자체를 홍보 사건으로 씀.
+출처: https://howtomarketagame.com/2026/04/13/making-sense-of-the-february-2026-steam-next-fest/ · https://www.steampageanalyzer.com/blog/do-steam-demos-increase-sales · https://ziva.sh/blogs/steam-next-fest-2026 · https://www.steampageanalyzer.com/blog/how-to-get-steam-wishlists · https://automaton-media.com/articles/newsjp/steam-20260415-437627/ · https://howtomarketagame.com/?p=5186 · https://app.cinevva.com/guides/steam-next-fest-strategy.html
