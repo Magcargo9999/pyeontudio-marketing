@@ -39,3 +39,10 @@ Action Roguelike · Bullet Heaven(탄막 천국) · Bullet Hell · Roguelite · 
 - 프레스킷 1페이지 + 보도자료(gamebiz는 영어로 받음).
 
 출처: https://partner.steamgames.com/doc/store/assets · https://partner.steamgames.com/doc/store/assets/libraryassets · https://partner.steamgames.com/doc/store/assets/promos · https://forum.choiceofgames.com/t/for-hosted-games-authors-new-steam-image-sizes/157787 · https://noblesteedgames.com/blog/a-handy-guide-to-graphical-assets-on-your-steam-store-page
+
+## 6. 경쟁작 헤더 캡슐 12개 관찰 (2026-12-02, VS·Brotato·Halls·Megabonk·바벨탑·차사·악귀를 베라!·20MTD·DRG:S·슬롯바운드·Hell Forge·ERLIK)
+- 12개 모두 **그린 키아트 + 큰 로고**. 게임 화면을 그대로 쓴 캡슐은 없음(슬롯바운드는 도트풍 그림이지만 게임 화면은 아님).
+- **빨강·주황·어두운 톤이 절반 이상**(Halls·바벨탑·Hell Forge·ERLIK·VS 배경) → '지옥' 소재로 빨강을 쓰면 묻힌다. 대비색(보라·흑백 등)이나 캐릭터 실루엣으로 구분할 여지.
+- 국산 3종(차사·악귀를 베라!·슬롯바운드)도 헤더 로고는 **영어**.
+- 가장 단순한 Brotato(회색 바탕 + 캐릭터 하나 + 로고)도 작은 크기에서 가장 또렷함 → 작은 캡슐(462×174)에서 읽히는지가 기준.
+- 우리 쪽 메모: 게임 저장소에 키아트·로고 도구(`tools/steam_keyart.py`, `tools/steam_logo.py`)가 이미 있음. 먹이(새끼 늑대) → 마왕 대비를 한 장에 담는 구도가 정체성과 맞음 — 그림 결정은 사용자.
