@@ -65,3 +65,11 @@
 출처
 - https://newsletter.gamediscover.co/p/game-trailers-breaking-down-a-key · https://gameworldobserver.com/2022/09/22/common-game-trailer-mistkaes-indie-developers-steam · https://www.pushtotalk.gg/p/what-can-aaa-games-marketers-learn-from-indies · https://www.keywordsstudios.com/en/about-us/news-events/news/5-top-indie-trailer-tips-from-my-14-years-of-trailer-making/ · https://derek-lieu-yrd2.squarespace.com/blog/2023/4/23/more-trailer-editing-is-not-better-trailer-editing · https://www.pcgamer.com/the-art-of-making-effective-game-trailers · https://gamedeveloper.com/business/the-simplest-trailer-to-make-for-your-steam-page
 - 영상: https://www.youtube.com/watch?v=aS7JqyHdQQA · https://www.youtube.com/watch?v=nfceZHR7Yq0 · https://www.youtube.com/watch?v=GCVIaeK504g · https://www.youtube.com/watch?v=ttWc94idzqc · https://www.youtube.com/watch?v=d_tTjnIpL5c · https://www.youtube.com/watch?v=VUyP21iQ_-g · https://www.youtube.com/watch?v=p85VHMpE0to · https://www.youtube.com/watch?v=tMyCP7_L6dA · https://www.youtube.com/shorts/k4RSsQJ5lJ4 · https://www.youtube.com/shorts/raTpDO3yt2E
+
+
+## 스타일 D안 후보 — 개발자 1인칭 "사건" 쇼츠 (Megabonk 방식, 2026-12-02 추가)
+- 근거: Megabonk 개발자 쇼츠 28개가 편당 17만~528만 회(`cases/game-marketing-cases.md` 9절). 1인 개발 서바이버류에서 가장 큰 성공.
+- 뼈대(40초 안팎): 고정 위 자막(사건 한 줄) → 진짜 플레이어 댓글/기록 → 반응 한 단어 → 맥락(스팀·웹판 화면) → 설명 자막 붙은 플레이 → "더 심해짐" → 큰 숫자 한 방 → 질문형 끝 화면.
+- 우리 재료: 웹판 플레이어 기록·댓글(진짜만), 9지옥 흑백 반전, 진화 순간, 보스 패턴. 큰 피해 숫자는 게임 화면 그대로.
+- 도구: `capture.py`(장면) + `assemble.py --cap`(자막) + `--end`(끝 화면). 댓글 화면은 실제 댓글 캡처를 사용자 확인 후 사용.
+- A·B·C안과 같이 사용자에게 고르게 할 것. 글(자막) 말투는 스킬 승인 후.

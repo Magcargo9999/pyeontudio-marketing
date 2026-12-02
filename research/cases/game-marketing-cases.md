@@ -91,6 +91,23 @@
 → 가격은 사용자 결정. 근거로는 $4.99~7.99 구간이 장르 기대치와 맞고, 웹판 무료가 있으니 스팀판에 무엇이 더 있는지(층·보스·진화)가 가격의 이유가 되어야 함.
 출처: https://store.steampowered.com/search/?tags=723991&category1=998 (평가순, 미국 상점) · 각 상점 페이지
 
+## 9. Megabonk (2025) — 1인 개발 서바이버류 최대 성공, 개발 일지 쇼츠
+- 2025-09-18 출시, $9.99. 2주에 100만 장, 동접 최고 117,336(Hades II 기록을 넘음). 큰 게임들 사이에 낸다고 "미루라"는 말을 계속 들었지만 그대로 냄. 출시 전부터 레딧에 업데이트를 올리며 의견을 받았고, 팔로워가 제안한 적을 실제로 넣음. 출시 후 Northerlion·Vinesauce 같은 방송인이 불을 붙임. — Outlook Respawn, GamingOnLinux, Notebookcheck, eneba(2025-10)
+- **유튜브 채널(@vedinad, 구독 28.8만, 2026-12-02 확인)**: 긴 영상은 2개뿐 — 개발 일지 #1 "Vampire Survivors를 3D로 만드는 중" 162만, 트레일러 35만. 나머지는 **쇼츠 28개, 편당 17만~528만 회**.
+- 쇼츠 제목 공식(단어만 기록): "누가(He/They) + 내 게임을 망가뜨렸다/출시가 망했다/위기다", "~해서 ~를 넣었다(그가 시켜서)", "너무 빠른가?", "이 버그가 게임을 재밌게 만들었다". → **갈등·위기 + 개발자 1인칭**. 실제로는 웃긴 상황을 위기처럼 포장.
+- 가장 많이 본 쇼츠(528만, 42초) 장면 순서 — 프레임 12장 확인:
+  1. 0초: 화면 위에 제목과 같은 문장 고정 자막, 배경은 단색 격자
+  2. 0.7초: **플레이어가 단 실제 댓글**(배지 달린 계정)이 튀어나옴 = 사건의 발단
+  3. 3초: 흐린 게임 화면 + 큰 한 단어 반응
+  4. 6초: 스팀 페이지 캡처(출시했다는 맥락)
+  5. 10~16초: 플레이 화면 + 무엇이 사기인지 설명 자막
+  6. 22초: 검은 화면 큰 글씨 "그런데 더 심해짐" — 한 번 더 끌어올림
+  7. 28~39초: "기다려" → "적이 더" → "보스" → 화면을 채우는 **거대한 피해 숫자**
+  8. 41.5초: 끝 화면 "내 게임 해 봤어?" 질문형 요청
+  - 최상위 댓글(좋아요 2.1만)은 "망가뜨리지 말라면서 망가뜨리는 법을 알려 준다"는 농담 → 시청자가 **장난인 걸 알고 같이 논다**.
+- 우리에게: 1인 개발자인 사용자에게 가장 가까운 성공 모델. 단, 플레이어 댓글은 **진짜만** 쓴다(가짜 반응 금지 규칙). 웹판이 이미 공개돼 있으니 진짜 댓글·기록이 쌓이면 이 형식이 가능. 영상 스타일 D안 후보 (`research/video-references.md`).
+출처: https://www.youtube.com/@vedinad/shorts · https://www.youtube.com/watch?v=G8cOKBacyKU · https://respawn.outlookindia.com/gaming/gaming-guides/megabonk-the-3d-vampire-survivors-like-taking-over-steam · https://www.gamingonlinux.com/2025/10/megabonk-is-a-mega-success-selling-1-million-in-2-weeks-after-being-repeatedly-told-to-delay-it · https://www.notebookcheck.net/Megabonk-beats-Hades-2-s-all-time-record-as-it-morphs-into-Steam-s-new-indie-sensation.1136297.0.html · https://www.eneba.com/hub/?p=38617
+
 ## 6. 이 조사로 바뀌는 우리 계획 (설계서 반영 대상)
 1. 웹판은 20MTD의 "무료 프롤로그"와 같은 역할을 할 수 있다 → 스팀 페이지가 열리면 **스팀 무료 프롤로그/데모**로도 내는 안을 검토(사용자 결정).
 2. 2월 넥스트 페스트는 못 들어감 → **6월 넥스트 페스트(등록 마감 2027-04-25)** 를 큰 목표로. 그 전에 데모 품질(평균 플레이 시간) 측정.
