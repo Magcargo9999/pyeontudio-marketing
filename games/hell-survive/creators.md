@@ -151,3 +151,11 @@
 | 펨코 [PC/콘솔 게임] | beigee | 한 해 플레이 게임 짧은 소감 모음 | 추천 86~146 | 반기·연말 정리글 — 출시 뒤 대상 |
 출처: 펨코 통합검색 2026-12-02 (`research/channels/korea-communities.md` 펨코 절)
 
+
+## 스팀 큐레이터 (장르 전문, 2026-12-02)
+| 큐레이터 | 팔로워 | 메모 |
+|---|---|---|
+| Bullet Heaven Fandom (store.steampowered.com/curator/43402758) | 1,465 | 서바이버류만 650개+ 리뷰한다고 소개. 스팀 그룹 회원 151. 제안을 받는다고 적어 둠 → **Curator Connect 1순위**(데모·출시 때 키, 발송은 사용자) |
+- 큐레이터 팔로워는 대부분 수천 이하(전체 상위 20위 밖은 7천 미만이라는 오래된 집계 — gamedeveloper 'Crunching Steam curators', 연도 오래됨). 큐레이터 추천은 팔로워 홈 화면·태그 페이지에 뜨는 효과라, 장르 전문 소형 큐레이터가 범용 대형보다 맞을 수 있음.
+- 다음 회차: 경쟁작 상점 페이지의 '큐레이터 추천' 목록에서 서바이버류를 자주 다루는 큐레이터 뽑기(로그인 화면에서만 보일 수 있음 — 사용자 화면 필요).
+출처: https://steamcommunity.com/groups/BulletHeavenFandom · https://store.steampowered.com/curator/43402758/ · https://gamedeveloper.com/business/crunching-steam-curators
