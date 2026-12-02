@@ -81,6 +81,16 @@
 
 출처: https://www.buildbox.com/?p=15373 · https://dev.to/guardingpearsoftware/lessons-from-successful-indie-game-developers-le7 · https://gamedeveloper.com/business/six-ways-indie-game-developers-find-success-with-youtube-and-twitch-influencers · https://medium.com/harpeview/6-ways-indie-games-have-done-well-on-youtube-and-twitch-a7ca8efa9d8d · https://www.wayline.io/blog/build-it-they-wont-come-indie-marketing · https://vortexgaming.io/postdetail/464300 · https://www.kocca.kr/global/2023_7+8/sub01_03.html · https://gall.dcinside.com/m/game_dev/194733
 
+## 8. 가격 — Bullet Heaven 태그 200개 (스팀 미국 상점, 평가 좋은 순, 2026-12-02)
+- 유료 193개 중 정가 **중앙값 $7.99**. 2025~2026 출시분 118개도 중앙값 $7.99.
+- 분포(전체): $3 미만 14 · $3~5 47 · $5~7 32 · $7~10 49 · $10~15 36 · $15+ 15. → **$3~10이 2/3**.
+- 장르 대표작 정가: Brotato $4.99 · Halls of Torment $6.66 · Vital Shell $5.99 · Megabonk $9.99 · BALL x PIT $14.99.
+- 국산 서바이버류(원화): Hell Forge 4,000 · ERLIK 6,550 · 악귀를 베라! 8,500 · 차사 9,900 · 바벨탑 14,000.
+- 일본 소개 채널에선 **싼 가격 자체가 제목의 훅**이 됨("350엔으로 하는 ヴァンサバライク" 70.8만 회, `games/hell-survive/creators.md`).
+- 최근 화제작 메모: Antivirus Survivors 2003 Professional(2026-09, $5.99, 리뷰 1,547) — 우스운 콘셉트 한 줄이 제목에 다 들어간 경우.
+→ 가격은 사용자 결정. 근거로는 $4.99~7.99 구간이 장르 기대치와 맞고, 웹판 무료가 있으니 스팀판에 무엇이 더 있는지(층·보스·진화)가 가격의 이유가 되어야 함.
+출처: https://store.steampowered.com/search/?tags=723991&category1=998 (평가순, 미국 상점) · 각 상점 페이지
+
 ## 6. 이 조사로 바뀌는 우리 계획 (설계서 반영 대상)
 1. 웹판은 20MTD의 "무료 프롤로그"와 같은 역할을 할 수 있다 → 스팀 페이지가 열리면 **스팀 무료 프롤로그/데모**로도 내는 안을 검토(사용자 결정).
 2. 2월 넥스트 페스트는 못 들어감 → **6월 넥스트 페스트(등록 마감 2027-04-25)** 를 큰 목표로. 그 전에 데모 품질(평균 플레이 시간) 측정.
