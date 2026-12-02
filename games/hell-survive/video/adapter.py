@@ -104,6 +104,13 @@ for _h in range(1, 10):
         'events': {0: _GATHER, 45: _GATHER},
     }
 
+# 마왕별 장면: 'boss_<id>' — boss_angel과 같은 방식에 마왕 id만 바꾼다(5층 마왕성 무대). id는 게임 소스 BR_ORDER(보스 러시 25종)
+# 다른 지옥 마왕은 그 지옥 무대·그림이 따로 있어 화면이 어긋날 수 있다 → 쓰기 전 시험 캡처로 확인
+for _b in ['monkey', 'eye', 'slm', 'skel', 'shk', 'tox', 'vft', 'qn', 'adm', 'whl', 'kng', 'bear', 'rud', 'lil', 'cvt', 'snk', 'tig', 'dok', 'byu', 'stl', 'ttn', 'hnt', 'amk', 'twa']:
+    _sc = dict(SCENES['boss_angel'])
+    _sc['setup'] = SCENES['boss_angel']['setup'].replace("G.P.bossK='angel'", "G.P.bossK='%s'" % _b)
+    SCENES['boss_' + _b] = _sc
+
 # ---------------- 소리 ----------------
 # 이 게임의 소리는 파일이 아니라 WebAudio 합성이다(효과음·배경음 모두).
 # 'webaudio' = core/capture/webaudio_tape.js 가 AudioContext를 기록용으로 바꿔 소리를 녹음하고,
