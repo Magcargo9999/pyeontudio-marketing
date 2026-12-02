@@ -150,3 +150,16 @@
 - https://v.daum.net/v/20260703103001439 (게임동아 기획) · https://www.thisisgame.com/articles/410373
 - https://marketing.x.com/en_apac/success-stories/how-xbox-gamified-its-japan-launch-on-twitter · https://www.emarketer.com/content/how-win-internet-win-consumers-along-way
 - https://howtomarketagame.com/2024/10/07/what-jonas-tyrollers-games-reveal-about-the-steam-algorithm/ · https://howtomarketagame.com/2023/03/14/frequently-asked-question-about-marketing-your-game/ · https://gtstu.com/indie-game-devlog-audience-growth-youtube-tiktok/ · https://bugnet.io/blog/how-to-start-a-devlog-on-youtube
+
+## 11. 국내 인디 개발자들의 현실 홍보 정리 (게임메카 기획 2편, 2026)
+- **커뮤니티마다 성별·나이·성향·2D/3D 인식이 다르다** — 규칙·분위기에 안 맞으면 배척·차단. 같은 글 복붙 금지(우리 규칙 7과 같음).
+- 개발기 연재는 인스타 일상툰·밈 섞은 가벼운 글이 선호, 장문은 블로그·창작 연재처.
+- 방송인 메일: **행사 파트너 방송인·쇼케이스 방송 준비 중인 방송인**에게 GIF·플레이 영상 붙여 소개. 방송 녹화본 = 무료 플레이 테스트 자료.
+- 공모전: 수상 후 스팀 찜·SNS 유입이 늘었다는 경험담. 상금·보도 효과.
+- 오프라인: 게임쇼는 기대보다 성과가 적은 경우가 많음(크니브스튜디오 사례와 같은 결론), 해외 쇼는 지원 사업으로. **가성비 1위는 명함**(뒷면에 스팀/블로그 QR).
+- 스팀 노출: 넥스트 페스트 데모는 핵심 루프만 짧게(길면 '완주'가 됨). 보도자료는 한 매체 유료 기사보다 여러 매체에 넓게, 주제는 "데모 공개·출시일·개발자 다이어리". 트레일러는 파일 말고 유튜브 링크. 태그는 정체성을 정확히. 상단에 트레일러·스크린샷, 글은 줄이고 GIF.
+- **스트리머 모드**(시청자 이름을 NPC 이름으로 등)가 방송인 어필 포인트 — 게임 기능이라 사용자 판단.
+- 디스코드에 핵심 유저를 모아 출시일에 몰아 사게 하면, 같은 판매량도 **몇 시간에 몰릴 때** 상위 노출에 유리하다는 소개.
+- 현지화: 데모는 최소 영·중·일 권장, 중화권은 번역 품질에 민감(`research/localization.md`).
+- 출시 후: 리뷰 적을 때 부정 리뷰 하나가 크다 → 빠른 답변·로드맵 공개. **업데이트 노출 라운드**(Visibility Rounds) 총 5회, 30일 또는 노출 100만이면 만료 — 큰 할인·업데이트와 맞춰 씀.
+출처: https://www.gamemeca.com/mv.php?gid=1776416 · https://www.gamemeca.com/en/view.php?gid=1772304
