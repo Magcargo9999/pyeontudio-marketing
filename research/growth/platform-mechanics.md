@@ -87,3 +87,8 @@
 - 해시태그는 0~2개(많으면 스팸 신호).
 - **우리 제약**: 답글·커뮤니티 가입은 계정 행동이라 Claude가 마음대로 못 함 → 방법은 두 가지. ① 사용자가 하루 20~30분 답글(대상 글 목록·초안은 Claude가 준비) ② 답글 초안을 건별 승인받아 Buffer… 는 답글 예약을 지원하지 않으므로 사실상 ①. 이 시간을 낼 수 있는지가 X를 첫 채널로 할지 정하는 기준.
 출처: https://www.lilachbullock.com/grow-twitter-following-from-zero/ · https://www.socialpilot.co/it/blog/how-to-get-followers-on-twitter · https://www.indiehackers.com/post/how-to-reach-1-000-followers-on-x-twitter-from-scratch-a-complete-2026-roadmap-04c6c210f2 · https://www.indiehackers.com/post/the-2026-x-growth-system-how-top-creators-engineer-virality-with-threads-replies-quote-posts-66200ecdc5 · https://nopremiumway.pages.dev/ · https://blog.innmind.com/x-growth-playbook-for-startup-founders-2026/
+
+## 인스타 보충 (2026-12-02)
+- **체험 릴스(Trial Reels)**: 팔로워가 아닌 사람에게만 먼저 보여 주고, 반응이 좋으면 나중에 팔로워에게도 공개. 그리드에 안 남아 형식 실험용. 2024-12 프로페셔널 계정 대상 출시 → 2025-07 Mosseri가 "팔로워 1,000+·공개 계정"으로 범위를 밝힘(자료 엇갈림). **우리 계정(팔로워 0)은 아직 못 쓸 가능성이 큼** — 앱에서 'Trial' 토글이 보이는지 사용자 확인. 1,000을 넘으면 훅 A/B 시험 도구로 씀.
+- 2026 릴스 순위: 공유(특히 DM 보내기)·시청 시간·**독창성** 우선. 2026-04부터 남의 것을 주로 다시 올리는 계정을 '모음 계정'으로 분류해 불이익 → 우리는 전부 자체 캡처라 해당 없음, 단 다른 게임 화면을 섞은 "비교" 영상은 조심.
+출처: https://about.fb.com/news/2024/12/trial-reels-try-content-non-followers-first/ · https://techcrunch.com/2024/12/10/instagram-rolls-out-trial-reels-that-arent-shown-to-a-creators-followers · https://socialmediatoday.com/news/instagram-expands-access-trial-reels/752895/ · https://www.socialpilot.co/de/blog/instagram-reels-algorithm · https://buffer.com/resources/instagram-trial-reels/
