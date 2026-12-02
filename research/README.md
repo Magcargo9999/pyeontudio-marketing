@@ -15,3 +15,5 @@
 | `writing-patterns.md` | 디시 개념글 계측, 레딧·X 형식, 스킬 질문 후보 | 1회차 2026-12-02 |
 | `steam-ai-disclosure.md` | 스팀 AI 고지 규칙(2026-01 개정)과 우리 파이프라인 관계 | 2026-12-02 |
 - `channels/press-events.md` — 행사 마감(BitSummit 1/31 등), 일본·대만·영어권 보도자료 창구, 방송 가이드라인(일본 VTuber)
+- `growth/x-rituals.md` — X 정기 태그(#ScreenshotSaturday, 일본 #スーパーゲ制デー 매달 둘째 토요일)와 유행 형식
+- `channels/streaming-kr.md` — 치지직·SOOP 판, 방송 사례, 국산 서바이버류 경쟁작 비교
