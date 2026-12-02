@@ -68,3 +68,15 @@
   | The Fun, The Dark, and The Cozy | 2027-02 | 2026-11-15 마감(지남) | 어두운 쪽 인디 |
 - 마감 알림: howtomarketagame.com/festivals 목록이 마감 1~7일 전 메일을 보내 줌(가입은 사용자 결정).
 출처: https://partner.steamgames.com/doc/marketing/upcoming_events?l=english (2026-12-02 열람) · https://partner.steamgames.com/doc/marketing/upcoming_events/themed_sales/bullet_2026 · https://www.gamesunit.de/artikel/steam-launches-a-new-festival-following-a-community-led-push-224925.html · https://www.technobezz.com/news/steam-bullet-fest-2026-offers-deep-discounts-on-over-2700-games-through-june-15 · https://howtomarketagame.com/festivals/ · https://docs.google.com/spreadsheets/d/1NGseGNHv6Tth5e_yuRWzeVczQkzqXXGF4k16IsvyiTE/edit · https://buttondown.com/RoguelikeCelebration/archive/developers-join-the-steam-sale-for-roguelike/
+
+## 6. 국내 매체 (2026-12-02)
+| 매체 | 길 | 메모 |
+|---|---|---|
+| **인디게임닷컴** | `desk@indiegame.com` 으로 출시 소식·개발 일지·칼럼 투고를 받는다고 공개 | 영어·일본어판도 있어 해외 노출 겸함 |
+| 게임메카 [겜ㅊㅊ] | 매주 주제별 추천. 2026-10 넥스트 페스트 편에 국산 데모 5개(슬롯바운드 포함) 소개 | **넥스트 페스트 참가 자체가 국내 기사 소재**가 됨 |
+| 게임메카 기획 기사 | "소규모 인디의 현실적 홍보 전략"(2026) — 국내 커뮤니티마다 성별·나이·2D/3D 인식 편차가 크다는 개발자 발언, 대기업 인디 지원 프로그램 활용 권유 | 참고 자료 |
+| 디스이즈게임 | 게임 블로거 연재: "리뷰 100개 미만 알짜 인디 10선", "2025년 이후 국산 스팀 게임 순위" | 출시 후 노릴 목록형 기사 |
+| 게임조선 | 인디팀 방문 인터뷰 | |
+| 지스타 인디 쇼케이스 2.0 Galaxy | 2026년 109개사, 스팀 메인에 지스타 특별 페이지 | 2027년 11월 — 출시 시점과 맞으면 |
+- **Games Press** 이용 팁(디시 개발 갤 정보글): 보낼 때 **자기 도메인 이메일**이 필요 → 편튜디오 도메인 메일이 있는지 사용자 확인. 보도자료 신뢰도에도 영향.
+출처: https://indiegame.com/en/archives/10980?amp=1 · https://www.gamemeca.com/en/view.php?gid=1782078 · https://www.gamemeca.com/mv.php?gid=1776416 · https://www.thisisgame.com/articles/428218 · https://www.thisisgame.com/articles/410373 · https://gall.dcinside.com/gamechosun/891 · https://www.gamemeca.com/en/view.php?gid=1782505 · https://gall.dcinside.com/m/game_dev/160349
