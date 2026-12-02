@@ -30,7 +30,7 @@ def main():
     o = a.parse_args()
     cfg = json.load(open(os.path.join(ROOT, 'games', o.game, 'weekly', 'config.json'), encoding='utf-8'))
     repo = cfg['repo']
-    log = subprocess.run(['git', '-C', repo, 'log', f'--since={o.since}', '--pretty=format:%ad\t%h\t%s', '--date=short'],
+    log = subprocess.run(['git', '-C', repo, 'log', f'--since={o.since} 00:00:00', '--pretty=format:%ad\t%h\t%s', '--date=short'],
                          capture_output=True, text=True).stdout.strip().splitlines()
     commits = [l.split('\t', 2) for l in log if l]
     # CHANGELOG에서 그 기간 커밋 제목에 나온 버전 줄을 찾아 붙인다
