@@ -52,6 +52,14 @@ SCENES = {
         'step': _MOMENT_STEP,
         'events': {0: _GATHER, 30: "()=>{const G=__G;G.addExp(G.P.need)}", 150: _GATHER},
     },
+    # 9지옥 판데모니움(지하 41층~). Lv25가 되면 마왕성이 솟으니 Lv22로 둔다. 30초마다 흑백이 뒤바뀌는 순간. 약 1초 뒤 3초 예고, 4초쯤 반전 (게임 tools/tests/pan1040.py 방식)
+    'pan_flip': {
+        'setup': "()=>{const G=__G;G.SAVE.chars.wolf=true;G.SAVE.diff.max=44;G.SAVE.diff.sel=40;G.SAVE.shards=1e7;G.startGame('wolf');window.__rt=1;}",
+        'wait': "()=>__G.state==='play'&&__G.imgReady(['pfloor','pprops','tmob'])",
+        'after': "()=>{const G=__G,P=G.P;__lv(22);P.fset='pan';G.GROUND.clear();G.panClear();G.PANW.ph='b';G.PANW.t=G.PAN.cyc-4.2;for(let i=0;i<80;i++)G.spawnEnemy();}",
+        'step': _FIELD_STEP,
+        'events': {0: _GATHER, 120: _GATHER},
+    },
     # 막 떨어진 0진화 새끼 늑대가 적에게 둘러싸이는 장면 ('먹이' 시절)
     'wolf_prey': {
         'setup': "()=>{const G=__G;G.SAVE.chars.wolf=true;G.startGame('wolf');window.__rt=1;__lv(3);G.setT(150);for(let i=0;i<70;i++)G.spawnEnemy();}",
