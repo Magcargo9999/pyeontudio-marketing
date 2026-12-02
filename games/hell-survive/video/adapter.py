@@ -46,3 +46,9 @@ SCENES = {
         'events': {0: _GATHER},
     },
 }
+
+# ---------------- 소리 ----------------
+# 이 게임의 소리는 파일이 아니라 WebAudio 합성이다(효과음·배경음 모두).
+# 'webaudio' = core/capture/webaudio_tape.js 가 AudioContext를 기록용으로 바꿔 소리를 녹음하고,
+# 캡처가 끝나면 같은 소리를 프레임 시각에 맞춰 다시 합성한다. 게임 코드는 건드리지 않는다.
+AUDIO = 'webaudio'

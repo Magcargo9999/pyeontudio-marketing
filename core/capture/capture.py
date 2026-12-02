@@ -1,7 +1,7 @@
 """게임 화면을 한 프레임씩 진행시키며 캡처한다 (실시간 녹화가 아니라서 같은 장면은 언제 돌려도 같게 나온다).
 
 사용:
-  python3 core/capture/capture.py <게임 폴더 이름> <장면 이름> [--size 1080x1920] [--sec 5] [--fps 30] [--out out/폴더]
+  python3 core/capture/capture.py <게임 폴더 이름> <장면 이름> [--size 1080x1920] [--sec 5] [--fps 30] [--out out/폴더] [--no-audio]
 
 게임마다 games/<게임>/video/adapter.py 가 있어야 한다. adapter가 정하는 것:
   URL      게임 빌드 파일 주소 (file://... 또는 https://...)
@@ -10,9 +10,11 @@
   SCENES   {장면 이름: {'setup': JS, 'step': JS, 'events': {프레임 번호: JS}, 'dsf': 배율}}
            step은 (a)=>{...} 형태로, 한 프레임 진행하고 상태 문자열을 돌려준다.
            'play'가 아니면 adapter의 RESOLVE(선택창 처리 JS)를 부른다.
-결과: <out>/frames/00000.jpg ... (프레임 수 = sec × fps)
+  AUDIO    (선택) 'webaudio' 이면 core/capture/webaudio_tape.js 로 게임이 WebAudio로 합성하는 소리를
+           녹음해 프레임과 같은 시각에 다시 합성한다(게임 코드는 안 건드림). 없으면 소리 없이 캡처만 한다.
+결과: <out>/frames/00000.jpg ... (프레임 수 = sec × fps), 소리가 있으면 <out>/audio.wav
 """
-import argparse, asyncio, importlib.util, os, shutil, sys, time
+import argparse, asyncio, base64, importlib.util, json, os, shutil, sys, time
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -26,13 +28,17 @@ def load_adapter(game):
     return mod
 
 
-async def run(game, scene, w, h, sec, fps, out):
+async def run(game, scene, w, h, sec, fps, out, audio=True):
     ad = load_adapter(game)
     sc = ad.SCENES[scene]
+    au = getattr(ad, 'AUDIO', None) == 'webaudio' and audio
     dsf = sc.get('dsf', 1)          # 2면 화면을 절반 크기로 띄우고 2배로 찍는다 (도트가 크게 보임)
     frames = os.path.join(out, 'frames')
     shutil.rmtree(frames, ignore_errors=True)
     os.makedirs(frames)
+    wav = os.path.join(out, 'audio.wav')
+    if os.path.exists(wav):
+        os.remove(wav)
     n = int(sec * fps)
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -40,13 +46,19 @@ async def run(game, scene, w, h, sec, fps, out):
         pg = await ctx.new_page()
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
+        if au:
+            await pg.add_init_script(path=os.path.join(ROOT, 'core', 'capture', 'webaudio_tape.js'))
         await pg.goto(ad.URL)
         await pg.wait_for_function(ad.READY, timeout=90000)
         await pg.wait_for_timeout(300)
         await pg.evaluate(ad.HELP)
+        if au:
+            await pg.evaluate('()=>__tape.arm()')
         await pg.evaluate(sc['setup'])
         await pg.wait_for_timeout(400)
-        events = sc.get('events', {})
+        if au:
+            await pg.evaluate('()=>__tape.reset()')   # 준비 단계(레벨 올리기 등)에서 난 소리는 버린다
+        events = dict(sc.get('events', {}))
         t0 = time.time()
         i = 0
         guard = 0
@@ -54,14 +66,28 @@ async def run(game, scene, w, h, sec, fps, out):
             guard += 1
             if i in events:
                 await pg.evaluate(events.pop(i))
+            if au:
+                await pg.evaluate(f'()=>__tape.advance({i / fps})')
             st = await pg.evaluate(sc['step'], {'t': i / fps, 'dt': 1 / fps})
             if st != 'play':
                 await pg.evaluate(ad.RESOLVE)
                 continue
             await pg.screenshot(path=os.path.join(frames, f'{i:05d}.jpg'), type='jpeg', quality=92)
             i += 1
+        nsfx = 0
+        if au and i:
+            res = await pg.evaluate(f'()=>__tape.render({i / fps})')
+            nsfx = res.get('nodes', 0)
+            with open(wav, 'wb') as f:
+                f.write(base64.b64decode(res['wav']))
+            res.pop('wav')
+            with open(os.path.join(out, 'audio_info.json'), 'w') as f:
+                json.dump(res, f)
         await b.close()
-    print(f'{scene}: {i}프레임 ({w}x{h}, {fps}fps) {time.time() - t0:.0f}초 · 오류 {len(errs)}개')
+    msg = f'{scene}: {i}프레임 ({w}x{h}, {fps}fps) {time.time() - t0:.0f}초 · 오류 {len(errs)}개'
+    if au:
+        msg += f' · 소리 노드 {nsfx}개 → audio.wav'
+    print(msg)
     for e in errs[:3]:
         print('  오류:', e[:200])
     return i
@@ -75,10 +101,11 @@ def main():
     ap.add_argument('--sec', type=float, default=5)
     ap.add_argument('--fps', type=int, default=30)
     ap.add_argument('--out', default=None)
+    ap.add_argument('--no-audio', action='store_true')
     a = ap.parse_args()
     w, h = map(int, a.size.split('x'))
     out = a.out or os.path.join(ROOT, 'out', a.game, a.scene)
-    asyncio.run(run(a.game, a.scene, w, h, a.sec, a.fps, out))
+    asyncio.run(run(a.game, a.scene, w, h, a.sec, a.fps, out, audio=not a.no_audio))
 
 
 if __name__ == '__main__':
