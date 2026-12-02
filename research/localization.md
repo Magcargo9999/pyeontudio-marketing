@@ -18,3 +18,18 @@
 - 스팀은 지역별 위시리스트 데이터를 보여 줌 → 상점 페이지 공개 후 어느 언어 위시가 많은지 보고 번역 우선순위 조정(Steamworks 현지화 문서).
 - 이용자의 60% 이상이 영어가 아닌 언어로 스팀을 봄(같은 문서).
 출처: https://www.pcgamer.com/games/rpg/a-game-was-unintentionally-listed-as-sh-y-dungeon-on-steam-in-japan-thanks-to-goofed-up-machine-translation · https://automaton-media.com/articles/newsjp/20250718-349780/ · https://www.gamespark.jp/article/2025/08/20/156250.html · https://jp.linkedin.com/in/lee-yungu-927a7222 · https://disp.cc/b/ACG/iihI · https://www.toy-people.com/?p=103372 · https://automaton-media.com/articles/newsjp/indie-20241231-323919/ · https://partner.steamgames.com/doc/store/localization?l=tchinese
+
+## 스팀 이용자 언어 비중 — 한국어만으로 닿는 범위 (2026-12-02 확인)
+스팀 하드웨어·소프트웨어 설문(월별, 자발 응답) 언어 항목 — 최근 값:
+| 언어 | 비중 |
+|---|---|
+| 영어 | 약 37~39% |
+| 간체 중국어 | 약 22% (명절 달엔 50%대로 튀는 등 달마다 크게 흔들림) |
+| 러시아어 | 약 9~10% |
+| **한국어** | **약 1.4%** |
+| 번체 중국어 | 약 1.3% |
+| 일본어 | 이번 확인에서 값 못 봄(미확인) |
+- 읽히는 것: 게임이 한국어뿐이면 스팀 이용자 언어 기준 **1~2% 안에서만** 싸우는 셈. 우리가 고른 4개 언어 중 영어 하나가 나머지 셋보다 훨씬 크다. 간체는 번체의 15배 이상.
+- 주의: 설문 언어 = 클라이언트 언어라 실제 구매 언어와 다를 수 있고(한국 이용자도 영어 클라이언트 사용), 달마다 표본이 출렁인다. 방향만 참고.
+- 우리 결정과의 연결: 스팀 페이지는 한국어만이라도 공개할 수 있지만, **영어 번역 시점이 위시리스트 규모의 상한을 정한다**(`docs/pipeline.md` 9장 '게임 번역 일정').
+출처: https://store.steampowered.com/hwsurvey · https://www.kitguru.net/?p=750761 (2026-10 수치) · https://www.quantumrun.com/consulting/steam-language-statistics/ (변동 설명)
