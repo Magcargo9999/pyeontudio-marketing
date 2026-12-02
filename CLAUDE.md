@@ -1,0 +1,42 @@
+# 편튜디오 마케팅 저장소 — 작업 규칙
+
+편튜디오 게임들의 홍보 작업(조사, 글쓰기 스킬, 영상 캡처, 주간 패키지, 기록)을 모아 두는 비공개 저장소.
+**작업 전에 `docs/pipeline.md`(설계서)를 먼저 읽는다.** 답변은 한국어로 짧게.
+
+## 꼭 지킬 것
+
+1. 글쓰기 스킬(`core/skills/`)이 사용자 승인을 받기 전에는 홍보글을 쓰지 않는다.
+2. 게임 수치·이름은 `games/<게임>/facts.md`에서만 가져온다. [미확인]·[차이] 항목은 쓰기 전에 게임 저장소로 확인한다.
+3. 게임 저장소(예: Magcargo9999/hell-survive)는 읽기만 한다. 이 저장소 작업 때문에 게임 코드를 고치지 않는다.
+4. 도트 그림은 수정·재색칠 금지. 확대는 정수 배율 nearest만.
+5. 계정에 남는 행동(게시·예약·댓글·가입·결제·메일)은 사용자가 그 건을 시킬 때만 한다. Buffer 예약도 건별 승인.
+6. 조사 기록(`research/`)에는 출처 링크와 확인 날짜를 적고, 확인 못 한 것은 그렇게 적는다. 웹소설·기사 문장을 옮겨 적지 않는다.
+7. 영상 파일(mp4)과 캡처 프레임은 커밋하지 않는다(`out/`은 .gitignore). 결과물은 사용자에게 파일로 보낸다.
+8. 결정이 바뀌면 `docs/pipeline.md`를 고치고, 그 사본인 claude.ai 프로젝트 문서 "마케팅 파이프라인 설계서"도 같이 고친다.
+
+## 폴더
+
+```
+core/capture/     캡처 엔진(capture.py) · 영상 조립(assemble.py) — 모든 게임 공용
+core/skills/      글쓰기 스킬 (설계 단계, 아직 비어 있음)
+core/templates/   주간 패키지 틀, 기록표 열 정의
+research/         조사 기록 (주제별 파일)
+games/<게임>/     facts.md · voice.md · video/adapter.py(장면) · weekly/<연-주차>/
+docs/pipeline.md  설계서
+```
+
+## 영상 캡처
+
+```bash
+# 게임 빌드가 먼저 있어야 한다 (hell-survive: python3 src/build.py → build/hell_survive.html)
+python3 core/capture/capture.py hell-survive wolf_prey --size 1080x1920 --sec 15
+python3 core/capture/assemble.py out/hell-survive/wolf_prey/frames out/hell-survive/wolf_prey/clip.mp4
+```
+- 새 게임은 `games/<게임>/video/adapter.py`에 URL · READY · HELP · RESOLVE · SCENES를 정의하면 된다.
+- 15초 세로 클립 캡처에 약 2분 (1080×1920, 프레임당 약 0.22초).
+- 프레임 단위 캡처라 소리가 없다. 소리는 `assemble.py --audio`로 따로 붙인다.
+
+## 커밋
+
+- 작성자: `-c user.name="Magcargo9999" -c user.email="gyubinpyeon@gmail.com"`
+- 메시지는 한국어 한 줄로 무엇을 했는지.

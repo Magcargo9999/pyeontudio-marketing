@@ -1,0 +1,48 @@
+"""먹이에서 마왕까지 — 캡처용 연결 설정.
+
+게임 빌드: hell-survive 저장소에서 `python3 src/build.py` 로 만든 build/hell_survive.html.
+다른 위치면 환경 변수 HELL_SURVIVE_BUILD 에 파일 경로를 넣는다.
+장면 JS는 게임 저장소 tools/steam_trailer.py · tools/h301.py 의 방식을 옮긴 것이다 (게임 코드는 건드리지 않는다).
+"""
+import os
+
+_BUILD = os.environ.get('HELL_SURVIVE_BUILD', '/home/claude/magcargo9999/hell-survive/build/hell_survive.html')
+URL = _BUILD if _BUILD.startswith(('http://', 'https://', 'file://')) else 'file://' + _BUILD
+READY = 'window.__G && __G.ready'
+
+# 테스트 훅 (hell-survive/tools/h301.py 와 같은 내용)
+HELP = """()=>{const G=__G;window.__rt=1;window.__fin=0;
+ const cond=()=>{const P=G.P;if(P.lvl>=3){P.up.thirst=Math.max(1,P.up.thirst||0);P.up.speed=Math.max(2,P.up.speed||0);P.up.heart=Math.max(2,P.up.heart||0);P.lavaT=Math.max(5,P.lavaT);P.poisoned=true;P.bugF0=true;P.low10=true;P.taken10=Math.max(P.taken10||0,9999);}};
+ window.__cond=cond;
+ window.__s=()=>{const s=G.state;const t=document.getElementById('levelTitle').textContent;
+ if(s==='levelup'){const c=G.choices;let i=t.indexOf('갈림길')>=0?window.__rt:t.indexOf('최종')>=0?window.__fin:0;if(c[i]&&c[i].locked)i=c.findIndex(u=>!u.locked);G.pick(i);return true}if(s==='evolve'){G.tick(1/30);return true}return false};
+ window.__lv=(n)=>{let g=0;while(G.P.lvl<n&&g++<9000){if(__s())continue;if(G.state==='play'){cond();G.P.hp=G.P.max;G.P.inv=9;G.addExp(G.P.need);G.tick(1/30)}else break}while(__s());};
+ G.SAVE.set.speed=0;}"""
+
+# 선택창(카드·진화)이 뜨면 첫 번째로 넘긴다
+RESOLVE = "()=>{if(!__s()){try{__G.pick(0)}catch(e){}}}"
+
+# 필드: 적을 피하며 맴돌기 (steam_trailer.py STEP 의 field 모드)
+_FIELD_STEP = """(a)=>{const G=__G,P=G.P,j=G.joy;if(G.state!=='play')return G.state;
+ let rx=0,ry=0;for(const e of G.enemies){const dx=P.x-e.x,dy=P.y-e.y,d2=dx*dx+dy*dy;if(d2<90000&&d2>1){const d=Math.sqrt(d2);rx+=dx/d*(1-d/300);ry+=dy/d*(1-d/300)}}
+ const w=a.t*0.9;let tx=rx*0.55+Math.cos(w)*0.8,ty=ry*0.55+Math.sin(w)*0.8;const m=Math.hypot(tx,ty)||1,k=Math.min(1,m);
+ j.on=true;j.x=tx/m*k;j.y=ty/m*k;P.hp=P.max;G.tick(a.dt);G.render();return G.state}"""
+
+# 적을 플레이어 둘레로 모은다 (첫 장면부터 빽빽하게)
+_GATHER = """()=>{const G=__G,P=G.P;if(G.enemies.length<120){for(let i=0;i<40;i++)G.spawnEnemy()}
+ for(const e of G.enemies){if(e.boss||e.kind==='boss')continue;const dx=e.x-P.x,dy=e.y-P.y;if(dx*dx+dy*dy>640*640){const a=Math.random()*6.283,r=300+Math.random()*220;e.x=P.x+Math.cos(a)*r;e.y=P.y+Math.sin(a)*r}}}"""
+
+SCENES = {
+    # 최종 진화 늑대가 대군 속에서 싸우는 장면 (세로 시험용)
+    'wolf_horde': {
+        'setup': "()=>{const G=__G;G.SAVE.chars.wolf=true;G.startGame('wolf');window.__rt=1;__lv(22);G.setT(560);for(let i=0;i<200;i++)G.spawnEnemy();}",
+        'step': _FIELD_STEP,
+        'events': {0: _GATHER, 45: _GATHER, 90: _GATHER},
+    },
+    # 막 떨어진 0진화 새끼 늑대가 적에게 둘러싸이는 장면 ('먹이' 시절)
+    'wolf_prey': {
+        'setup': "()=>{const G=__G;G.SAVE.chars.wolf=true;G.startGame('wolf');window.__rt=1;__lv(3);G.setT(150);for(let i=0;i<70;i++)G.spawnEnemy();}",
+        'step': _FIELD_STEP,
+        'events': {0: _GATHER},
+    },
+}
