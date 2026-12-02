@@ -30,3 +30,15 @@
 ## 지킬 것
 - 실제 플레이 화면만. 도트 재색칠·수정 금지, 확대는 정수 배율 nearest.
 - 화면 위쪽 게임 안내 배너가 가리는 장면은 타이밍으로 피함(끄는 통로 없음).
+
+## 가로 트레일러 뼈대 (2026-12-02, 초안 sample_T — 사용자 검토 전)
+1920×1080 `--zoom 2`, 29초. 장면(쓴 구간 초): wolf_prey(0.5-4) → wolf_evolve(0.8-4.8, 진화 선택창→진화 섬광) → hell3·hell6·hell9(각 1-3) → wolf_horde(1-5) → boss_angel(3.5-8, 앞 1초는 검은 화면) → pan_flip(2.5-끝, 끝 화면 2.5초).
+```bash
+# 장면 찍기 (각 1~1.5분)
+python3 core/capture/capture.py hell-survive wolf_prey --size 1920x1080 --sec 6 --zoom 2 --out out/trailer_h/wolf_prey
+python3 core/capture/assemble.py out/trailer_h/wolf_prey/frames out/trailer_h/wolf_prey/clip.mp4
+# 잇기
+python3 core/capture/concat.py 결과.mp4 --fade 0.15 out/trailer_h/wolf_prey/clip.mp4@0.5-4 out/trailer_h/wolf_evolve/clip.mp4@0.8-4.8 ...
+```
+- 보스 장면은 마왕 등장 안내문이 화면 위쪽을 크게 덮는다 → 트레일러용이면 안내문 뒤(4초~)만 쓰거나, 자막을 아래쪽에 둔다.
+- 남은 고민(사용자): 첫 3초를 먹이(작은 늑대)로 시작할지 대군·마왕전으로 시작할지(Megabonk 트레일러는 약한 시작 → 대군 컷, `research/video-references.md`). INDIE Live Expo 15초판은 이 중 대군·진화·반전만.
