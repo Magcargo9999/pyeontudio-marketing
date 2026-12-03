@@ -116,3 +116,41 @@ for _b in ['monkey', 'eye', 'slm', 'skel', 'shk', 'tox', 'vft', 'qn', 'adm', 'wh
 # 'webaudio' = core/capture/webaudio_tape.js 가 AudioContext를 기록용으로 바꿔 소리를 녹음하고,
 # 캡처가 끝나면 같은 소리를 프레임 시각에 맞춰 다시 합성한다. 게임 코드는 건드리지 않는다.
 AUDIO = 'webaudio'
+
+
+# ---------------------------------------------------------------------------
+# 1편 늑대 진화 루트 (games/hell-survive/video/ep01-wolf-shotlist.md)
+# 같은 판에서 루트만 바꿔 찍는다: 난수를 고정(init)하고, 갈림길 카드에서 key로 고른다.
+_SEED = """(()=>{let s=20261203;Math.random=function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})();"""
+
+# 선택창: window.__hold 프레임 동안 보여 준 뒤 window.__rk(루트 key) / window.__fk(최종 key)를 고른다.
+# 진화 연출이 끝나면 적을 고리 모양으로 다시 놓고(공격이 보이게), 20프레임 뒤 특수 스킬을 한 번 쓴다. 게임 안내 배너는 숨긴다.
+_RING = """()=>{const G=__G,P=G.P,E=G.enemies;let k=0;for(let i=E.length-1;i>=0;i--){const e=E[i];if(e.boss||e.kind==='boss')continue;if(k>=(window.__ringN||70)){E.splice(i,1);continue}
+ const a=k*2.399,r=230+(k%7)*32;e.x=P.x+Math.cos(a)*r;e.y=P.y+Math.sin(a)*r;k++}}"""
+_ROUTE_STEP = """(a)=>{const G=__G,P=G.P;window.__hold=window.__hold||0;if(G.banner)G.banner.t=0;
+ if(G.state==='levelup'){window.__hold++;if(window.__hold>=(window.__holdN||45)){window.__hold=0;const t=document.getElementById('levelTitle').textContent;const c=G.choices;
+  const want=t.indexOf('최종')>=0?window.__fk:t.indexOf('갈림길')>=0?window.__rk:null;let i=want?c.findIndex(u=>u.key===want):0;if(i<0)i=c.findIndex(u=>!u.locked);if(i<0)i=0;G.pick(i);window.__picked=1;}G.render&&G.render();return 'play'}
+ if(G.state==='evolve'){window.__evo=1;G.tick(a.dt);G.render();return 'play'}
+ if(window.__evo===1){window.__evo=2;window.__post=0;(""" + _RING + """)()}
+ if(window.__evo===2){window.__post++;if(window.__post===20||window.__post===110){P.skT=0;try{G.castSkill()}catch(e){}}}
+ return (""" + _FIELD_STEP + """)(a)}"""
+
+# Lv를 올리며 갈림길은 rk, 최종은 fk(key)로 고른다 (h301의 __lv는 순번으로 고르므로 따로 둔다)
+_LVKEY = """(n,rk,fk)=>{const G=__G;let g=0;const pk=()=>{const t=document.getElementById('levelTitle').textContent;const c=G.choices;
+ const want=t.indexOf('최종')>=0?fk:t.indexOf('갈림길')>=0?rk:null;let i=want?c.findIndex(u=>u.key===want&&!u.locked):0;if(i<0)i=c.findIndex(u=>!u.locked);if(i<0)i=0;G.pick(i)};
+ while(G.P.lvl<n&&g++<9000){if(G.state==='levelup'){pk();continue}if(G.state==='evolve'){G.tick(1/30);continue}if(G.state==='play'){__cond();G.P.hp=G.P.max;G.P.inv=9;G.addExp(G.P.need);G.tick(1/30)}else break}
+ let k=0;while((G.state==='levelup'||G.state==='evolve')&&k++<2000){if(G.state==='levelup')pk();else G.tick(1/30)}}"""
+
+def _wolf_route(rk, lv=9, fk=None):
+    return {
+        'init': _SEED,
+        'setup': "()=>{const G=__G;G.SAVE.chars.wolf=true;G.SAVE.holyBlood=true;G.startGame('wolf');(" + _LVKEY + ")(%d,'%s','%s');G.setT(240);for(let i=0;i<90;i++)G.spawnEnemy();window.__hold=0;window.__holdN=60;window.__evo=0;window.__rk='%s';window.__fk='%s';}" % (lv, rk, fk or '', rk, fk or ''),
+        'step': _ROUTE_STEP,
+        'events': {0: _GATHER, 75: "()=>{const G=__G;__cond();G.addExp(G.P.need)}"},
+    }
+
+for _rk in ('crimson', 'abyss', 'twin'):
+    SCENES['ep1_' + _rk] = _wolf_route(_rk)
+# Lv.20 최종: 혈랑 루트로 Lv.19까지 올린 뒤 최종 카드
+SCENES['ep1_crimson_fin'] = _wolf_route('crimson', lv=19, fk='holy')
+SCENES['ep1_twin_fin'] = _wolf_route('twin', lv=19, fk='')

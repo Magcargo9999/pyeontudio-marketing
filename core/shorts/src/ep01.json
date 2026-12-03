@@ -1,0 +1,124 @@
+{
+ "total": 663,
+ "accent": "#e0384c",
+ "segs": [
+  {
+   "from": 0,
+   "dur": 60,
+   "kicker": "새끼 늑대 · Lv.10",
+   "title": [
+    "세 갈래 길,",
+    "어디로 갈까?"
+   ]
+  },
+  {
+   "from": 120,
+   "dur": 89,
+   "titleAt": 18,
+   "kicker": "1 · 피흡형",
+   "title": [
+    "혈랑"
+   ],
+   "accent": "#e0384c",
+   "badge": {
+    "icon": "ep01/icon_crimson.png",
+    "label": "피의 갈취",
+    "sub": "특수 스킬",
+    "at": 36
+   }
+  },
+  {
+   "from": 209,
+   "dur": 89,
+   "titleAt": 18,
+   "kicker": "2 · 기동형 · 기본 진화",
+   "title": [
+    "심연"
+   ],
+   "accent": "#35d6e8",
+   "badge": {
+    "icon": "ep01/icon_abyss.png",
+    "label": "지옥의 울부짖음",
+    "sub": "특수 스킬",
+    "at": 36
+   }
+  },
+  {
+   "from": 298,
+   "dur": 89,
+   "titleAt": 18,
+   "kicker": "3 · 연타형",
+   "title": [
+    "쌍두"
+   ],
+   "accent": "#e05a90",
+   "badge": {
+    "icon": "ep01/icon_twin.png",
+    "label": "삼두 연쇄 물기",
+    "sub": "특수 스킬",
+    "at": 36
+   }
+  },
+  {
+   "from": 387,
+   "dur": 30,
+   "kicker": "Lv.20 · 최종 진화",
+   "title": [
+    "한 번 더",
+    "갈린다"
+   ],
+   "dim": 0.74
+  },
+  {
+   "from": 441,
+   "dur": 25,
+   "shade": "both",
+   "accent": "#e0384c",
+   "badge": {
+    "label": "성혈랑",
+    "sub": "혈랑 → Lv.20"
+   }
+  },
+  {
+   "from": 466,
+   "dur": 26,
+   "shade": "both",
+   "accent": "#e05a90",
+   "badge": {
+    "label": "삼두 늑대",
+    "sub": "쌍두 → Lv.20"
+   }
+  },
+  {
+   "from": 492,
+   "dur": 45,
+   "kicker": "혈랑 · Lv.20",
+   "title": [
+    "숨은 진화도",
+    "하나 있다"
+   ],
+   "dim": 0.5
+  },
+  {
+   "from": 537,
+   "dur": 60,
+   "kicker": "새끼 늑대 · Lv.10",
+   "title": [
+    "당신은",
+    "어느 쪽?"
+   ]
+  },
+  {
+   "from": 597,
+   "dur": 66,
+   "end": {
+    "note": "개발 중",
+    "title": [
+     "먹이에서",
+     "마왕까지"
+    ],
+    "sub": "FROM PREY TO DEMON LORD"
+   }
+  }
+ ]
+}

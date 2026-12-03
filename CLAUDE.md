@@ -42,7 +42,13 @@ python3 core/capture/assemble.py out/hell-survive/wolf_prey/frames out/hell-surv
 - 바둑판(캐릭터 여러 명): `python3 core/capture/grid.py 결과.mp4 --cols 2 a.mp4 b.mp4 ...` (같은 크기로 찍은 클립만, 크기 변경 없음)
 - 장면 잇기(트레일러): `python3 core/capture/concat.py 결과.mp4 --fade 0.15 a.mp4@0.5-4 b.mp4@1-3 ...` (같은 크기만, 구간은 초). 가로 트레일러 순서는 content-bank 끝 절
 - 소재 목록: `games/<게임>/content-bank.md`
-- **새 쇼츠(2026-12-03~)**: 가로로 찍고 세로로 오려내기(`--size 3840x2160 --zoom 2` → 1080×1920 크롭, 크기 변경 없음) → Remotion 합성 → Motion Reel 방식 비평(장면 계획표 승인 먼저). 도트 자막은 쓰지 않는다. 기준 `research/shortform-refs.md`·`shortform-knowhow.md`
+- **새 쇼츠(2026-12-03~)**: 가로로 찍고 세로로 오려내기(`--size 3840x2160 --zoom 2` → 1080×1920 크롭, 크기 변경 없음) → Remotion 합성 → Motion Reel 방식 비평(장면표 3회 이상, 점수 8). 도트 자막은 쓰지 않는다. 기준 `research/shortform-refs.md`·`shortform-knowhow.md`, 첫 작품 `games/hell-survive/video/ep01-wolf-shotlist.md`
+  ```bash
+  python3 core/shorts/edit.py out/ep1/edl.json out/ep1/vN          # 오려내기·창 이동·컷·소리 잇기 (무손실 base.mkv + base.wav)
+  core/shorts/finish.sh $PWD/out/ep1/vN Ep01Overlay $PWD/out/ep1/vN/x.mp4   # Remotion 글자층(투명 PNG) 겹치기 + -14 LUFS
+  ```
+  - Remotion 프로젝트 `core/shorts/` (글자층 `src/Overlay.tsx`, 장면·문구 `src/ep01.json`). 처음엔 `npm i` 후 `public/fonts/`에 Pretendard woff2 복사(`node_modules/pretendard/dist/web/static/woff2/`). 브라우저는 Playwright Chromium(`remotion.config.ts`)
+  - 루트 비교는 난수 고정 장면(`adapter.py`의 `_SEED`, `ep1_*`)으로 같은 판에서 찍는다. 캡처 장당 약 1.1초(4K)
 - 전/후 비교(위·아래): `python3 core/capture/compare.py 위.mp4 아래.mp4 결과.mp4 --top "먹이" --bottom "마왕"`
 
 ## 주간 입력

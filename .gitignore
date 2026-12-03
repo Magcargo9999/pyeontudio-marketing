@@ -2,3 +2,6 @@ out/
 *.mp4
 *.mov
 __pycache__/
+core/shorts/node_modules/
+core/shorts/public/ep*/
+core/shorts/public/fonts/
