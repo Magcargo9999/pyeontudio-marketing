@@ -100,6 +100,10 @@ def main():
     bangs = body.count('!') + body.count('！')
     if bangs > ch.get('max_bang', 1):
         warns.append(f"느낌표 {bangs}개 — 톤앤매너는 진짜 경고에만")
+    # 5-2b 줄표 — 한 글에 반복되면 AI 신호(사용자 참고 자료 2026-12-03). 쉼표·마침표로 바꿀 수 있으면 바꾼다
+    dashes = len(re.findall(r'[—–]|(?<=\S) - (?=\S)', body))
+    if dashes > rules.get('dash_max', 1):
+        warns.append(f"줄표 {dashes}개 — 한 글에 반복되면 AI 글로 읽힘. 쉼표·마침표로 바꿀 수 있으면 바꾸기")
     # 5-3 AI 말투(사용자 지정: 수식어 많음·주어 안 뺌·번역투) — 경고만
     for pat, why in rules.get('ai_tone_warn', {}).items():
         hits = re.findall(pat, body)
