@@ -63,14 +63,14 @@ const useInOut = (dur: number, delay = 0, exit = true) => {
   return { inn, out, f };
 };
 
-const Kicker: React.FC<{ text: string; color: string; dur: number; exit: boolean }> = ({ text, color, dur, exit }) => {
+const Kicker: React.FC<{ text: string; color: string; dur: number; exit: boolean; top?: number }> = ({ text, color, dur, exit, top = 286 }) => {
   const { inn, out } = useInOut(dur, 0, exit);
   return (
     <div
       style={{
         position: "absolute",
         left: LEFT,
-        top: 214,
+        top,
         display: "flex",
         alignItems: "center",
         gap: 16,
@@ -90,7 +90,7 @@ const Kicker: React.FC<{ text: string; color: string; dur: number; exit: boolean
 };
 
 // 줄마다 가림막 안에서 글자가 아래에서 올라온다 (글자마다 1.3프레임 늦게)
-const Title: React.FC<{ lines: string[]; dur: number; exit: boolean; top?: number; size?: number }> = ({ lines, dur, exit, top = 270, size = 124 }) => {
+const Title: React.FC<{ lines: string[]; dur: number; exit: boolean; top?: number; size?: number }> = ({ lines, dur, exit, top = 340, size = 124 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const out = exit ? interpolate(f, [dur - 6, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
@@ -136,7 +136,7 @@ const Badge: React.FC<{ b: NonNullable<Seg["badge"]>; color: string; dur: number
       style={{
         position: "absolute",
         left: LEFT,
-        top: 1356,
+        top: 1200,
         display: "flex",
         alignItems: "center",
         gap: 22,
@@ -169,7 +169,7 @@ const Shade: React.FC<{ kind: Seg["shade"]; dur: number; exit: boolean }> = ({ k
     <AbsoluteFill style={{ opacity: a }}>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,4,6,0.86) 0%, rgba(8,4,6,0.66) 18%, rgba(8,4,6,0.30) 30%, rgba(8,4,6,0) 42%)" }} />
       {kind === "both" ? (
-        <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(8,4,6,0.72) 0%, rgba(8,4,6,0.35) 20%, rgba(8,4,6,0) 32%)" }} />
+        <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(8,4,6,0.78) 0%, rgba(8,4,6,0.55) 30%, rgba(8,4,6,0) 46%)" }} />
       ) : null}
     </AbsoluteFill>
   );
@@ -192,7 +192,7 @@ const EndCard: React.FC<{ e: NonNullable<Seg["end"]>; color: string; dur: number
     <AbsoluteFill>
       <AbsoluteFill style={{ background: `rgba(8,4,6,${dim})` }} />
       <Sequence from={6} layout="none">
-        <Kicker text={e.note} color={color} dur={dur} exit={false} />
+        <Kicker text={e.note} color={color} dur={dur} exit={false} top={652} />
       </Sequence>
       <Sequence from={8} layout="none">
         <Title lines={e.title} dur={dur} exit={false} top={760} size={150} />

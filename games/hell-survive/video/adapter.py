@@ -154,3 +154,10 @@ for _rk in ('crimson', 'abyss', 'twin'):
 # Lv.20 최종: 혈랑 루트로 Lv.19까지 올린 뒤 최종 카드
 SCENES['ep1_crimson_fin'] = _wolf_route('crimson', lv=19, fk='holy')
 SCENES['ep1_twin_fin'] = _wolf_route('twin', lv=19, fk='')
+
+# 게임 자체 음악(챌린지 피버 BGM, 약 143BPM)을 배경음으로 쓰기 위한 녹음용 장면 — 화면은 안 씀
+SCENES['bgm_fever'] = {
+    'setup': "()=>{const G=__G;G.SAVE.chars.wolf=true;G.SAVE.set.sfx=0;G.SAVE.set.bgm=1;G.startChallenge('wolf');}",
+    'step': """(a)=>{const G=__G;if(G.chal){G.chal.fever=999;}if(G.state==='play'){G.P.hp=G.P.max;G.P.inv=9;}if(G.state==='levelup'){G.pick(0)}if(G.state==='evolve'||G.state==='play'){G.tick(a.dt)}G.render&&G.render();return 'play'}""",
+    'events': {},
+}
