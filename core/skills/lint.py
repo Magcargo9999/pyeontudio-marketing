@@ -91,6 +91,11 @@ def main():
     bangs = body.count('!') + body.count('！')
     if bangs > ch.get('max_bang', 1):
         warns.append(f"느낌표 {bangs}개 — 톤앤매너는 진짜 경고에만")
+    # 5-3 AI 말투(사용자 지정: 수식어 많음·주어 안 뺌·번역투) — 경고만
+    for pat, why in rules.get('ai_tone_warn', {}).items():
+        hits = re.findall(pat, body)
+        if hits:
+            warns.append(f"AI 말투 의심 {len(hits)}곳 — {why}")
     # 6 고지
     if ch.get('needs_ai_notice') and terms.get('uses_ai') is not False:
         if not re.search(rules.get('ai_notice_pattern', 'AI'), body):

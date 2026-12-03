@@ -1,50 +1,55 @@
 {
- "_note": "채널 상한·규칙의 근거: research/growth/platform-mechanics.md, research/writing-patterns.md, games/hell-survive/channels.md. common_ban은 스킬 승인 때 사용자 예시로 보강한다(지금은 후보).",
- "channels": {
-  "x": {
-   "max": 280,
-   "weighted": true,
-   "no_link": true,
-   "max_hashtags": 2
+  "_note": "채널 상한·규칙의 근거: research/growth/platform-mechanics.md, research/writing-patterns.md, games/hell-survive/channels.md. common_ban은 스킬 승인 때 사용자 예시로 보강한다(지금은 후보). ai_tone_warn: 2026-12-03 사용자가 AI 말투 특징으로 꼽은 3가지(수식어 많음·문맥으로 아는 주어를 안 뺌·번역투). 경고만 하고, 승인된 시험 원고로 오탐을 줄인다.",
+  "channels": {
+    "x": {
+      "max": 280,
+      "weighted": true,
+      "no_link": true,
+      "max_hashtags": 2
+    },
+    "threads": {
+      "max": 500,
+      "no_link": true,
+      "max_hashtags": 1
+    },
+    "instagram": {
+      "max": 2200,
+      "soft_max": 300,
+      "soft_note": "피드에선 앞부분만 보임 — 핵심은 첫 줄",
+      "max_hashtags": 5
+    },
+    "shorts_title": {
+      "max": 100,
+      "max_hashtags": 3
+    },
+    "reddit_title": {
+      "max": 300,
+      "max_hashtags": 0
+    },
+    "dc": {
+      "soft_max": 300,
+      "soft_note": "디시 개발 갤 개념글 대부분 300자 이하",
+      "needs_ai_notice": true,
+      "max_hashtags": 0
+    },
+    "note": {
+      "max_hashtags": 5
+    },
+    "bahamut": {
+      "max_hashtags": 3
+    }
   },
-  "threads": {
-   "max": 500,
-   "no_link": true,
-   "max_hashtags": 1
+  "common_ban": {
+    "댓글\\s?(달|남기)면|좋아요\\s?누르면|구독하면.*(추첨|드립)": "미끼 문구(운영 규칙 8)",
+    "역대급|세계\\s?최초|유일한\\s?게임|최고의\\s?게임": "근거 없는 최상급",
+    "^\\s*.{0,20}(소개합니다|소개해 드립니다)": "'~를 소개합니다'로 시작(스킬 후보 규칙: 장면부터)",
+    "(개발도|그림도|코딩도).{0,12}(모르|못하)던\\s?제가|처음으로\\s?만들어\\s?(보았|봤)습니다|소감\\s?부탁": "디시 개발 갤에서 물어뜯기는 'AI 첫 게임' 틀 문구(aidevelop 공지)",
+    "안\\s?팔리면\\s?끝|마지막\\s?꿈|제\\s?전부를": "감성팔이(디시 인디갤 공지)"
   },
-  "instagram": {
-   "max": 2200,
-   "soft_max": 300,
-   "soft_note": "피드에선 앞부분만 보임 — 핵심은 첫 줄",
-   "max_hashtags": 5
-  },
-  "shorts_title": {
-   "max": 100,
-   "max_hashtags": 3
-  },
-  "reddit_title": {
-   "max": 300,
-   "max_hashtags": 0
-  },
-  "dc": {
-   "soft_max": 300,
-   "soft_note": "디시 개발 갤 개념글 대부분 300자 이하",
-   "needs_ai_notice": true,
-   "max_hashtags": 0
-  },
-  "note": {
-   "max_hashtags": 5
-  },
-  "bahamut": {
-   "max_hashtags": 3
+  "ai_notice_pattern": "AI|인공지능|생성형",
+  "ai_tone_warn": {
+    "(에 의해|에 의하여|로 인해|로 인하여|를 통해|을 통해|에 대한|에 있어서|라고 (할|볼) 수 있)": "번역투(사용자 지정 금지 — AI 말투 특징)",
+    "(그것은|이것은|그는|그녀는|우리는|저는|제가|당신은)\\s": "문맥으로 아는 주어를 안 뺌(사용자 지정 금지 — 한국어는 주어를 빼는 편이 자연스러움)",
+    "(매우|굉장히|정말로|아주|너무나|엄청나게|놀랍게도|다채로운|압도적인|몰입감 있는|생생한|독특한)": "수식어 남발(사용자 지정 금지 — AI 말투 특징)"
   }
- },
- "common_ban": {
-  "댓글\\s?(달|남기)면|좋아요\\s?누르면|구독하면.*(추첨|드립)": "미끼 문구(운영 규칙 8)",
-  "역대급|세계\\s?최초|유일한\\s?게임|최고의\\s?게임": "근거 없는 최상급",
-  "^\\s*.{0,20}(소개합니다|소개해 드립니다)": "'~를 소개합니다'로 시작(스킬 후보 규칙: 장면부터)",
-  "(개발도|그림도|코딩도).{0,12}(모르|못하)던\\s?제가|처음으로\\s?만들어\\s?(보았|봤)습니다|소감\\s?부탁": "디시 개발 갤에서 물어뜯기는 'AI 첫 게임' 틀 문구(aidevelop 공지)",
-  "안\\s?팔리면\\s?끝|마지막\\s?꿈|제\\s?전부를": "감성팔이(디시 인디갤 공지)"
- },
- "ai_notice_pattern": "AI|인공지능|생성형"
 }
