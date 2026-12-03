@@ -4,7 +4,7 @@
 사용: python3 core/shorts/edit.py <edl.json> <출력 폴더>
 EDL: {"fps":30, "shots":[{"src":"out/ep1/ep1_crimson", "a":6, "b":81, "x":[1380], "y":120}, ...]}
   a~b   프레임 구간(b 미포함)
-  x     오려내는 창 왼쪽 위치. 한 값이면 고정, [x0, x1]이면 구간 동안 천천히 이동(부드럽게 감속)
+  x     오려내는 창 왼쪽 위치. 한 값이면 고정, [x0, x1]이면 구간 동안 이동(기본 일정 속도, "ease":"inout"이면 천천히 출발·정지)
   y     위쪽 위치(기본 120 = 가운데)
 결과: base.mkv(무손실, 소리 없음), base.wav(48kHz 스테레오)
 """
@@ -22,9 +22,13 @@ for i, s in enumerate(edl['shots']):
     y = s.get('y', (2160 - H) // 2)
     if len(xs) == 1:
         xe = str(xs[0])
-    else:   # 감속 이동: 1-(1-p)^2
+    else:
         x0, x1 = xs
-        xe = f"floor({x0}+({x1 - x0})*(1-pow(1-n/{max(n - 1, 1)},2)))"
+        q = f"(n/{max(n - 1, 1)})"
+        if s.get('ease') == 'inout':   # 천천히 출발해 천천히 멈춤 (카드 화면 훑기)
+            xe = f"floor({x0}+({x1 - x0})*{q}*{q}*(3-2*{q}))"
+        else:                          # 일정한 속도 (게임 화면 흐름, 프레임당 약 1픽셀)
+            xe = f"floor({x0}+({x1 - x0})*{q})"
     p = os.path.join(out, f'p{i:02d}.mkv')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-start_number', str(s['a']),
                     '-i', os.path.join(s['src'], 'frames', '%05d.jpg'), '-frames:v', str(n),

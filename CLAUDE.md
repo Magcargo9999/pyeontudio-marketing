@@ -47,7 +47,7 @@ python3 core/capture/assemble.py out/hell-survive/wolf_prey/frames out/hell-surv
   python3 core/shorts/edit.py out/ep1/edl.json out/ep1/vN          # 오려내기·창 이동·컷·소리 잇기 (무손실 base.mkv + base.wav)
   core/shorts/finish.sh $PWD/out/ep1/vN Ep01Overlay $PWD/out/ep1/vN/x.mp4   # Remotion 글자층(투명 PNG) 겹치기 + -14 LUFS
   ```
-  - Remotion 프로젝트 `core/shorts/` (글자층 `src/Overlay.tsx`, 장면·문구 `src/ep01.json`). 처음엔 `npm i` 후 `public/fonts/`에 Pretendard woff2 복사(`node_modules/pretendard/dist/web/static/woff2/`). 브라우저는 Playwright Chromium(`remotion.config.ts`)
+  - Remotion 프로젝트 `core/shorts/` (글자층 `src/Overlay.tsx`, 장면·문구 `src/ep01.json`). 글꼴은 `@fontsource/hahmlet`(제목)·`@fontsource/ibm-plex-sans-kr`(보조), `npm i`만 하면 된다. 게임 화면 흐름은 한 방향·일정 속도(장면마다 방향 바꾸지 않기). 브라우저는 Playwright Chromium(`remotion.config.ts`)
   - 루트 비교는 난수 고정 장면(`adapter.py`의 `_SEED`, `ep1_*`)으로 같은 판에서 찍는다. 캡처 장당 약 1.1초(4K)
 - 전/후 비교(위·아래): `python3 core/capture/compare.py 위.mp4 아래.mp4 결과.mp4 --top "먹이" --bottom "마왕"`
 

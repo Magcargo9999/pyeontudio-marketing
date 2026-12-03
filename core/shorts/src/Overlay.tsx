@@ -1,8 +1,10 @@
 // 쇼츠 글자층 (투명 배경). 게임 화면 바탕 영상은 ffmpeg로 따로 만들고 마지막에 한 번 겹친다
 // → 도트가 두 번 압축되지 않는다. 장면·문구는 props(JSON)로 받는다.
-import "@fontsource/noto-serif-kr/700.css";
-import "@fontsource/noto-serif-kr/900.css";
-import { loadFont } from "@remotion/fonts";
+import "@fontsource/hahmlet/700.css";
+import "@fontsource/hahmlet/900.css";
+import "@fontsource/ibm-plex-sans-kr/500.css";
+import "@fontsource/ibm-plex-sans-kr/600.css";
+import "@fontsource/ibm-plex-sans-kr/700.css";
 import React, { useEffect, useState } from "react";
 import {
   AbsoluteFill,
@@ -32,8 +34,8 @@ export type Seg = {
 };
 export type OverlayProps = { segs: Seg[]; accent: string };
 
-const SERIF = "'Noto Serif KR', serif";
-const SANS = "Pretendard, sans-serif";
+const SERIF = "Hahmlet, serif";
+const SANS = "'IBM Plex Sans KR', sans-serif";
 const INK = "#f4ece3";
 const LEFT = 84;
 
@@ -42,14 +44,9 @@ const fontsReady = (() => {
   return (texts: string) => {
     if (!p) {
       p = (async () => {
-        await Promise.all(
-          ["SemiBold:600", "Bold:700", "ExtraBold:800"].map((s) => {
-            const [n, w] = s.split(":");
-            return loadFont({ family: "Pretendard", url: staticFile(`fonts/Pretendard-${n}.woff2`), weight: w });
-          }),
-        );
         await document.fonts.load(`900 120px ${SERIF}`, texts);
         await document.fonts.load(`700 120px ${SERIF}`, texts);
+        for (const w of [500, 600, 700]) await document.fonts.load(`${w} 40px ${SANS}`, texts);
         await document.fonts.ready;
       })();
     }
@@ -158,7 +155,7 @@ const Badge: React.FC<{ b: NonNullable<Seg["badge"]>; color: string; dur: number
         {b.sub ? (
           <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 32, color: "rgba(244,236,227,0.76)", letterSpacing: "0.03em" }}>{b.sub}</div>
         ) : null}
-        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 44, color: INK }}>{b.label}</div>
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 44, color: INK }}>{b.label}</div>
       </div>
     </div>
   );
