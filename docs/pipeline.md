@@ -183,6 +183,7 @@ games/
 - [ ] Buffer 발행 시간 조정(지금 기본값, 오전 위주) — 제안: 영상은 저녁 7~9시, 2주 뒤 인사이트로 재조정. 계정 설정이라 승인 필요 (`games/hell-survive/channels.md`)
 
 **사용자 (스킬 제작 전 필요)**
+- [ ] **시험 원고 1차에서 개발자 인상(A 담백 / B 드립 / C 진지)과 말투(반말·존댓말) 고르기** — 채널마다 다르게 골라도 됨. 정의서 초안도 같이 확인 (`games/hell-survive/test-drafts-01.md`, `core/skills/skill-definition-draft.md`)
 - [ ] 영상 레퍼런스 링크 → 시안 A/B/C/D 확정
 - [ ] 글쓰기 스킬 질문 — **1·3·4·8번과 개발자 인상·비교 구조 답 받음, 2번(말투)은 시험 원고 뒤 확정**. 남은 것: 5번 언어(기본: 한국어만), 선택 6~7번은 기본값. 카톡·메모 말투와 싫은 문장 예시(AI 말투 3가지·슬롭 3개·발표 대본)는 받음(`games/hell-survive/voice-samples.md`). 디시·쓰레드에 쓴 공개 글은 아직 없음(`core/skills/skill-design-brief.md` 3장)
 - [ ] 빈 Google 시트 링크 → 기록표 생성
@@ -201,4 +202,5 @@ games/
 - [x] 조사 3회차(저녁): 주간 입력 도구, 스팀 태그 실측, 디시 AI 갤·뱀서 갤, 펨코 1인 개발 포텐 사례, 루리웹 개발 게시판, EAIGC·INDIE Live Expo·KOCCA 제작지원 조건, 유튜브 1인 개발 영상 반응, 트레일러 초안 도구(concat.py)
 - [x] 웹소설 제안 5편 가볍게 읽기(2026-12-02 밤, `research/webnovel-craft.md` 2차)
 - [x] 메인 3작품 정독 35화(가챠 15·검머외 15·오랑캐 5, 2026-12-03, `research/webnovel-craft.md` 3차) — 이어보기 위치 복구(가챠 121·오랑캐 966, 검머외는 2화가 남음)
-- [ ] 글쓰기 스킬 정의서(사용자 답변 후 — 질문지 최종본은 `core/skills/skill-design-brief.md` 3장)
+- [x] 글쓰기 스킬 정의서 초안 v0.1(`core/skills/skill-definition-draft.md`)과 시험 원고 1차 6편(`games/hell-survive/test-drafts-01.md`, 쓰레드용, 인상 3종 × 반말·존댓말, 점검기 오류 0) — 2026-12-03, 사용자 확인 대기
+- [ ] 사용자가 인상·말투를 고른 뒤: 디시 일지 판·X 판 시험 원고 → 정의서 승인 → `core/skills/pyeon-post/SKILL.md` + `games/hell-survive/voice.md`
