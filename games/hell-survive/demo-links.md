@@ -1,6 +1,6 @@
 # 웹 데모 링크 (2026-12-03)
 
-- 데모 주소: https://preytodemonlord.org (Cloudflare Workers 프로젝트 `prey-to-demonlord`)
+- 데모 주소: https://preytodemonlord.org (2026-12-03 공개, v10.78 + 폼 링크. 처음 만든 `prey-to-demonlord` 프로젝트는 재업로드가 안 돼 새 프로젝트로 옮김)
 - 의견·버그 제보 구글 폼(익명 — 이메일 수집 안 함, 로그인 필요 없음, 링크 있는 누구나):
   - 응답 주소: https://docs.google.com/forms/d/e/1FAIpQLSdB0eCTsXMxtdCdLQHS8dYSp7CuPJXpFI_O8kqeyaPpjgdHCg/viewform
   - 편집: https://docs.google.com/forms/d/1b5_Lv0zTqQ8I1mQOrzt9WEfPJLzhN07Zm00NcR4cu7c/edit
