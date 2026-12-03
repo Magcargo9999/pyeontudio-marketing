@@ -4,7 +4,7 @@
 사용:
   python3 core/skills/lint.py hell-survive x 원고.txt
   python3 core/skills/lint.py hell-survive threads - < 원고.txt
-채널: x, threads, instagram, shorts_title, reddit_title, dc, note, bahamut (core/skills/lint_rules.json)
+채널: x, threads, instagram, shorts_title, reddit_title, dc, community, note, bahamut (core/skills/lint_rules.json)
 
 확인하는 것
  1. 길이 — 채널 상한(X는 한·중·일 글자를 2로 세는 가중 길이)
@@ -59,6 +59,10 @@ def main():
         errs.append(f"길이 {n} > 상한 {ch['max']}" + (' (X 가중 길이)' if ch.get('weighted') else ''))
     if ch.get('soft_max') and n > ch['soft_max']:
         warns.append(f"길이 {n} — 권장 {ch['soft_max']} 이하 ({ch.get('soft_note', '')})")
+    if ch.get('min_len') and n < ch['min_len']:
+        warns.append(f"길이 {n} — 권장 {ch['min_len']} 이상 ({ch.get('min_note', '')})")
+    if ch.get('needs_greeting') and not re.search(r'안녕하세요|안녕하십니까|반갑습니다', '\n'.join(body.splitlines()[:3])):
+        warns.append('인사로 시작하지 않음 — 반응 상위 글은 인사와 이름으로 시작하는 비율이 높음(research/post-corpus.md)')
     # 2 링크
     if ch.get('no_link') and re.search(r'https?://|www\.', body):
         errs.append('본문에 링크 — 이 채널은 첫 답글에 둔다(운영 규칙 9)')
