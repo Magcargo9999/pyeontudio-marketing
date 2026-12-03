@@ -1,5 +1,5 @@
 {
-  "_note": "채널 상한·규칙의 근거: research/growth/platform-mechanics.md, research/writing-patterns.md, games/hell-survive/channels.md. common_ban은 스킬 승인 때 사용자 예시로 보강한다(지금은 후보). ai_tone_warn: 2026-12-03 사용자가 AI 말투 특징으로 꼽은 3가지(수식어 많음·문맥으로 아는 주어를 안 뺌·번역투). 경고만 하고, 승인된 시험 원고로 오탐을 줄인다. community 채널(v0.4): 루리웹·아카·인벤 홍보 글 — 300자 하한·인사 시작 경고(계측 1회차).",
+  "_note": "채널 상한·규칙의 근거: research/growth/platform-mechanics.md, research/writing-patterns.md, games/hell-survive/channels.md. common_ban은 스킬 승인 때 사용자 예시로 보강한다(지금은 후보). ai_tone_warn: 2026-12-03 사용자가 AI 말투 특징으로 꼽은 3가지(수식어 많음·문맥으로 아는 주어를 안 뺌·번역투). 경고만 하고, 승인된 시험 원고로 오탐을 줄인다. community 채널(v0.4): 루리웹·아카·인벤 홍보 글 — 300자 하한·인사 시작 경고(계측 1회차). v0.5(계측 2회차): dc의 300자 상한 경고를 뺌(개념글이 짧은 건 잡담 글 때문, 소식 글은 길수록 반응 상위), dc·community에 인사 시작·음슴체 경고.",
   "channels": {
     "x": {
       "max": 280,
@@ -27,10 +27,10 @@
       "max_hashtags": 0
     },
     "dc": {
-      "soft_max": 300,
-      "soft_note": "디시 개발 갤 개념글 대부분 300자 이하",
       "needs_ai_notice": true,
-      "max_hashtags": 0
+      "max_hashtags": 0,
+      "needs_greeting": true,
+      "warn_eumseum": true
     },
     "note": {
       "max_hashtags": 5
@@ -43,7 +43,8 @@
       "min_note": "홍보 게시판(루리웹·아카·인벤)에서 300자 이하 글이 반응 하위에 몰림 — research/post-corpus.md 1회차",
       "needs_greeting": true,
       "needs_ai_notice": true,
-      "max_hashtags": 0
+      "max_hashtags": 0,
+      "warn_eumseum": true
     }
   },
   "common_ban": {

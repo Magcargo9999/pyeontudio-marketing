@@ -63,6 +63,11 @@ def main():
         warns.append(f"길이 {n} — 권장 {ch['min_len']} 이상 ({ch.get('min_note', '')})")
     if ch.get('needs_greeting') and not re.search(r'안녕하세요|안녕하십니까|반갑습니다', '\n'.join(body.splitlines()[:3])):
         warns.append('인사로 시작하지 않음 — 반응 상위 글은 인사와 이름으로 시작하는 비율이 높음(research/post-corpus.md)')
+    if ch.get('warn_eumseum'):
+        ends = [re.sub(r'[\s.!?~…ㅋㅎ]+$', '', s) for s in body.splitlines() if s.strip()]
+        eum = [e for e in ends if re.search(r'(음|함|임|됨|짐|봄|듯|같음|있음|없음|했음|됐음)$', e)]
+        if ends and len(eum) / len(ends) >= 0.3:
+            warns.append(f'음슴체 끝맺음 {len(eum)}줄 — 디시에서 반응 하위에 3~5배 많음. 존댓말 문장이나 명사로 끝나는 목록으로(research/post-corpus.md 2회차)')
     # 2 링크
     if ch.get('no_link') and re.search(r'https?://|www\.', body):
         errs.append('본문에 링크 — 이 채널은 첫 답글에 둔다(운영 규칙 9)')
