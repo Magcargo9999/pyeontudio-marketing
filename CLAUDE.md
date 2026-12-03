@@ -18,6 +18,7 @@
 
 ```
 core/capture/     캡처 엔진(capture.py) · 영상 조립(assemble.py) — 모든 게임 공용
+core/refs/        레퍼런스 영상 수집(refkit.js, 내장 브라우저) · 조립(reasm.py) · 분석(analyze.py)
 core/skills/      글쓰기 스킬 (설계 단계, 아직 비어 있음)
 core/templates/   주간 패키지 틀, 기록표 열 정의
 research/         조사 기록 (주제별 파일)
