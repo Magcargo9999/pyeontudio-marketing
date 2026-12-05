@@ -7,7 +7,7 @@
   URL      게임 빌드 파일 주소 (file://... 또는 https://...)
   READY    게임이 다 불러와졌는지 확인하는 JS 식
   HELP     처음 한 번 실행할 JS (테스트용 함수 등록)
-  SCENES   {장면 이름: {'init': 페이지보다 먼저 실행할 JS(선택), 'setup': JS, 'wait': JS 식(선택), 'after': JS(선택), 'settle': ms(선택), 'step': JS, 'events': {프레임 번호: JS}, 'dsf': 배율}}
+  SCENES   {장면 이름: {'meta': 프레임마다 기록할 JS(선택), 'init': 페이지보다 먼저 실행할 JS(선택), 'setup': JS, 'wait': JS 식(선택), 'after': JS(선택), 'settle': ms(선택), 'step': JS, 'events': {프레임 번호: JS}, 'dsf': 배율}}
            step은 (a)=>{...} 형태로, 한 프레임 진행하고 상태 문자열을 돌려준다.
            'play'가 아니면 adapter의 RESOLVE(선택창 처리 JS)를 부른다.
   AUDIO    (선택) 'webaudio' 이면 core/capture/webaudio_tape.js 로 게임이 WebAudio로 합성하는 소리를
@@ -67,6 +67,7 @@ async def run(game, scene, w, h, sec, fps, out, audio=True, zoom=None):
         if au:
             await pg.evaluate('()=>__tape.reset()')   # 준비 단계(레벨 올리기 등)에서 난 소리는 버린다
         events = dict(sc.get('events', {}))
+        meta = []                               # 장면 'meta' JS가 있으면 찍은 프레임마다 결과를 meta.json에 남긴다(예: 따라갈 적의 화면 위치)
         t0 = time.time()
         i = 0
         guard = 0
@@ -80,7 +81,10 @@ async def run(game, scene, w, h, sec, fps, out, audio=True, zoom=None):
             if st != 'play':
                 await pg.evaluate(ad.RESOLVE)
                 continue
-            await pg.screenshot(path=os.path.join(frames, f'{i:05d}.jpg'), type='jpeg', quality=92)
+            if not any(a <= i < b for a, b in sc.get('skip', [])):   # 'skip': [[a,b]] 구간은 게임만 진행하고 찍지 않는다(편집에서 버릴 부분)
+                await pg.screenshot(path=os.path.join(frames, f'{i:05d}.jpg'), type='jpeg', quality=92)
+            if sc.get('meta'):
+                meta.append(await pg.evaluate(sc['meta']))
             i += 1
         nsfx = 0
         if au and i:
@@ -92,6 +96,9 @@ async def run(game, scene, w, h, sec, fps, out, audio=True, zoom=None):
             with open(os.path.join(out, 'audio_info.json'), 'w') as f:
                 json.dump(res, f)
         await b.close()
+    if meta:
+        with open(os.path.join(out, 'meta.json'), 'w') as f:
+            json.dump(meta, f)
     msg = f'{scene}: {i}프레임 ({w}x{h}, {fps}fps) {time.time() - t0:.0f}초 · 오류 {len(errs)}개'
     if au:
         msg += f' · 소리 노드 {nsfx}개 → audio.wav'

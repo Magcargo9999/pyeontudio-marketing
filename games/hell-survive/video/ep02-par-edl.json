@@ -1,0 +1,1 @@
+{"fps": 30, "top": "out/hell-survive/par_a", "bottom": "out/hell-survive/par_b", "shots": [{"a": 0, "b": 20, "x": 1380, "y": 520}, {"a": 20, "b": 65, "half": true, "x": 420, "y": 60}, {"a": 65, "b": 245, "x": 1380, "y": 520}, {"a": 1240, "b": 1380, "x": 1380, "y": 520}]}

@@ -161,3 +161,75 @@ SCENES['bgm_fever'] = {
     'step': """(a)=>{const G=__G;if(G.chal){G.chal.fever=999;}if(G.state==='play'){G.P.hp=G.P.max;G.P.inv=9;}if(G.state==='levelup'){G.pick(0)}if(G.state==='evolve'||G.state==='play'){G.tick(a.dt)}G.render&&G.render();return 'play'}""",
     'events': {},
 }
+
+
+# ── 2편 평행세계: 같은 판에서 카드 한 장만 다르게 ─────────────────────────────
+# 난수를 장면 시작 때 다시 고정한다(__reseed). 게임 자체 화면 갱신(requestAnimationFrame)도 멈춘다(__noRaf) — 캡처 사이사이 실제 시간에 따라 난수를 써서 같은 판이 갈라지는 것을 막음. 체력 치트 없이 피하기만 하는 자동 조작으로 실제로 싸운다.
+# window.__div = {레벨: 카드 순번}, 고르기 전 카드 화면을 __holdN 프레임 보여 준다. 쓰러지면 쓰러진 화면을 계속 찍는다.
+_SEED2 = """(()=>{const raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=(cb)=>window.__noRaf?0:raf(cb);let s=20261203;window.__reseed=(n)=>{s=n|0};Math.random=function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})();"""
+_PAR_SETUP = """(o)=>{window.__noRaf=1;__reseed(o.seed);const G=__G,S=G.SAVE;S.chars.wolf=true;S.shards=99999;S.diff.max=Math.max(S.diff.max|0,o.tier);S.diff.sel=o.tier;S.diff.fw=false;
+ G.startGame('wolf');const P=G.P;let g=0;while(P.lvl<o.L&&g++<4000){if(G.state==='levelup'){G.pick(0);continue}if(G.state==='evolve'){G.tick(1/30);continue}P.hp=P.max;P.inv=9;G.addExp(P.need);G.tick(1/30)}
+ let k=0;while((G.state==='levelup'||G.state==='evolve')&&k++<2000){if(G.state==='levelup')G.pick(0);else G.tick(1/30)}
+ P.hp=P.max;P.inv=0;if(o.T)G.setT(o.T);for(let i=0;i<(o.sp||0);i++)G.spawnEnemy();
+ window.__div=o.div||{};window.__holdN=o.hold||0;window.__hold=0;window.__lvf=o.lvf;window.__deadF=-1;window.__cards=[];window.__f=0;}"""
+_PAR_STEP = """(a)=>{const G=__G,P=G.P,j=G.joy;window.__f++;if(G.banner)G.banner.t=0;P.skillTipT=0;
+ if(G.state==='dead'){if(window.__deadF<0)window.__deadF=window.__f;G.tick(a.dt);G.render&&G.render();return 'play'}
+ if(G.state==='levelup'){const c=G.choices;if(window.__hold===0)window.__cards.push({f:window.__f,lv:P.lvl,names:c.map(u=>u.name)});
+  if(window.__hold<window.__holdN){window.__hold++;G.render&&G.render();return 'play'}window.__hold=0;
+  let i=window.__div[P.lvl];if(i===undefined)i=0;i=Math.min(i,c.length-1);if(c[i]&&c[i].locked)i=c.findIndex(u=>!u.locked);G.pick(i);window.__cards[window.__cards.length-1].pick=i;return G.state==='levelup'?'levelup':'play2'}
+ if(G.state==='evolve'){G.tick(a.dt);G.render&&G.render();return 'play'}
+ if(G.state==='slot'){const b=document.getElementById('slotLeave');if(b)b.click();window.__slots=(window.__slots||0)+1;return 'slot'}
+ if(G.state!=='play')return G.state;
+ let rx=0,ry=0;for(const e of G.enemies){const dx=P.x-e.x,dy=P.y-e.y,d2=dx*dx+dy*dy;if(d2<90000&&d2>1){const d=Math.sqrt(d2);rx+=dx/d*(1-d/300);ry+=dy/d*(1-d/300)}}
+ const w=a.t*0.9;let tx=rx*0.55+Math.cos(w)*0.8,ty=ry*0.55+Math.sin(w)*0.8;const m=Math.hypot(tx,ty)||1,k=Math.min(1,m);j.on=true;j.x=tx/m*k;j.y=ty/m*k;
+ G.tick(a.dt);G.render&&G.render();return 'play'}"""
+
+
+# ── 잡몹의 하루: 지하 1층 잡몹 한 마리를 따라간다 ───────────────────────────────
+# 혈랑(Lv12)이 오른쪽으로 천천히 걷고(P.spd), 잡몹 무리가 뒤따라온다. 표적(window.__tgt)의 화면 위치를 meta로 남겨
+# 세로 오려내기 창이 그 잡몹을 따라가게 한다. 늑대는 무적으로 둔다(맞을 때 화면이 붉게 번쩍이는 것도 막음, 장면 연출용).
+_MOB_SETUP = """(o)=>{window.__noRaf=1;__reseed(o.seed);const G=__G,S=G.SAVE;S.chars.wolf=true;S.diff.sel=0;S.diff.fw=false;G.startGame('wolf');
+ const P=G.P;let g=0;const pk=()=>{const t=document.getElementById('levelTitle').textContent;const c=G.choices;let i=t.indexOf('갈림길')>=0?Math.max(0,c.findIndex(u=>u.key==='crimson')):0;G.pick(i)};
+ while(P.lvl<o.L&&g++<4000){if(G.state==='levelup'){pk();continue}if(G.state==='evolve'){G.tick(1/30);continue}P.hp=P.max;P.inv=9;G.addExp(P.need);G.tick(1/30)}
+ let k=0;while((G.state==='levelup'||G.state==='evolve')&&k++<2000){if(G.state==='levelup')pk();else G.tick(1/30)}
+ G.setT(o.T||30);G.enemies.length=0;for(let i=0;i<o.n;i++)G.spawnEnemy();const E=G.enemies;
+ E.forEach((e,i)=>{const a=0.8+i*2.399%4.6,r=o.r0+((i*97)%260);e.x=P.x+Math.cos(a)*r;e.y=P.y+Math.sin(a)*r*0.6});
+ for(let i=1;i<=o.grp&&i<E.length;i++){E[i].x=P.x-o.d+o.ga+((i*53)%o.gw);E[i].y=P.y+((i*71)%180)-90}
+ E[0].x=P.x-o.d;E[0].y=P.y+o.dy;window.__all=E.slice();window.__init=E.map(e=>[Math.round(e.x-P.x),Math.round(e.y-P.y)]);window.__tgt=E[o.tgt||0];window.__fr=E.slice(1,o.grp+1);window.__spd=o.spd;window.__deadAt=-1;window.__f=0;
+ const c=G.ctx;if(!c.__wrapK){c.__wrapK=1;const st=c.setTransform.bind(c);c.setTransform=function(a,...r){if(!window.__kseen){window.__k=a;window.__kseen=1}return st(a,...r)}}}"""
+_MOB_STEP = """(a)=>{const G=__G,P=G.P,j=G.joy;window.__f++;if(G.banner)G.banner.t=0;P.skillTipT=0;
+ if(G.state==='levelup'||G.state==='evolve'){if(!__s())G.pick(0);return 'busy'}
+ if(G.state==='slot'){const b=document.getElementById('slotLeave');if(b)b.click();return 'slot'}
+ if(G.state!=='play')return G.state;
+ P.spd=window.__spd;j.on=true;j.x=1;j.y=0;P.hp=P.max;P.inv=9;P.hitT=0;
+ G.tick(a.dt);window.__kseen=0;G.render();return 'play'}"""
+_MOB_META = """()=>{const G=__G,P=G.P,t=window.__tgt,cv=G.ctx.canvas,k=window.__k||1;const alive=G.enemies.includes(t)&&t.hp>0;
+ if(!alive&&window.__deadAt<0)window.__deadAt=window.__f;
+ return {x:Math.round((t.x-G.cam.x)*k+cv.width/2),y:Math.round((t.y-G.cam.y)*k+cv.height/2),px:Math.round((P.x-G.cam.x)*k+cv.width/2),alive,
+  fr:window.__fr.filter(e=>G.enemies.includes(e)&&e.hp>0).length,k}}"""
+SCENES['mob_day'] = {
+    'init': _SEED2,
+    'setup': "()=>(" + _MOB_SETUP + ")({seed:5,L:12,T:30,n:30,r0:600,grp:6,d:560,ga:-120,gw:220,dy:5,spd:70})",
+    'step': _MOB_STEP,
+    'meta': _MOB_META,
+    'events': {},
+}
+
+
+def _par(div, seed=777, tier=4, L=7, T=300, sp=100, lvf=60, hold=45, skip=None):
+    o = "{seed:%d,tier:%d,L:%d,T:%d,sp:%d,lvf:%d,hold:%d,div:%s}" % (seed, tier, L, T, sp, lvf, hold, div)
+    sc = {
+        'init': _SEED2,
+        'setup': "()=>(" + _PAR_SETUP + ")(" + o + ")",
+        'step': _PAR_STEP,
+        'events': {lvf: "()=>{const G=__G;G.addExp(G.P.need)}"},
+        'meta': "()=>({dead:window.__deadF,hp:Math.round(__G.P.hp),max:__G.P.max,lv:__G.P.lvl,st:__G.state})",
+    }
+    if skip:
+        sc['skip'] = skip
+    return sc
+
+# 2편 평행세계 (지하 5층, 같은 판 Lv8 카드 화면: 날렵한 발톱 · 지옥의 심장 · 불길 오라). sim 확인 2026-12-05(게임 자체 갱신 멈춘 뒤):
+# A=불길 오라는 50초까지 버팀(체력 34), B=지옥의 심장은 1346프레임에 쓰러짐. 편집에서 버리는 245~1240 구간은 찍지 않는다.
+SCENES['par_a'] = _par('{"8":2}', lvf=20, skip=[[245, 1240]])
+SCENES['par_b'] = _par('{"8":1}', lvf=20, skip=[[245, 1240]])

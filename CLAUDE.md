@@ -48,6 +48,8 @@ python3 core/capture/assemble.py out/hell-survive/wolf_prey/frames out/hell-surv
   core/shorts/finish.sh $PWD/out/ep1/vN Ep01Overlay $PWD/out/ep1/vN/x.mp4   # Remotion 글자층(투명 PNG) 겹치기 + -14 LUFS
   ```
   - Remotion 프로젝트 `core/shorts/` (글자층 `src/Overlay.tsx`, 장면·문구 `src/ep01.json`). 글꼴은 `@fontsource/hahmlet`(제목)·`@fontsource/ibm-plex-sans-kr`(보조), `npm i`만 하면 된다. 게임 화면 흐름은 한 방향·일정 속도(장면마다 방향 바꾸지 않기). 브라우저는 Playwright Chromium(`remotion.config.ts`)
+  - 위·아래 비교: `core/shorts/split.py`(두 캡처 1080x960씩, `half` 컷은 정확히 1/2 픽셀). 대상 따라가기: 장면 `meta`(프레임마다 화면 좌표) → `core/shorts/track.py`. 편집에서 버릴 구간은 장면 `skip`으로 찍지 않음
+  - **같은 판 재현은 `_SEED2`(난수 고정 + 게임 자체 화면 갱신 멈춤 `__noRaf`)로.** 갱신이 돌면 캡처 사이 실제 시간만큼 난수를 써서 판이 갈라진다(2026-12-05 확인)
   - 루트 비교는 난수 고정 장면(`adapter.py`의 `_SEED`, `ep1_*`)으로 같은 판에서 찍는다. 캡처 장당 약 1.1초(4K)
 - 전/후 비교(위·아래): `python3 core/capture/compare.py 위.mp4 아래.mp4 결과.mp4 --top "먹이" --bottom "마왕"`
 
