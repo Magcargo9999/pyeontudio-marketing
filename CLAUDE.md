@@ -76,3 +76,4 @@ python3 core/skills/lint.py hell-survive x 원고.txt   # 채널: x threads inst
 - 작성자: `-c user.name="Magcargo9999" -c user.email="gyubinpyeon@gmail.com"`
 - 메시지는 한국어 한 줄로 무엇을 했는지.
   - split.py 컷에 `"pad": n`을 주면 그 컷 끝 장면을 n프레임 멈춰 둔다(끝 화면 밑. 게임 결과 창이 뜨기 전에 끊을 때)
+  - 웹소설 뷰어형(위 760 뷰어 + 아래 게임): `core/shorts/novel_cut.py`(EDL 컷마다 src·a·b·x·y) + 글자층 `NovelOverlay`(줄 종류 line·sys·log·big). 3편 `games/hell-survive/video/ep03_make.py`

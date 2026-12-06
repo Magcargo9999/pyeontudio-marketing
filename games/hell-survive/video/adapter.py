@@ -253,3 +253,50 @@ def _build(pri, seed=777, tier=5):
     }
 SCENES['build_a'] = _build(_BUILD_A)
 SCENES['build_b'] = _build(_BUILD_B)
+
+
+# ── 3편 웹소설 「지하 1층 마왕인데 신입 먹이가 이상하다」 (2026-12-07) ───────────────
+# 같은 늑대(지하 1층, 공격 카드 우선, Lv.10 심연)를 두 장면으로 찍는다.
+#  ep3_field: Lv.1부터 1.5초마다 레벨업(카드 화면은 __holdN 프레임 보여 줌) — 성장 몽타주
+#  ep3_boss : 같은 고르기 규칙으로 Lv.25까지 올린 뒤 마왕성 → 지하 1층 원숭이 마왕과 실제 전투(체력 치트 없음, 마왕 둘레를 돌며 피함)
+_EP3_PICK = """(G)=>{const t=document.getElementById('levelTitle').textContent,c=G.choices;let i=0;
+ if(t.indexOf('갈림길')>=0){i=Math.max(0,c.findIndex(u=>u.key===window.__route))}
+ else if(window.__pri){let b=1e9;c.forEach((u,k)=>{const r=window.__pri.indexOf(u.id);const v=u.locked?2e9:(r<0?999:r);if(v<b){b=v;i=k}})}
+ if(c[i]&&c[i].locked)i=c.findIndex(u=>!u.locked);return Math.max(0,i)}"""
+_EP3_SETUP = """async (o)=>{window.__noRaf=1;__reseed(o.seed);const G=__G,S=G.SAVE;S.chars.wolf=true;S.shards=99999;S.diff.sel=0;S.diff.fw=false;
+ window.__pri=o.pri;window.__route=o.route;window.__pick=(""" + _EP3_PICK + """);window.__cards=[];window.__f=0;window.__hold=0;window.__holdN=o.hold||0;window.__deadF=-1;
+ G.startGame('wolf');const P=G.P;let g=0;
+ const lvTo=(L)=>{while(P.lvl<L&&g++<9000){if(G.state==='levelup'){const c=G.choices,i=__pick(G);window.__cards.push({f:-1,lv:P.lvl,names:c.map(u=>u.name),ids:c.map(u=>u.id||u.key),pick:i});G.pick(i);continue}if(G.state==='evolve'){G.tick(1/30);continue}P.hp=P.max;P.inv=9;G.addExp(P.need);G.tick(1/30)}
+  let k=0;while((G.state==='levelup'||G.state==='evolve')&&k++<3000){if(G.state==='levelup'){const c=G.choices,i=__pick(G);window.__cards.push({f:-1,lv:P.lvl,names:c.map(u=>u.name),ids:c.map(u=>u.id||u.key),pick:i});G.pick(i)}else G.tick(1/30)}};
+ lvTo(o.L);P.hp=P.max;P.inv=0;
+ if(o.boss){P.bossK='monkey';G.enemies.length=0;G.raiseCastle();G.enterArena();
+  for(let k=0;k<2400;k++){if(G.arena&&G.boss&&k>240)break;if(G.state!=='play'){if(G.state==='levelup'){G.pick(__pick(G))}else G.tick(1/30);continue}P.hp=P.max;P.inv=9;G.tick(1/30)}
+  P.hp=P.max;P.inv=0;window.__bossMax=G.boss?G.boss.max:0;}
+ else{G.setT(o.T||20);for(let i=0;i<(o.sp||0);i++)G.spawnEnemy()}
+ return [P.lvl,!!G.arena,!!G.boss,window.__cards.map(c=>c.names[c.pick]).join('/')]}"""
+_EP3_STEP = """(a)=>{const G=__G,P=G.P,j=G.joy,B=G.boss;window.__f++;if(G.banner)G.banner.t=0;P.skillTipT=0;
+ if(G.state==='dead'){if(window.__deadF<0)window.__deadF=window.__f;G.tick(a.dt);G.render&&G.render();return 'play'}
+ if(G.state==='levelup'){const c=G.choices;if(window.__hold===0)window.__cards.push({f:window.__f,lv:P.lvl,names:c.map(u=>u.name),ids:c.map(u=>u.id||u.key)});
+  if(window.__hold<window.__holdN){window.__hold++;G.render&&G.render();return 'play'}window.__hold=0;const i=__pick(G);G.pick(i);window.__cards[window.__cards.length-1].pick=i;return 'play2'}
+ if(G.state==='evolve'){G.tick(a.dt);G.render&&G.render();return 'play'}
+ if(G.state==='slot'){const b=document.getElementById('slotLeave');if(b)b.click();return 'slot'}
+ if(G.state!=='play')return G.state;
+ if(G.arena&&B){const w=a.t*0.7,tx=B.x+Math.cos(w)*260-P.x,ty=B.y+Math.sin(w)*150-90-P.y;const m=Math.hypot(tx,ty)||1;j.on=m>8;j.x=tx/m*Math.min(1,m/40);j.y=ty/m*Math.min(1,m/40)}
+ else if(G.arena){j.on=false}
+ else{let rx=0,ry=0;for(const e of G.enemies){const dx=P.x-e.x,dy=P.y-e.y,d2=dx*dx+dy*dy;if(d2<90000&&d2>1){const d=Math.sqrt(d2);rx+=dx/d*(1-d/300);ry+=dy/d*(1-d/300)}}
+  const w=a.t*0.9;let tx=rx*0.55+Math.cos(w)*0.8,ty=ry*0.55+Math.sin(w)*0.8;const m=Math.hypot(tx,ty)||1,k=Math.min(1,m);j.on=true;j.x=tx/m*k;j.y=ty/m*k}
+ G.tick(a.dt);G.render&&G.render();return 'play'}"""
+_EP3_META = """()=>{const G=__G,P=G.P,B=G.boss;return {lv:P.lvl,hp:Math.round(P.hp),max:P.max,kills:P.kills,st:G.state,arena:!!G.arena,bhp:B?Math.round(B.hp):-1,bmax:B?Math.round(B.max):-1,form:P.form||P.route||'',
+ picks:window.__cards.filter(c=>c.pick!==undefined&&c.f>=0).map(c=>c.names[c.pick])}}"""
+def _ep3(boss, seed=11, L=1, lvf=None, hold=12, sp=40, T=20, skip=None):
+    o = "{seed:%d,L:%d,T:%d,sp:%d,hold:%d,boss:%s,route:'abyss',pri:%s}" % (seed, L, T, sp, hold, 'true' if boss else 'false', json.dumps(_BUILD_A))
+    sc = {'init': _SEED2, 'setup': "()=>(" + _EP3_SETUP + ")(" + o + ")", 'step': _EP3_STEP, 'meta': _EP3_META,
+          'events': {f: "()=>{const G=__G;G.addExp(G.P.need)}" for f in (lvf or [])}}
+    if boss:
+        sc['settle'] = 3000
+    if skip:
+        sc['skip'] = skip
+    return sc
+SCENES['ep3_field'] = _ep3(False, lvf=list(range(20, 20 + 45 * 12, 45)))
+SCENES['ep3_boss'] = _ep3(True, L=25, skip=[[330, 700]])
+# sim(2026-12-07, 난수 11): 마왕 체력 20000. 늑대(Lv25, 체력 227)는 피하며 싸우다 약 950프레임(32초)에 쓰러짐 — 마왕 체력 79% 남음. 52프레임 뒤 게임 결과 창

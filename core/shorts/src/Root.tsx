@@ -6,6 +6,9 @@ import ep01 from "./ep01.json";
 import ep02 from "./ep02.json";
 import mob01 from "./mob01.json";
 import ep02b from "./ep02b.json";
+import ep03 from "./ep03.json";
+import { NovelOverlay, NovelProps } from "./NovelOverlay";
+import { NovelCover, NovelCoverProps } from "./NovelCover";
 import { BuildOverlay, BuildProps } from "./BuildOverlay";
 import { Cover, CoverProps } from "./Cover";
 
@@ -20,12 +23,17 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={(mob01 as { total: number }).total} defaultProps={mob01 as unknown as MobProps} />
       <Composition id="Ep02bOverlay" component={BuildOverlay} width={1080} height={1920} fps={30}
         durationInFrames={(ep02b as { total: number }).total} defaultProps={ep02b as unknown as BuildProps} />
+      <Composition id="Ep03Overlay" component={NovelOverlay} width={1080} height={1920} fps={30}
+        durationInFrames={(ep03 as { total: number }).total} defaultProps={ep03 as unknown as NovelProps} />
       <Composition id="Ep02Cover" component={Cover} width={1080} height={1920} fps={30} durationInFrames={1}
         defaultProps={{ top: "ep02/top.png", bottom: "ep02/bottom.png", topTag: "불길 오라", bottomTag: "지옥의 심장 (체력 +16)",
           lines: [{ text: "체력 올렸는데" }, { text: "먼저 죽음", color: "#ff4d5e" }] } as CoverProps} />
       <Composition id="Ep02bCover" component={Cover} width={1080} height={1920} fps={30} durationInFrames={1}
         defaultProps={{ top: "ep02b/top.png", bottom: "ep02b/bottom.png", topTag: "공격 카드만 · 처치 69", bottomTag: "생존 카드만 · 처치 0", badTop: true,
           lines: [{ text: "69마리 잡고" }, { text: "먼저 죽음", color: "#ff4d5e" }] } as CoverProps} />
+      <Composition id="Ep03Cover" component={NovelCover} width={1080} height={1920} fps={30} durationInFrames={1}
+        defaultProps={{ bg: "ep03_cover_bg.png", wolf: "ep03_wolf.png", badge: "1화", bossTag: "지하 1층 마왕 시점",
+          title: ["지하 1층 마왕인데", "신입 먹이가", "칼을 돌린다"], hot: 2, tags: ["#보스시점", "#회귀아님", "#퇴사각"], wolfTag: "신입 (Lv.1)" } as NovelCoverProps} />
     </>
   );
 };
