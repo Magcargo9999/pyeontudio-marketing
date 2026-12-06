@@ -86,7 +86,7 @@ export const ParOverlay: React.FC<ParProps> = ({ tags, bands, cuts, end, picks =
         const o = win(f, c.at - 2, 26, 4);
         if (o <= 0) return null;
         return (
-          <div key={i} style={{ position: "absolute", right: 56, top: 960 - 34, opacity: o, padding: "8px 18px", borderRadius: 10, background: "rgba(10,6,12,.9)", fontFamily: SANS, fontWeight: 600, fontSize: 36, color: INK }}>{c.text}</div>
+          <div key={i} style={{ position: "absolute", right: 56, top: 960 + 92, opacity: o, padding: "8px 18px", borderRadius: 10, background: "rgba(10,6,12,.9)", fontFamily: SANS, fontWeight: 600, fontSize: 36, color: INK }}>{c.text}</div>
         );
       })}
       {endOp > 0 && (
