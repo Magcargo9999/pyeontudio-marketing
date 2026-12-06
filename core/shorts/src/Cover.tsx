@@ -4,11 +4,11 @@ import "@fontsource/ibm-plex-sans-kr/600.css";
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Img, continueRender, delayRender, staticFile } from "remotion";
 
-export type CoverProps = { top: string; bottom: string; lines: { text: string; color?: string }[]; topTag: string; bottomTag: string };
+export type CoverProps = { top: string; bottom: string; lines: { text: string; color?: string }[]; topTag: string; bottomTag: string; badTop?: boolean };
 const DISPLAY = "'Black Han Sans', sans-serif";
 const SANS = "'IBM Plex Sans KR', sans-serif";
 
-export const Cover: React.FC<CoverProps> = ({ top, bottom, lines, topTag, bottomTag }) => {
+export const Cover: React.FC<CoverProps> = ({ top, bottom, lines, topTag, bottomTag, badTop }) => {
   const [h] = useState(() => delayRender("fonts"));
   useEffect(() => {
     (async () => {
@@ -26,8 +26,8 @@ export const Cover: React.FC<CoverProps> = ({ top, bottom, lines, topTag, bottom
       <Img src={staticFile(top)} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 960, imageRendering: "pixelated" }} />
       <Img src={staticFile(bottom)} style={{ position: "absolute", left: 0, top: 960, width: 1080, height: 960, imageRendering: "pixelated" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 956, height: 8, background: "#0a060c" }} />
-      {tag(topTag, 300)}
-      {tag(bottomTag, 1330, true)}
+      {tag(topTag, 300, !!badTop)}
+      {tag(bottomTag, 1330, !badTop)}
       <div style={{ position: "absolute", left: 0, right: 0, top: 640, height: 640, background: "linear-gradient(180deg, rgba(10,6,12,0) 0%, rgba(10,6,12,.82) 22%, rgba(10,6,12,.82) 78%, rgba(10,6,12,0) 100%)" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 730, textAlign: "center" }}>
         {lines.map((l, i) => (

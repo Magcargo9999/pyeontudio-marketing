@@ -5,6 +5,7 @@
 장면 JS는 게임 저장소 tools/steam_trailer.py · tools/h301.py 의 방식을 옮긴 것이다 (게임 코드는 건드리지 않는다).
 """
 import os
+import json
 
 _BUILD = os.environ.get('HELL_SURVIVE_BUILD', '/home/claude/magcargo9999/hell-survive/build/hell_survive.html')
 URL = _BUILD if _BUILD.startswith(('http://', 'https://', 'file://')) else 'file://' + _BUILD
@@ -171,12 +172,12 @@ _PAR_SETUP = """(o)=>{window.__noRaf=1;__reseed(o.seed);const G=__G,S=G.SAVE;S.c
  G.startGame('wolf');const P=G.P;let g=0;while(P.lvl<o.L&&g++<4000){if(G.state==='levelup'){G.pick(0);continue}if(G.state==='evolve'){G.tick(1/30);continue}P.hp=P.max;P.inv=9;G.addExp(P.need);G.tick(1/30)}
  let k=0;while((G.state==='levelup'||G.state==='evolve')&&k++<2000){if(G.state==='levelup')G.pick(0);else G.tick(1/30)}
  P.hp=P.max;P.inv=0;if(o.T)G.setT(o.T);for(let i=0;i<(o.sp||0);i++)G.spawnEnemy();
- window.__div=o.div||{};window.__holdN=o.hold||0;window.__hold=0;window.__lvf=o.lvf;window.__deadF=-1;window.__cards=[];window.__f=0;}"""
+ window.__div=o.div||{};window.__pri=o.pri||null;window.__holdN=o.hold||0;window.__hold=0;window.__lvf=o.lvf;window.__deadF=-1;window.__cards=[];window.__f=0;}"""
 _PAR_STEP = """(a)=>{const G=__G,P=G.P,j=G.joy;window.__f++;if(G.banner)G.banner.t=0;P.skillTipT=0;
  if(G.state==='dead'){if(window.__deadF<0)window.__deadF=window.__f;G.tick(a.dt);G.render&&G.render();return 'play'}
- if(G.state==='levelup'){const c=G.choices;if(window.__hold===0)window.__cards.push({f:window.__f,lv:P.lvl,names:c.map(u=>u.name)});
+ if(G.state==='levelup'){const c=G.choices;if(window.__hold===0)window.__cards.push({f:window.__f,lv:P.lvl,names:c.map(u=>u.name),ids:c.map(u=>u.id)});
   if(window.__hold<window.__holdN){window.__hold++;G.render&&G.render();return 'play'}window.__hold=0;
-  let i=window.__div[P.lvl];if(i===undefined)i=0;i=Math.min(i,c.length-1);if(c[i]&&c[i].locked)i=c.findIndex(u=>!u.locked);G.pick(i);window.__cards[window.__cards.length-1].pick=i;return G.state==='levelup'?'levelup':'play2'}
+  let i=window.__div[P.lvl];if(i===undefined)i=0;if(window.__pri){let b=1e9;i=0;c.forEach((u,k)=>{const r=window.__pri.indexOf(u.id);const v=u.locked?2e9:(r<0?999:r);if(v<b){b=v;i=k}})}i=Math.min(i,c.length-1);if(c[i]&&c[i].locked)i=c.findIndex(u=>!u.locked);G.pick(i);window.__cards[window.__cards.length-1].pick=i;return G.state==='levelup'?'levelup':'play2'}
  if(G.state==='evolve'){G.tick(a.dt);G.render&&G.render();return 'play'}
  if(G.state==='slot'){const b=document.getElementById('slotLeave');if(b)b.click();window.__slots=(window.__slots||0)+1;return 'slot'}
  if(G.state!=='play')return G.state;
@@ -233,3 +234,22 @@ def _par(div, seed=777, tier=4, L=7, T=300, sp=100, lvf=60, hold=45, skip=None):
 # A=불길 오라는 50초까지 버팀(체력 34), B=지옥의 심장은 1346프레임에 쓰러짐. 편집에서 버리는 245~1240 구간은 찍지 않는다.
 SCENES['par_a'] = _par('{"8":2}', lvf=20, skip=[[245, 1240]])
 SCENES['par_b'] = _par('{"8":1}', lvf=20, skip=[[245, 1240]])
+
+
+# 2편 다시(2026-12-06, 사용자: "카드 한 장보다 빌드 차이를 보여 주자"): 같은 판에서 레벨업 12번 모두 성향대로 고른다.
+# A=공격(낙뢰·칼날·오라·충격파·구슬·공격력·치명·공속…), B=생존(체력·피부·방어막·질주·자석·배움). 경험치는 1초 뒤부터 3초마다 1레벨.
+# sim(2026-12-06): 지하 6층(tier 5) 난수 777 — A는 69마리 잡고 1514프레임에 쓰러짐, B는 한 마리도 못 잡고 끝까지 버팀(체력 150).
+_BUILD_A = ['thunder', 'blade', 'aura', 'nova', 'orb', 'claw', 'crit', 'speed', 'range', 'ignite', 'freeze']
+_BUILD_B = ['heart', 'armor', 'guard', 'move', 'magnet', 'exp']
+def _build(pri, seed=777, tier=5):
+    lv = list(range(30, 30 + 90 * 12, 90))
+    o = "{seed:%d,tier:%d,L:1,T:60,sp:40,hold:12,pri:%s}" % (seed, tier, json.dumps(pri))
+    return {
+        'init': _SEED2,
+        'setup': "()=>(" + _PAR_SETUP + ")(" + o + ")",
+        'step': _PAR_STEP,
+        'events': {f: "()=>{const G=__G;G.addExp(G.P.need)}" for f in lv},
+        'meta': "()=>{const G=__G,P=G.P;return {dead:window.__deadF,hp:Math.round(P.hp),max:P.max,lv:P.lvl,kills:P.kills,st:G.state,hold:window.__hold,picks:window.__cards.filter(c=>c.pick!==undefined).map(c=>c.names[c.pick])}}",
+    }
+SCENES['build_a'] = _build(_BUILD_A)
+SCENES['build_b'] = _build(_BUILD_B)
