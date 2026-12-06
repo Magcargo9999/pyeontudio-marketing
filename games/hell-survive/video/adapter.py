@@ -287,7 +287,7 @@ _EP3_STEP = """(a)=>{const G=__G,P=G.P,j=G.joy,B=G.boss;window.__f++;if(G.banner
   const w=a.t*0.9;let tx=rx*0.55+Math.cos(w)*0.8,ty=ry*0.55+Math.sin(w)*0.8;const m=Math.hypot(tx,ty)||1,k=Math.min(1,m);j.on=true;j.x=tx/m*k;j.y=ty/m*k}
  G.tick(a.dt);G.render&&G.render();return 'play'}"""
 _EP3_META = """()=>{const G=__G,P=G.P,B=G.boss;return {lv:P.lvl,hp:Math.round(P.hp),max:P.max,kills:P.kills,st:G.state,arena:!!G.arena,bhp:B?Math.round(B.hp):-1,bmax:B?Math.round(B.max):-1,form:P.form||P.route||'',
- picks:window.__cards.filter(c=>c.pick!==undefined&&c.f>=0).map(c=>c.names[c.pick])}}"""
+ picks:window.__cards.filter(c=>c.pick!==undefined&&c.f>=0).map(c=>c.names[c.pick]),all:window.__f<2?window.__cards.map(c=>c.lv+':'+c.names[c.pick]):null}}"""
 def _ep3(boss, seed=11, L=1, lvf=None, hold=12, sp=40, T=20, skip=None):
     o = "{seed:%d,L:%d,T:%d,sp:%d,hold:%d,boss:%s,route:'abyss',pri:%s}" % (seed, L, T, sp, hold, 'true' if boss else 'false', json.dumps(_BUILD_A))
     sc = {'init': _SEED2, 'setup': "()=>(" + _EP3_SETUP + ")(" + o + ")", 'step': _EP3_STEP, 'meta': _EP3_META,
@@ -300,3 +300,83 @@ def _ep3(boss, seed=11, L=1, lvf=None, hold=12, sp=40, T=20, skip=None):
 SCENES['ep3_field'] = _ep3(False, lvf=list(range(20, 20 + 45 * 12, 45)))
 SCENES['ep3_boss'] = _ep3(True, L=25, skip=[[330, 700]])
 # sim(2026-12-07, 난수 11): 마왕 체력 20000. 늑대(Lv25, 체력 227)는 피하며 싸우다 약 950프레임(32초)에 쓰러짐 — 마왕 체력 79% 남음. 52프레임 뒤 게임 결과 창
+
+# 3편 #002 「그 먹이가 다시 내려왔다」(2026-12-07): 공격 스킬 카드만, 조합 카드 4장을 노리고 고른다.
+# 달궈진 칼날(칼날+점화) · 칼날 폭풍(칼날+범위) · 급소 사냥꾼(치명+발톱) · 폭풍 낙뢰(낙뢰+공속) — 소스 SYNERGIES, 재료 둘 다 Lv.3
+_BUILD_SYN = ['forge', 'bstorm', 'deadeye', 'tstorm', 'blade', 'ignite', 'range', 'crit', 'claw', 'thunder', 'speed', 'nova', 'aura', 'orb', 'freeze']
+def _ep4(boss, seed=11, L=1, lvf=None, hold=12, sp=40, T=20, route='abyss', skip=None):
+    sc = _ep3(boss, seed=seed, L=L, lvf=lvf, hold=hold, sp=sp, T=T, skip=skip)
+    o_old = json.dumps(_BUILD_A)
+    sc['setup'] = sc['setup'].replace(o_old, json.dumps(_BUILD_SYN)).replace("route:'abyss'", "route:'%s'" % route)
+    return sc
+SCENES['ep4_boss'] = _ep4(True, L=25)
+for _L in (30, 35, 40):
+    for _sd in (11, 7):
+        SCENES['ep4_try_%d_%d' % (_L, _sd)] = _ep4(True, seed=_sd, L=_L)
+
+# 마왕전 회피: 게임 저장소 tools/bal_bot.js(밸런스 봇)의 이동 판단을 조이스틱으로 옮김 — 예고 범위(tele)·탄·적 거리·회복 아이템·스킬 사용
+_BOT_MOVE = """(G,P,j)=>{const ch=P.char||'wolf';const atkR=P.rng||120;const hpR=P.hp/P.max;const DW=hpR<0.5?1.5:1;
+ const NB=[];let ne=null,nd=1e9,near=0;for(const e of G.enemies){if(e.hp<=0)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<nd&&e.kind!=='bug'){nd=d;ne=e}if(d<480)NB.push(e);if(d<260)near++}
+ let want=Math.max(35,atkR*0.55);if(hpR<0.45)want=atkR*2.2;const EB=(G.ebul||[]);let bs=-1e9,bx=0,by=0;const spd=P.spd||180;
+ let it=null,itd=520;for(const q of (G.items||[])){if(q.type==='heal'&&hpR>0.85)continue;const d=Math.hypot(q.x-P.x,q.y-P.y);if(d<itd){itd=d;it=q}}
+ const TL=[];for(const m of G.enemies)if(m.hp>0&&m.tele&&m.tele.length&&Math.hypot(m.x-P.x,m.y-P.y)<700)for(const q of m.tele)if(!q.done)TL.push(q);
+ const inTele=(x,y)=>{for(const q of TL){const dx=x-q.x,dy=y-q.y,M=34;
+  if(q.k==='circle'){if(Math.hypot(dx,dy)<q.r+M)return true}
+  else if(q.k==='donut'){const d=Math.hypot(dx,dy);if(d>q.r-M&&d<q.r2+M)return true}
+  else if(q.k==='fan'){const d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-q.ang;da=Math.atan2(Math.sin(da),Math.cos(da));if(d<q.len+M&&Math.abs(da)<q.half+0.25)return true}
+  else if(q.k==='rect'){const c=Math.cos(q.ang),s=Math.sin(q.ang),lx=dx*c+dy*s,ly=-dx*s+dy*c;if(lx>-M&&lx<q.len+M&&Math.abs(ly)<q.w/2+M)return true}}return false};
+ for(let k=0;k<9;k++){const cx=k<8?Math.cos(k*Math.PI/4):0,cy=k<8?Math.sin(k*Math.PI/4):0;let sc=0;
+  for(const T of [0.25,0.6]){const px=P.x+cx*spd*T,py=P.y+cy*spd*T,wT=T<0.3?1.6:1;
+   for(const e of NB){const big=(e.kind==='mini'||e.kind==='uniq');let safe=e.r+(hpR<0.45?60:22)+(big?50:0);if(e.kind==='bug')safe=e.r+(e.fuse>0?140:40);
+    const dd=Math.hypot(px-e.x,py-e.y)-(e.sp||60)*T*0.8;if(dd<safe){const u=(safe-dd)/safe;sc-=Math.max(6,e.dmg||10)*u*u*wT*(big?2:1)*DW}}
+   for(const q of EB){const qx=q.x+(q.vx||0)*T,qy=q.y+(q.vy||0)*T;const dd=Math.hypot(px-qx,py-qy);const safe=(q.r||8)+26;if(dd<safe)sc-=25*wT*(safe-dd)/safe}}
+  if(TL.length){if(inTele(P.x+cx*spd*0.25,P.y+cy*spd*0.25))sc-=60;if(inTele(P.x+cx*spd*0.5,P.y+cy*spd*0.5))sc-=25}
+  if(k<8){if(ne){const dx=ne.x-P.x,dy=ne.y-P.y,d=nd||1;const err=Math.max(-1,Math.min(1,(d-want)/90));sc+=err*(cx*dx/d+cy*dy/d)*6}
+   if(it){sc+=(cx*(it.x-P.x)+cy*(it.y-P.y))/itd*(it.type==='heal'?(hpR<0.6?9:4):3)}
+   if(ne&&nd<want*1.3){const tx=-(ne.y-P.y)/(nd||1),ty=(ne.x-P.x)/(nd||1);const sg=(Math.floor((G.gt||0)/7)%2)?1:-1;sc+=(cx*tx+cy*ty)*sg*1.2}
+   if(G.arena&&P.y>(window.__exitY||1e9)-160)sc-=cy*8}else sc-=1.0;
+  if(sc>bs){bs=sc;bx=cx;by=cy}}
+ j.on=!(bx===0&&by===0);j.x=bx;j.y=by;
+ if(P.skill&&P.skT<=0&&(near>=5||hpR<0.4)&&G.cast)G.cast()}"""
+_EP4_STEP = _EP3_STEP.replace(
+    " if(G.arena&&B){const w=a.t*0.7,tx=B.x+Math.cos(w)*260-P.x,ty=B.y+Math.sin(w)*150-90-P.y;const m=Math.hypot(tx,ty)||1;j.on=m>8;j.x=tx/m*Math.min(1,m/40);j.y=ty/m*Math.min(1,m/40)}",
+    " if(G.arena&&B){(" + _BOT_MOVE + ")(G,P,j)}")
+assert _EP4_STEP != _EP3_STEP
+for _k in list(SCENES):
+    if _k.startswith('ep4_'):
+        SCENES[_k]['step'] = _EP4_STEP
+SCENES['ep4_try_25_11'] = _ep4(True, seed=11, L=25); SCENES['ep4_try_25_11']['step'] = _EP4_STEP
+for _rt in ('crimson', 'abyss', 'twin'):
+    for _sd in (11, 7, 3, 5):
+        for _L in (30,):
+            SCENES['ep4_t_%s_%d_%d' % (_rt, _L, _sd)] = _ep4(True, seed=_sd, L=_L, route=_rt)
+            SCENES['ep4_t_%s_%d_%d' % (_rt, _L, _sd)]['step'] = _EP4_STEP
+for _sd in range(1, 25):
+    for _L in (30, 33):
+        SCENES['ep4_s_%d_%d' % (_L, _sd)] = _ep4(True, seed=_sd, L=_L)
+        SCENES['ep4_s_%d_%d' % (_L, _sd)]['step'] = _EP4_STEP
+
+# 화면 없이 돌린 결과와 캡처가 똑같도록 게임이 읽는 시계(performance.now·Date.now)를 장면 프레임 시계로 바꾼다(2026-12-07:
+# 효과음 겹침 방지 등이 실제 시각을 읽어 난수 사용 횟수가 달라지고, 같은 난수에서도 판이 갈라졌다)
+_VCLOCK = """(()=>{window.__vt=0;const t0=Date.now();performance.now=()=>window.__vt;Date.now=()=>t0+Math.floor(window.__vt)})();"""
+for _k in list(SCENES):
+    if _k.startswith('ep4_'):
+        SCENES[_k]['init'] = _SEED2 + _VCLOCK
+        SCENES[_k]['step'] = SCENES[_k]['step'].replace("window.__f++;", "window.__f++;window.__vt=a.t*1000;", 1)
+# 마왕방 그림이 비동기로 읽히는 동안 틱을 돌리면 판마다 입장 시점이 달라진다 → 입장 호출 뒤 실제 시간으로 6초 기다린 다음 틱을 돌린다
+for _k in list(SCENES):
+    if _k.startswith('ep4_'):
+        SCENES[_k]['setup'] = SCENES[_k]['setup'].replace("G.raiseCastle();G.enterArena();", "G.raiseCastle();G.enterArena();await new Promise(r=>setTimeout(r,6000));", 1)
+
+# #002 최종: 난수 9, Lv.30, 조합 노림. sim(2026-12-07, 시계 고정 후 두 번 같음): 첫 입장 뒤 늑대가 출구로 나갔다가(마왕 체력 회복) 다시 들어가
+# 약 900프레임부터 새 싸움 → 2273프레임에 마왕 처치(늑대 체력 127/195 근처). 찍는 건 그 두 번째 싸움 앞뒤만.
+SCENES['ep4_boss'] = dict(SCENES['ep4_s_30_9'])
+SCENES['ep4_boss']['skip'] = [[0, 880], [1180, 1960]]
+SCENES['ep4_field'] = _ep4(False, seed=9, lvf=list(range(20, 20 + 36 * 18, 36)), hold=0)
+SCENES['ep4_field']['init'] = _SEED2 + _VCLOCK
+SCENES['ep4_field']['step'] = _EP4_STEP
+
+# 마왕 처치 뒤(state 'win')에도 화면을 계속 그린다(쓰러지는 연출·승리 화면을 찍기 위해)
+for _k in ('ep4_boss',):
+    SCENES[_k]['step'] = SCENES[_k]['step'].replace(" if(G.state==='dead'){", " if(G.state==='win'){G.tick(a.dt);G.render&&G.render();return 'play'}\n if(G.state==='dead'){", 1)
+SCENES['ep4_boss_end'] = dict(SCENES['ep4_boss']); SCENES['ep4_boss_end']['skip'] = [[0, 2200]]
