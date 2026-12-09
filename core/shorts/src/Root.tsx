@@ -40,7 +40,7 @@ export const RemotionRoot: React.FC = () => {
           title: ["지하 1층 마왕인데", "신입 먹이가", "칼을 돌린다"], hot: 2, tags: ["#보스시점", "#회귀아님", "#퇴사각"], wolfTag: "신입 (Lv.1)" } as NovelCoverProps} />
       <Composition id="Ep04Cover" component={ShockCover} width={1080} height={1920} fps={30} durationInFrames={1}
         defaultProps={{ face: "ep04_face.png", wolf: "ep04_wolf.png", badge: "2화", bossTag: "지하 1층 마왕 시점",
-          title: ["지난번 그 먹이가", "조합 맞춰 옴"], hot: 1, tags: ["#보스시점", "#복수전", "#인수인계"], wolfTag: "Lv.30" } as ShockCoverProps} />
+          title: ["지난번 그 먹이가", "Lv.30 찍고 옴"], hot: 1, tags: ["#마왕시점", "#복수전", "#인수인계"], wolfTag: "지난번 그 신입" } as ShockCoverProps} />
     </>
   );
 };
