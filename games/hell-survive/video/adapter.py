@@ -410,14 +410,19 @@ PICK_SCORE = {
 # 조합 카드 재료 (게임 저장소 v10.92 `SYNERGIES`에서 뽑음 — 게임 코드 안의 SYNERGIES는 페이지 밖에서 안 보여 따로 둔다)
 SYN_RECIPE = [{'id': 'fireBone', 'need': ['shard', 'orb'], 'only': None}, {'id': 'vamp', 'need': ['claw', 'heart'], 'only': 'wolf'}, {'id': 'soulStorm', 'need': ['orb', 'magnet'], 'only': None}, {'id': 'rush', 'need': ['move', 'speed'], 'only': None}, {'id': 'frenzy', 'need': ['claw', 'move'], 'only': 'wolf'}, {'id': 'corpse', 'need': ['range', 'claw'], 'only': 'snail'}, {'id': 'galeWing', 'need': ['airA', 'airB'], 'only': 'chimera'}, {'id': 'gCryo', 'need': ['gRico', 'gSpec'], 'only': 'gun'}, {'id': 'ricochet', 'need': ['claw', 'shard'], 'only': 'archer'}, {'id': 'lifeOrb', 'need': ['heart', 'magnet'], 'only': None}, {'id': 'tstorm', 'need': ['thunder', 'speed'], 'only': None}, {'id': 'bstorm', 'need': ['blade', 'range'], 'only': None}, {'id': 'glacier', 'need': ['freeze', 'nova'], 'only': None}, {'id': 'forge', 'need': ['ignite', 'blade'], 'only': None}, {'id': 'shock', 'need': ['ignite', 'freeze'], 'only': None}, {'id': 'blastwave', 'need': ['nova', 'aura'], 'only': None}, {'id': 'dnova', 'need': ['nova', 'knock'], 'only': None}, {'id': 'inferno', 'need': ['aura', 'armor'], 'only': None}, {'id': 'deadeye', 'need': ['crit', 'claw'], 'only': None}, {'id': 'iron', 'need': ['armor', 'heart'], 'only': None}, {'id': 'harvest', 'need': ['exp', 'magnet'], 'only': None}, {'id': 'oBig', 'need': ['range', 'claw'], 'only': 'octo'}, {'id': 'oReso', 'need': ['knock', 'speed'], 'only': 'octo'}, {'id': 'oDrain', 'need': ['exp', 'heart'], 'only': 'octo'}, {'id': 'spore', 'need': ['shard', 'spread'], 'only': 'snail'}, {'id': 'snare', 'need': ['sticky', 'knock'], 'only': 'snail'}, {'id': 'mark', 'need': ['range', 'crit'], 'only': 'archer'}, {'id': 'gust', 'need': ['kite', 'move'], 'only': 'archer'}, {'id': 'blaze', 'need': ['flameA', 'flameB'], 'only': 'chimera'}, {'id': 'gaze', 'need': ['dreamA', 'dreamB'], 'only': 'chimera'}, {'id': 'regen', 'need': ['scale', 'heart'], 'only': 'lizard'}, {'id': 'pendulum', 'need': ['heavy', 'knock'], 'only': 'twins'}, {'id': 'vortex', 'need': ['whirl', 'move'], 'only': 'twins'}, {'id': 'quake', 'need': ['smash', 'knock'], 'only': 'lizard'}]
 # 진화 갈림길: 위에서부터 열려 있는 것
-ROUTE_PREF = {'wolf': ['abyss', 'crimson'], 'snail': ['lava', 'venom', 'bomb'], 'archer': ['elf', 'skel'], 'chimera': ['flame', 'wind', 'dream']}
+ROUTE_PREF = {'wolf': ['abyss', 'crimson'], 'snail': ['lava', 'venom', 'bomb'], 'archer': ['elf', 'skel'], 'chimera': ['wind', 'flame', 'dream']}
+# 목표 조합: 재료를 Lv.3까지 먼저 채워 조합을 빨리 완성한다(1차 몰아 찍기에서 재료가 흩어져 조합 1~2개로 끝남 → 전멸, 2026-12-09)
+TARGETS_BASE = ['deadeye', 'bstorm', 'forge', 'tstorm']
+TARGETS_CHAR = {'wolf': ['frenzy'], 'archer': ['mark'], 'octo': ['oBig'], 'snail': ['corpse'], 'chimera': ['galeWing']}
 _SMART_PICK = """(G)=>{const P=G.P,c=G.choices,t=document.getElementById('levelTitle').textContent,SC=window.__SC,lv=id=>(P.up&&P.up[id])|0;
  if(t.indexOf('갈림길')>=0){const R=window.__routes||[];let i=-1;for(const r of R){i=c.findIndex(u=>u.key===r&&!u.locked);if(i>=0)break}if(i<0)i=c.findIndex(u=>!u.locked);return Math.max(0,i)}
- const SY=window.__SY||[];let best=-1e9,bi=0;
+ const SY=window.__SY||[],TG=(window.__TG||[]).filter(k=>!lv(k));let best=-1e9,bi=0;
  c.forEach((u,k)=>{if(u.locked)return;const id=u.id||u.key;let s=(SC[id]!==undefined?SC[id]:30);
-  for(const y of SY){if(y.only&&y.only!==P.char)continue;if(!y.need||y.need.indexOf(id)<0||lv(y.id))continue;const v=SC[y.id]||40;if(v<50)continue;
+  const ti=TG.indexOf(id);if(ti>=0)s=400-ti;if(id==='guard'&&!lv(id)&&P.lvl>=6)s=Math.max(s,260);
+  TG.forEach((g,r)=>{const y=SY.find(q=>q.id===g);if(y&&y.need.indexOf(id)>=0&&lv(id)<3)s=Math.max(s,300-r*15+lv(id)*5)});
+  if(ti<0&&s<300){for(const y of SY){if(y.only&&y.only!==P.char)continue;if(!y.need||y.need.indexOf(id)<0||lv(y.id))continue;const v=SC[y.id]||40;if(v<50)continue;
    const o=y.need.find(n=>n!==id);s+=lv(o)>0?v*0.35:v*0.1;if(lv(id)>=1&&lv(id)<3)s+=v*0.15}
-  if(lv(id)>=4)s-=15;if((id==='heart'||id==='guard'||id==='armor')&&P.lvl>=12&&!lv(id))s+=18;
+   if(lv(id)>=4)s-=15;if((id==='heart'||id==='guard'||id==='armor')&&P.lvl>=12&&!lv(id))s+=18}
   if(s>best){best=s;bi=k}});return bi}"""
 
 
@@ -430,7 +435,7 @@ def _fight(char, boss, seed, L):
                  ("P.bossK='monkey'", "P.bossK=o.bk"),
                  ("G.raiseCastle();G.enterArena();", "G.raiseCastle();G.enterArena();await new Promise(r=>setTimeout(r,6000));"),
                  ("window.__pick=(" + _EP3_PICK + ")", "window.__pick=(" + _SMART_PICK + ")"),
-                 ("window.__pri=o.pri;window.__route=o.route;", "window.__SC=%s;window.__SY=%s;window.__routes=%s;" % (json.dumps(PICK_SCORE), json.dumps(SYN_RECIPE), json.dumps(ROUTE_PREF.get(char, []))))]:
+                 ("window.__pri=o.pri;window.__route=o.route;", "window.__SC=%s;window.__SY=%s;window.__routes=%s;window.__TG=%s;" % (json.dumps(PICK_SCORE), json.dumps(SYN_RECIPE), json.dumps(ROUTE_PREF.get(char, [])), json.dumps(TARGETS_CHAR.get(char, []) + TARGETS_BASE)))]:
         assert a in st, a
         st = st.replace(a, b, 1)
     step = _EP4_STEP.replace("window.__f++;", "window.__f++;window.__vt=a.t*1000;", 1).replace(
@@ -441,10 +446,12 @@ def _fight(char, boss, seed, L):
 
 class _Scenes(dict):
     def __missing__(self, k):
-        m = re.match(r'f_([a-z]+)_([a-z]+)_(\d+)_(\d+)$', k)
+        m = re.match(r'f_([a-z]+)_([a-z]+)_(\d+)_(\d+)(?:_s(\d+))?$', k)   # 끝에 _s<n>: 앞 n프레임은 찍지 않음(게임만 진행)
         if not m:
             raise KeyError(k)
         sc = _fight(m.group(1), m.group(2), int(m.group(3)), int(m.group(4)))
+        if m.group(5):
+            sc = dict(sc, skip=[[0, int(m.group(5))]])
         self[k] = sc
         return sc
 
