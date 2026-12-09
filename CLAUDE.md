@@ -5,7 +5,7 @@
 
 ## 꼭 지킬 것
 
-1. 홍보글은 글쓰기 스킬 `core/skills/pyeon-post/SKILL.md`(v1.0, 2026-12-09 승인)대로 쓴다. 게시는 건별 승인(5번).
+1. 홍보글은 글쓰기 스킬 `core/skills/pyeon-post/SKILL.md`(v1.0, 2026-12-09 승인)대로 쓴다. 숏폼 영상은 `core/skills/pyeon-shorts/SKILL.md`(v1.0)대로 만든다. 게시는 건별 승인(5번).
 2. 게임 수치·이름은 `games/<게임>/facts.md`에서만 가져온다. [미확인]·[차이] 항목은 쓰기 전에 게임 저장소로 확인한다.
 3. 게임 저장소(예: Magcargo9999/hell-survive)는 읽기만 한다. 이 저장소 작업 때문에 게임 코드를 고치지 않는다.
 4. 도트 그림은 수정·재색칠 금지. 확대는 정수 배율 nearest만.
@@ -19,7 +19,7 @@
 ```
 core/capture/     캡처 엔진(capture.py) · 영상 조립(assemble.py) — 모든 게임 공용
 core/refs/        레퍼런스 영상 수집(refkit.js, 내장 브라우저) · 조립(reasm.py) · 분석(analyze.py)
-core/skills/      글쓰기 스킬 pyeon-post(v1.0) · 점검기 lint.py · 계측기
+core/skills/      글쓰기 스킬 pyeon-post(v1.0) · 숏폼 스킬 pyeon-shorts(v1.0) · 점검기 lint.py · 계측기
 core/templates/   주간 패키지 틀, 기록표 열 정의
 research/         조사 기록 (주제별 파일)
 games/<게임>/     facts.md · voice.md · video/adapter.py(장면) · weekly/<연-주차>/

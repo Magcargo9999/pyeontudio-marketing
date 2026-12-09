@@ -27,6 +27,7 @@
 | 기록표 | Google Sheets **「편튜디오 반응 기록표」**(https://docs.google.com/spreadsheets/d/1sXxWRMDa0fbLwFd58T0TE4C1DoeTw83zq5WE-EWRKTI/edit) — 게시물×플랫폼 한 줄, 올리고 48시간 뒤 기록, 형식별 평균 자동 계산. 쓰는 법 `games/hell-survive/insights.md` | 2026-12-09 |
 | 세션 나누기 | **영상 / 글 / 분석·운영** 3세션, 새 claude.ai 프로젝트에 지침을 넣어 둠(`docs/sessions.md`에 역할·지침·시작 문구) | 2026-12-09 사용자 |
 | 주간 루틴 | **월**: 인사이트 숫자 받기 → 기록표 → 결정 한 줄(`insights.md`) · **화·금**: 릴스(인스타·쇼츠·틱톡) · **수**: 커뮤니티 글. 월요일 아침 8:48 예약 작업 「편튜디오 월요일 주간 입력」이 주간 입력·변경점 요약·인사이트 요청을 보냄(게시·예약은 안 함) | 2026-12-09 사용자 |
+| 숏폼 스킬 | **pyeon-shorts v1.0** — 숏폼은 이 스킬대로 만든다. 레퍼런스는 다 따르지 않고 장치만 골라 '가져옴/시험/참고만/안 가져옴'으로 판정, 시험 항목은 두 편 이상 효과를 보거나 사용자가 정하면 기준으로 올림 | 2026-12-09 사용자 |
 | 웹소설 연재 제작 | 한 편 = 대본 파일 하나(`games/<게임>/series/epNN.json`) → `core/shorts/novel.py`가 게시용·유튜브용(0.4초 표지)·표지·캡션(점검기 통과)을 한 번에. 판 찾기는 `core/capture/seed_search.py`(몰아 찍기), 카드 고르는 기준 `games/hell-survive/pick-rules.md`, 결과 `seed-bank.md` | 2026-12-09 사용자 |
 | 작업 저장소 | 비공개 저장소 Magcargo9999/pyeontudio-marketing (생성 완료), 여러 게임이 같이 쓰는 구조 | 2026-12-02 |
 | 영상 스타일 | 레퍼런스 조사 → 시안 2~3종 → 사용자가 고름 | 2026-12-02 |
@@ -232,5 +233,5 @@ games/
 - [x] 숏폼 레퍼런스 7개 분석(`research/shortform-refs.md`): 인스타 영상·소리를 내장 브라우저로 받아 컷·글자 배치·글꼴·음량·박자·말소리를 뽑음, 수집·분석 도구 `core/refs/` — 2026-12-03
 - [x] 숏폼 노하우 4개 분석·플러그인 설치·가로 오려내기 캡처 시험 성공·1편 장면 계획표 초안 — 2026-12-03
 - [x] 1편 늑대 진화 루트 제작·전달(2026-12-03): 난수 고정으로 같은 판 3루트 + Lv.20, 가로 4K 캡처 → 세로 오려내기, Remotion 글자층, 비평 4회(마지막 훅 7.5·나머지 8 이상), -14.2 LUFS (`games/hell-survive/video/ep01-wolf-shotlist.md` 끝 절)
-- [ ] 사용자 확인 뒤: 규칙을 skill-creator로 '편튜디오 숏폼' 스킬로 묶기 → 2편(조합 카드 또는 다른 캐릭터 루트)
+- [x] **'편튜디오 숏폼' 스킬 v1.0** `core/skills/pyeon-shorts/`(2026-12-09) — 지금까지 만든 숏폼 기준 + 많이 쓰는 숏폼 스킬 9개(social-media-skills 8 · motion-reel)에서 필요한 부분만(원문 사본 `research/skill-sources/`, 가져온 것·안 가져온 것 `references/borrowed.md`). 새 숏폼을 만들 때마다 고치고, 레퍼런스는 `references/reference-intake.md` 절차로 필요한 부분만 반영
 - [x] 정의서 승인 → `core/skills/pyeon-post/SKILL.md` v1.0 (2026-12-09, 기준 예시 `games/hell-survive/drafts/test-04-devlog-voice.txt`). 남은 것: `voice.md`는 SKILL.md 2장과 `voice-samples.md`로 대신, 게이머 낱말(피통·루즈·너프) 사용 여부 사용자 결정
