@@ -27,6 +27,7 @@
 | 기록표 | Google Sheets **「편튜디오 반응 기록표」**(https://docs.google.com/spreadsheets/d/1sXxWRMDa0fbLwFd58T0TE4C1DoeTw83zq5WE-EWRKTI/edit) — 게시물×플랫폼 한 줄, 올리고 48시간 뒤 기록, 형식별 평균 자동 계산. 쓰는 법 `games/hell-survive/insights.md` | 2026-12-09 |
 | 세션 나누기 | **영상 / 글 / 분석·운영** 3세션, 새 claude.ai 프로젝트에 지침을 넣어 둠(`docs/sessions.md`에 역할·지침·시작 문구) | 2026-12-09 사용자 |
 | 주간 루틴 | **월**: 인사이트 숫자 받기 → 기록표 → 결정 한 줄(`insights.md`) · **화·금**: 릴스(인스타·쇼츠·틱톡) · **수**: 커뮤니티 글. 월요일 아침 8:48 예약 작업 「편튜디오 월요일 주간 입력」이 주간 입력·변경점 요약·인사이트 요청을 보냄(게시·예약은 안 함) | 2026-12-09 사용자 |
+| 인스타 4컷 만화 | 시리즈 「지옥 근무일지」. Claude 콘티 → GPT 그림 → 사용자 게시. 한 장 4컷(글자까지 GPT). 스킬 `core/skills/pyeon-4koma/`, 인수인계 `docs/handoff-4koma.md`, 따로 세션에서 진행 | 2026-12-10 사용자 |
 | 숏폼 스킬 | **pyeon-shorts v1.0** — 숏폼은 이 스킬대로 만든다. 레퍼런스는 다 따르지 않고 장치만 골라 '가져옴/시험/참고만/안 가져옴'으로 판정, 시험 항목은 두 편 이상 효과를 보거나 사용자가 정하면 기준으로 올림 | 2026-12-09 사용자 |
 | 웹소설 연재 제작 | 한 편 = 대본 파일 하나(`games/<게임>/series/epNN.json`) → `core/shorts/novel.py`가 게시용·유튜브용(0.4초 표지)·표지·캡션(점검기 통과)을 한 번에. 판 찾기는 `core/capture/seed_search.py`(몰아 찍기), 카드 고르는 기준 `games/hell-survive/pick-rules.md`, 결과 `seed-bank.md` | 2026-12-09 사용자 |
 | 작업 저장소 | 비공개 저장소 Magcargo9999/pyeontudio-marketing (생성 완료), 여러 게임이 같이 쓰는 구조 | 2026-12-02 |
