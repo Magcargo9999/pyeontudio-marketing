@@ -163,7 +163,7 @@ games/
 
 ## 8. 운영 규칙 (모든 대화 공통)
 
-1. 글쓰기 스킬이 승인되기 전에는 홍보글을 쓰지 않는다
+1. 홍보글은 글쓰기 스킬 `core/skills/pyeon-post/SKILL.md`(v1.0, 2026-12-09 승인)대로 쓴다. 게시는 건별 승인
 2. 게임의 수치·이름은 저장소에서 확인한 것만 쓴다. 기억이나 예전 글에서 가져오지 않는다
 3. 한국어 원고의 용어는 게임 안 표기를 따른다: 마왕(층 보스), 리자드, 스킬 카드, 쿨타임, 피해
 4. 도트 그림은 수정·재색칠하지 않는다
@@ -230,4 +230,4 @@ games/
 - [x] 숏폼 노하우 4개 분석·플러그인 설치·가로 오려내기 캡처 시험 성공·1편 장면 계획표 초안 — 2026-12-03
 - [x] 1편 늑대 진화 루트 제작·전달(2026-12-03): 난수 고정으로 같은 판 3루트 + Lv.20, 가로 4K 캡처 → 세로 오려내기, Remotion 글자층, 비평 4회(마지막 훅 7.5·나머지 8 이상), -14.2 LUFS (`games/hell-survive/video/ep01-wolf-shotlist.md` 끝 절)
 - [ ] 사용자 확인 뒤: 규칙을 skill-creator로 '편튜디오 숏폼' 스킬로 묶기 → 2편(조합 카드 또는 다른 캐릭터 루트)
-- [ ] 정의서 승인 → `core/skills/pyeon-post/SKILL.md` + `games/hell-survive/voice.md`
+- [x] 정의서 승인 → `core/skills/pyeon-post/SKILL.md` v1.0 (2026-12-09, 기준 예시 `games/hell-survive/drafts/test-04-devlog-voice.txt`). 남은 것: `voice.md`는 SKILL.md 2장과 `voice-samples.md`로 대신, 게이머 낱말(피통·루즈·너프) 사용 여부 사용자 결정
