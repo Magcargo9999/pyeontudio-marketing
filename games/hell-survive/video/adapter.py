@@ -6,6 +6,7 @@
 """
 import os
 import json
+import re
 
 _BUILD = os.environ.get('HELL_SURVIVE_BUILD', '/home/claude/magcargo9999/hell-survive/build/hell_survive.html')
 URL = _BUILD if _BUILD.startswith(('http://', 'https://', 'file://')) else 'file://' + _BUILD
@@ -380,3 +381,72 @@ SCENES['ep4_field']['step'] = _EP4_STEP
 for _k in ('ep4_boss',):
     SCENES[_k]['step'] = SCENES[_k]['step'].replace(" if(G.state==='dead'){", " if(G.state==='win'){G.tick(a.dt);G.render&&G.render();return 'play'}\n if(G.state==='dead'){", 1)
 SCENES['ep4_boss_end'] = dict(SCENES['ep4_boss']); SCENES['ep4_boss_end']['skip'] = [[0, 2200]]
+
+
+# ── 몰아 찍기용 마왕전 장면 (2026-12-09) ─────────────────────────────────────────
+# 이름으로 바로 만든다: f_<캐릭터>_<마왕>_<난수>_<레벨>  예) f_snail_eye_3_30
+#   마왕: monkey(지하 1층) · eye(지하 2층 심연의 마안군주) · slm(3층) · skel(4층) …  층 = 마왕 첫 등장 층
+# 카드 고르기 = 점수표(PICK_SCORE, 근거는 games/hell-survive/pick-rules.md) + 조합 재료 가산. 피하기 = 게임 밸런스 봇 방식(_BOT_MOVE)
+BOSS_TIER = {'monkey': 0, 'eye': 1, 'slm': 2, 'skel': 3, 'angel': 4, 'shk': 5}
+PICK_SCORE = {
+    # 조합 카드 (피해 쪽 높게, 생존·경험치 쪽 낮게)
+    'deadeye': 100, 'bstorm': 96, 'forge': 92, 'blastwave': 90, 'tstorm': 86, 'frenzy': 84, 'galeWing': 86, 'oBig': 84,
+    'gaze': 82, 'mark': 82, 'fireBone': 78, 'soulStorm': 78, 'gCryo': 78, 'oReso': 76, 'blaze': 76, 'rush': 74,
+    'shock': 72, 'glacier': 70, 'ricochet': 72, 'corpse': 70, 'quake': 70, 'pendulum': 70, 'inferno': 68, 'spore': 60,
+    'vamp': 62, 'regen': 52, 'dnova': 44, 'vortex': 40, 'gust': 40, 'iron': 34, 'lifeOrb': 30, 'oDrain': 30, 'snare': 26, 'harvest': 10,
+    # 공용: 공격력·공속·치명타 > 공격 스킬 > 범위·이속 > 생존 > 경험치
+    'claw': 62, 'speed': 60, 'crit': 56, 'blade': 54, 'thunder': 48, 'ignite': 44, 'nova': 42, 'orb': 42, 'shard': 42,
+    'aura': 38, 'range': 36, 'freeze': 26, 'move': 30, 'heart': 22, 'guard': 22, 'armor': 16, 'exp': 14, 'magnet': 10, 'knock': 10,
+    # 캐릭터 전용 (피해가 직접 늘어나는 것 위주)
+    'thirst': 28,
+    'spread': 56, 'magma': 56, 'sticky': 38,
+    'airA': 62, 'airC': 60, 'airB': 48, 'flameA': 56, 'flameB': 44, 'breathHeart': 62, 'breathUp': 56, 'dreamA': 62, 'dreamB': 60, 'rushUp': 60, 'diveUp': 54,
+    'smash': 60, 'bloodlust': 56, 'rageUp': 50, 'shellUp': 46, 'scale': 34, 'tideUp': 20,
+    'gSpec': 56, 'gRico': 56, 'gReload': 50, 'gEmber': 46, 'gBounty': 14,
+    'gmore': 62, 'kHead': 56, 'kRip': 42, 'kStep': 30,
+    'chainUp': 64, 'heavy': 56, 'whipUp': 56, 'whirl': 40,
+    'multi': 66, 'kite': 56, 'fireArrow': 50, 'pierceA': 46,
+}
+# 조합 카드 재료 (게임 저장소 v10.92 `SYNERGIES`에서 뽑음 — 게임 코드 안의 SYNERGIES는 페이지 밖에서 안 보여 따로 둔다)
+SYN_RECIPE = [{'id': 'fireBone', 'need': ['shard', 'orb'], 'only': None}, {'id': 'vamp', 'need': ['claw', 'heart'], 'only': 'wolf'}, {'id': 'soulStorm', 'need': ['orb', 'magnet'], 'only': None}, {'id': 'rush', 'need': ['move', 'speed'], 'only': None}, {'id': 'frenzy', 'need': ['claw', 'move'], 'only': 'wolf'}, {'id': 'corpse', 'need': ['range', 'claw'], 'only': 'snail'}, {'id': 'galeWing', 'need': ['airA', 'airB'], 'only': 'chimera'}, {'id': 'gCryo', 'need': ['gRico', 'gSpec'], 'only': 'gun'}, {'id': 'ricochet', 'need': ['claw', 'shard'], 'only': 'archer'}, {'id': 'lifeOrb', 'need': ['heart', 'magnet'], 'only': None}, {'id': 'tstorm', 'need': ['thunder', 'speed'], 'only': None}, {'id': 'bstorm', 'need': ['blade', 'range'], 'only': None}, {'id': 'glacier', 'need': ['freeze', 'nova'], 'only': None}, {'id': 'forge', 'need': ['ignite', 'blade'], 'only': None}, {'id': 'shock', 'need': ['ignite', 'freeze'], 'only': None}, {'id': 'blastwave', 'need': ['nova', 'aura'], 'only': None}, {'id': 'dnova', 'need': ['nova', 'knock'], 'only': None}, {'id': 'inferno', 'need': ['aura', 'armor'], 'only': None}, {'id': 'deadeye', 'need': ['crit', 'claw'], 'only': None}, {'id': 'iron', 'need': ['armor', 'heart'], 'only': None}, {'id': 'harvest', 'need': ['exp', 'magnet'], 'only': None}, {'id': 'oBig', 'need': ['range', 'claw'], 'only': 'octo'}, {'id': 'oReso', 'need': ['knock', 'speed'], 'only': 'octo'}, {'id': 'oDrain', 'need': ['exp', 'heart'], 'only': 'octo'}, {'id': 'spore', 'need': ['shard', 'spread'], 'only': 'snail'}, {'id': 'snare', 'need': ['sticky', 'knock'], 'only': 'snail'}, {'id': 'mark', 'need': ['range', 'crit'], 'only': 'archer'}, {'id': 'gust', 'need': ['kite', 'move'], 'only': 'archer'}, {'id': 'blaze', 'need': ['flameA', 'flameB'], 'only': 'chimera'}, {'id': 'gaze', 'need': ['dreamA', 'dreamB'], 'only': 'chimera'}, {'id': 'regen', 'need': ['scale', 'heart'], 'only': 'lizard'}, {'id': 'pendulum', 'need': ['heavy', 'knock'], 'only': 'twins'}, {'id': 'vortex', 'need': ['whirl', 'move'], 'only': 'twins'}, {'id': 'quake', 'need': ['smash', 'knock'], 'only': 'lizard'}]
+# 진화 갈림길: 위에서부터 열려 있는 것
+ROUTE_PREF = {'wolf': ['abyss', 'crimson'], 'snail': ['lava', 'venom', 'bomb'], 'archer': ['elf', 'skel'], 'chimera': ['flame', 'wind', 'dream']}
+_SMART_PICK = """(G)=>{const P=G.P,c=G.choices,t=document.getElementById('levelTitle').textContent,SC=window.__SC,lv=id=>(P.up&&P.up[id])|0;
+ if(t.indexOf('갈림길')>=0){const R=window.__routes||[];let i=-1;for(const r of R){i=c.findIndex(u=>u.key===r&&!u.locked);if(i>=0)break}if(i<0)i=c.findIndex(u=>!u.locked);return Math.max(0,i)}
+ const SY=window.__SY||[];let best=-1e9,bi=0;
+ c.forEach((u,k)=>{if(u.locked)return;const id=u.id||u.key;let s=(SC[id]!==undefined?SC[id]:30);
+  for(const y of SY){if(y.only&&y.only!==P.char)continue;if(!y.need||y.need.indexOf(id)<0||lv(y.id))continue;const v=SC[y.id]||40;if(v<50)continue;
+   const o=y.need.find(n=>n!==id);s+=lv(o)>0?v*0.35:v*0.1;if(lv(id)>=1&&lv(id)<3)s+=v*0.15}
+  if(lv(id)>=4)s-=15;if((id==='heart'||id==='guard'||id==='armor')&&P.lvl>=12&&!lv(id))s+=18;
+  if(s>best){best=s;bi=k}});return bi}"""
+
+
+def _fight(char, boss, seed, L):
+    o = "{seed:%d,L:%d,T:20,sp:0,hold:0,boss:true,char:'%s',bk:'%s',tier:%d}" % (seed, L, char, boss, BOSS_TIER.get(boss, 0))
+    st = _EP3_SETUP
+    for a, b in [("S.chars.wolf=true;", "for(const c in S.chars)S.chars[c]=true;S.diff.max=Math.max(S.diff.max|0,o.tier);"),
+                 ("S.diff.sel=0;", "S.diff.sel=o.tier;"),
+                 ("G.startGame('wolf')", "G.startGame(o.char)"),
+                 ("P.bossK='monkey'", "P.bossK=o.bk"),
+                 ("G.raiseCastle();G.enterArena();", "G.raiseCastle();G.enterArena();await new Promise(r=>setTimeout(r,6000));"),
+                 ("window.__pick=(" + _EP3_PICK + ")", "window.__pick=(" + _SMART_PICK + ")"),
+                 ("window.__pri=o.pri;window.__route=o.route;", "window.__SC=%s;window.__SY=%s;window.__routes=%s;" % (json.dumps(PICK_SCORE), json.dumps(SYN_RECIPE), json.dumps(ROUTE_PREF.get(char, []))))]:
+        assert a in st, a
+        st = st.replace(a, b, 1)
+    step = _EP4_STEP.replace("window.__f++;", "window.__f++;window.__vt=a.t*1000;", 1).replace(
+        " if(G.state==='dead'){", " if(G.state==='win'){G.tick(a.dt);G.render&&G.render();return 'play'}\n if(G.state==='dead'){", 1)
+    meta = _EP3_META.replace("picks:", "syn:Object.keys(P.up||{}).filter(k=>(window.__SY||[]).some(y=>y.id===k)),route:P.route||'',char:P.char,picks:", 1)
+    return {'init': _SEED2 + _VCLOCK, 'setup': "()=>(" + st + ")(" + o + ")", 'step': step, 'meta': meta, 'settle': 3000}
+
+
+class _Scenes(dict):
+    def __missing__(self, k):
+        m = re.match(r'f_([a-z]+)_([a-z]+)_(\d+)_(\d+)$', k)
+        if not m:
+            raise KeyError(k)
+        sc = _fight(m.group(1), m.group(2), int(m.group(3)), int(m.group(4)))
+        self[k] = sc
+        return sc
+
+
+SCENES = _Scenes(SCENES)

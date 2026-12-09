@@ -41,6 +41,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Ep04Cover" component={ShockCover} width={1080} height={1920} fps={30} durationInFrames={1}
         defaultProps={{ face: "ep04_face.png", wolf: "ep04_wolf.png", badge: "2화", bossTag: "지하 1층 마왕 시점",
           title: ["지난번 그 먹이가", "Lv.30 찍고 옴"], hot: 1, tags: ["#마왕시점", "#복수전", "#인수인계"], wolfTag: "지난번 그 신입" } as ShockCoverProps} />
+      {/* 연재 틀(core/shorts/novel.py): 대본 파일에서 만든 props를 --props로 넘긴다 */}
+      <Composition id="Novel" component={NovelOverlay} width={1080} height={1920} fps={30}
+        durationInFrames={(ep04 as { total: number }).total} defaultProps={ep04 as unknown as NovelProps}
+        calculateMetadata={({ props }) => ({ durationInFrames: (props as unknown as { total: number }).total })} />
+      <Composition id="CoverNovel" component={NovelCover} width={1080} height={1920} fps={30} durationInFrames={1}
+        defaultProps={{ bg: "ep03_cover_bg.png", wolf: "ep03_wolf.png", badge: "1화", bossTag: "", title: [""], hot: 0, tags: [], wolfTag: "" } as NovelCoverProps} />
+      <Composition id="CoverShock" component={ShockCover} width={1080} height={1920} fps={30} durationInFrames={1}
+        defaultProps={{ face: "ep04_face.png", wolf: "ep04_wolf.png", badge: "2화", bossTag: "", title: [""], hot: 0, tags: [], wolfTag: "" } as ShockCoverProps} />
     </>
   );
 };
