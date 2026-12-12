@@ -33,7 +33,7 @@ for p in PICK[2:]:                          # 레벨업 3~12: 고른 직후 14�
 sh(1040, 1100)                              # 다 갖춘 뒤 몰아 잡기
 sh(DEAD_A - 50, DEAD_A + 10)                # 막바지: 위 판 쓰러짐
 sh(DEAD_A + 10, DEAD_A + 50)                # 끝 화면 밑 (게임 결과 창이 +52에 떠서 그 전에 끊고 멈춰 둠)
-shots[-1]['pad'] = 16
+shots[-1]['pad'] = 46   # 끝 화면 1.5초 이상(pyeon-shorts 3절 7번, 2026-12-12)
 
 edl = {'fps': 30, 'top': 'out/hell-survive/build_a', 'bottom': 'out/hell-survive/build_b', 'shots': shots}
 os.makedirs(f'{ROOT}/out/ep2b', exist_ok=True)
@@ -98,7 +98,7 @@ ov = {
         {'from': starts[-2] + (DEAD_A - shots[-2]['a']) + 2, 'dur': 26, 'text': f"B는 살아남음 · 처치 {B[src[-1]]['kills']}"},
     ],
     'cuts': [{'at': starts[6], 'text': '레벨업 3 → 12'}, {'at': starts[-2], 'text': f"{shots[-2]['a'] // 30}초 지점"}],
-    'end': {'from': starts[-1] + 19, 'title': ['먹이에서', '마왕까지'], 'sub': '웹 데모 · preytodemonlord.org'},
+    'end': {'from': starts[-1] + 19, 'title': ['먹이에서', '마왕까지'], 'sub': ''}   # 데모 주소는 빼 둠(사용자 2026-12-12),
 }
 # 카드 위치: 레벨업 1·2에서 고른 카드가 몇 번째였는지 (화면 확인값, 0부터)
 POS = json.load(open(f'{ROOT}/out/ep2b/pos.json')) if os.path.exists(f'{ROOT}/out/ep2b/pos.json') else {}
