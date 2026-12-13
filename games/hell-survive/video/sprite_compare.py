@@ -9,6 +9,10 @@ ap = argparse.ArgumentParser(); ap.add_argument('old'); ap.add_argument('new'); 
 ap.add_argument('--scale', type=int, default=3); ap.add_argument('--hold', type=float, default=0.6); ap.add_argument('--loops', type=int, default=2)
 o = ap.parse_args()
 sheets = [Image.open(o.old).convert('RGBA'), Image.open(o.new).convert('RGBA')]
+# 칸 크기는 시트 폭/8. 두 시트가 같은 크기로 보이게 정수 배율을 따로 잡는다(예: 147칸 ×6 = 294칸 ×3)
+cells = [(sh_.width // 8, sh_.height // 5) for sh_ in sheets]
+scales = [CW * o.scale // cw for cw, _ in cells]
+assert all(cw * k == CW * o.scale for (cw, _), k in zip(cells, scales)), '정수 배율로 맞지 않음'
 font = ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', 40)
 BG, INK, SUB = (22, 13, 18), (240, 232, 224), (224, 56, 76)
 seq = []   # 영상 프레임마다 (줄, 칸)
@@ -30,8 +34,8 @@ cache = {}
 for r, c in seq:
     if (r, c) not in cache:
         im = base.copy()
-        for s, y in zip(sheets, ys):
-            cell = s.crop((c * CW, r * CH, c * CW + CW, r * CH + CH)).resize((sw, sh), Image.NEAREST)
+        for s, y, (cw, ch), k in zip(sheets, ys, cells, scales):
+            cell = s.crop((c * cw, r * ch, c * cw + cw, r * ch + ch)).resize((cw * k, ch * k), Image.NEAREST)
             im.paste(cell, (x0, y), cell)
         cache[(r, c)] = im.tobytes()
     p.stdin.write(cache[(r, c)])
