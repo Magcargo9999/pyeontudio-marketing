@@ -426,7 +426,25 @@ _SMART_PICK = """(G)=>{const P=G.P,c=G.choices,t=document.getElementById('levelT
   if(s>best){best=s;bi=k}});return bi}"""
 
 
-def _fight(char, boss, seed, L):
+# 영상용 빌드 지정(장면 이름 끝 _b<이름>). 목표 조합·진화 루트·점수 덮어쓰기
+BUILDS = {
+    # 달팽이 장판 폭발: 용암 루트, 용암 흔적 위에서 죽은 적이 터지는 부패(용암) 폭발 + 독가시(용암 파편) 웅덩이로 장판을 깔고, 끓는 용암·끈적한 용암으로 키움 (2026-12-15 사용자)
+    'lava': {'routes': ['lava'], 'targets': ['corpse', 'spore', 'deadeye'],
+             'score': {'magma': 290, 'sticky': 280, 'spread': 270, 'range': 120, 'claw': 120, 'shard': 120},
+             'pre': 'P.lavaT=4;'},
+    # 위와 같고 칼날·낙뢰 카드를 빼서 피해를 용암탄·장판·파편 쪽으로 몰기
+    'lavapure': {'routes': ['lava'], 'targets': ['spore', 'corpse', 'deadeye'],
+                 'score': {'magma': 290, 'sticky': 280, 'spread': 270, 'range': 120, 'claw': 120, 'shard': 200, 'blade': 0, 'thunder': 0, 'orb': 5, 'nova': 5, 'aura': 5},
+                 'pre': 'P.lavaT=4;', 'ban': ['bstorm', 'forge', 'tstorm', 'blastwave', 'fireBone']},   # 용암 루트 해금 조건(용암 지대 4초)을 채운 상태로 시작 — 캐릭터 전부 해금과 같은 촬영용 설정
+}
+
+
+def _fight(char, boss, seed, L, build=None):
+    bd = BUILDS.get(build, {})
+    sc_ = dict(PICK_SCORE, **bd.get('score', {}))
+    sc_.update({k: -500 for k in bd.get('ban', [])})   # 조합 카드가 떠도 안 고름
+    routes_ = bd.get('routes', ROUTE_PREF.get(char, []))
+    tg_ = bd.get('targets', TARGETS_CHAR.get(char, []) + TARGETS_BASE)
     o = "{seed:%d,L:%d,T:20,sp:0,hold:0,boss:true,char:'%s',bk:'%s',tier:%d}" % (seed, L, char, boss, BOSS_TIER.get(boss, 0))
     st = _EP3_SETUP
     for a, b in [("S.chars.wolf=true;", "for(const c in S.chars)S.chars[c]=true;S.diff.max=Math.max(S.diff.max|0,o.tier);"),
@@ -435,9 +453,11 @@ def _fight(char, boss, seed, L):
                  ("P.bossK='monkey'", "P.bossK=o.bk"),
                  ("G.raiseCastle();G.enterArena();", "G.raiseCastle();G.enterArena();await new Promise(r=>setTimeout(r,6000));"),
                  ("window.__pick=(" + _EP3_PICK + ")", "window.__pick=(" + _SMART_PICK + ")"),
-                 ("window.__pri=o.pri;window.__route=o.route;", "window.__SC=%s;window.__SY=%s;window.__routes=%s;window.__TG=%s;" % (json.dumps(PICK_SCORE), json.dumps(SYN_RECIPE), json.dumps(ROUTE_PREF.get(char, [])), json.dumps(TARGETS_CHAR.get(char, []) + TARGETS_BASE)))]:
+                 ("window.__pri=o.pri;window.__route=o.route;", "window.__SC=%s;window.__SY=%s;window.__routes=%s;window.__TG=%s;" % (json.dumps(sc_), json.dumps(SYN_RECIPE), json.dumps(routes_), json.dumps(tg_)))]:
         assert a in st, a
         st = st.replace(a, b, 1)
+    if bd.get('pre'):
+        st = st.replace("const P=G.P;let g=0;", "const P=G.P;let g=0;" + bd['pre'], 1)
     step = _EP4_STEP.replace("window.__f++;", "window.__f++;window.__vt=a.t*1000;", 1).replace(
         " if(G.state==='dead'){", " if(G.state==='win'){G.tick(a.dt);G.render&&G.render();return 'play'}\n if(G.state==='dead'){", 1)
     meta = _EP3_META.replace("picks:", "syn:Object.keys(P.up||{}).filter(k=>(window.__SY||[]).some(y=>y.id===k)),route:P.route||'',char:P.char,picks:", 1)
@@ -446,14 +466,19 @@ def _fight(char, boss, seed, L):
 
 class _Scenes(dict):
     def __missing__(self, k):
-        m = re.match(r'f_([a-z]+)_([a-z]+)_(\d+)_(\d+)(?:_s(\d+))?$', k)   # 끝에 _s<n>: 앞 n프레임은 찍지 않음(게임만 진행)
+        m = re.match(r'f_([a-z]+)_([a-z]+)_(\d+)_(\d+)(?:_b([a-z]+))?(?:_s(\d+))?$', k)   # _b<빌드>: BUILDS, _s<n>: 앞 n프레임은 찍지 않음
         if not m:
             raise KeyError(k)
-        sc = _fight(m.group(1), m.group(2), int(m.group(3)), int(m.group(4)))
-        if m.group(5):
-            sc = dict(sc, skip=[[0, int(m.group(5))]])
+        sc = _fight(m.group(1), m.group(2), int(m.group(3)), int(m.group(4)), m.group(5))
+        if m.group(6):
+            sc = dict(sc, skip=[[0, int(m.group(6))]])
         self[k] = sc
         return sc
 
 
 SCENES = _Scenes(SCENES)
+
+# 연재 3화(시즌 1 기획서): 달팽이 용암 장판 빌드 Lv.50, 판 f_snail_monkey_4_50_blavapure (v10.99 빌드, 01:41 승리 · 체력 93/255)
+# 찍는 구간만 남기고 건너뜀(마왕방 다시 입장 뒤 10초부터 · 중간 3곳 · 끝과 결과 창)
+SCENES['ep05_snail'] = dict(SCENES['f_snail_monkey_4_50_blavapure'],
+                            skip=[[0, 300], [420, 900], [1020, 1500], [1620, 1980], [2100, 2640]])
