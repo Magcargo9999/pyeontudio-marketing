@@ -334,11 +334,12 @@ _BOT_MOVE = """(G,P,j)=>{const ch=P.char||'wolf';const atkR=P.rng||120;const hpR
   if(TL.length){if(inTele(P.x+cx*spd*0.25,P.y+cy*spd*0.25))sc-=60;if(inTele(P.x+cx*spd*0.5,P.y+cy*spd*0.5))sc-=25}
   if(k<8){if(ne){const dx=ne.x-P.x,dy=ne.y-P.y,d=nd||1;const err=Math.max(-1,Math.min(1,(d-want)/90));sc+=err*(cx*dx/d+cy*dy/d)*6}
    if(it){sc+=(cx*(it.x-P.x)+cy*(it.y-P.y))/itd*(it.type==='heal'?(hpR<0.6?9:4):3)}
-   if(ne&&nd<want*1.3){const tx=-(ne.y-P.y)/(nd||1),ty=(ne.x-P.x)/(nd||1);const sg=(Math.floor((G.gt||0)/7)%2)?1:-1;sc+=(cx*tx+cy*ty)*sg*1.2}
+   if(window.__OR&&G.boss){const B=G.boss,dx=B.x-P.x,dy=B.y-P.y,d=Math.hypot(dx,dy)||1,R=window.__OR;sc+=(cx*(-dy/d)+cy*(dx/d))*4;sc+=Math.max(-1,Math.min(1,(d-R)/80))*(cx*dx/d+cy*dy/d)*5}
+   else if(ne&&nd<want*1.3){const tx=-(ne.y-P.y)/(nd||1),ty=(ne.x-P.x)/(nd||1);const sg=(Math.floor((G.gt||0)/7)%2)?1:-1;sc+=(cx*tx+cy*ty)*sg*1.2}
    if(G.arena&&P.y>(window.__exitY||1e9)-160)sc-=cy*8}else sc-=1.0;
   if(sc>bs){bs=sc;bx=cx;by=cy}}
  j.on=!(bx===0&&by===0);j.x=bx;j.y=by;
- if(P.skill&&P.skT<=0&&(near>=5||hpR<0.4)&&G.cast)G.cast()}"""
+ if(P.skill&&P.skT<=0&&(near>=5||hpR<0.4||window.__OR)&&G.cast)G.cast()}"""
 _EP4_STEP = _EP3_STEP.replace(
     " if(G.arena&&B){const w=a.t*0.7,tx=B.x+Math.cos(w)*260-P.x,ty=B.y+Math.sin(w)*150-90-P.y;const m=Math.hypot(tx,ty)||1;j.on=m>8;j.x=tx/m*Math.min(1,m/40);j.y=ty/m*Math.min(1,m/40)}",
     " if(G.arena&&B){(" + _BOT_MOVE + ")(G,P,j)}")
@@ -423,6 +424,7 @@ _SMART_PICK = """(G)=>{const P=G.P,c=G.choices,t=document.getElementById('levelT
   if(ti<0&&s<300){for(const y of SY){if(y.only&&y.only!==P.char)continue;if(!y.need||y.need.indexOf(id)<0||lv(y.id))continue;const v=SC[y.id]||40;if(v<50)continue;
    const o=y.need.find(n=>n!==id);s+=lv(o)>0?v*0.35:v*0.1;if(lv(id)>=1&&lv(id)<3)s+=v*0.15}
    if(lv(id)>=4)s-=15;if((id==='heart'||id==='guard'||id==='armor')&&P.lvl>=12&&!lv(id))s+=18}
+  if((window.__ONCE||[]).indexOf(id)>=0&&lv(id)>=1)s=Math.min(s,50);
   if(s>best){best=s;bi=k}});return bi}"""
 
 
@@ -432,6 +434,16 @@ BUILDS = {
     'lava': {'routes': ['lava'], 'targets': ['corpse', 'spore', 'deadeye'],
              'score': {'magma': 290, 'sticky': 280, 'spread': 270, 'range': 120, 'claw': 120, 'shard': 120},
              'pre': 'P.lavaT=4;'},
+    # 장판 딜 위주(사용자 2026-12-16): 장판 피해·크기·지속 + 공격력 + 이속 + 배리어, 마왕 둘레를 일정 거리로 돌며 장판을 깔고 스킬(용암 대분출)은 쿨마다
+    'lavaring': {'routes': ['lava'], 'targets': ['spore', 'iron'],
+                 'score': {'magma': 300, 'sticky': 300, 'spread': 300, 'claw': 290, 'guard': 285, 'move': 260, 'shard': 220, 'heart': 150, 'armor': 150,
+                           'range': 90, 'crit': 40, 'speed': 60, 'blade': 0, 'thunder': 0, 'orb': 5, 'nova': 5, 'aura': 5, 'ignite': 20, 'freeze': 5},
+                 'pre': 'P.lavaT=4;window.__OR=200;', 'ban': ['bstorm', 'forge', 'tstorm', 'blastwave', 'fireBone', 'deadeye', 'shock', 'glacier']},
+    # lavaring 수정: 방어 조합(철벽) 목표를 빼고 방어막은 1장만, 도는 거리 260
+    'lavaringb': {'routes': ['lava'], 'targets': ['spore'],
+                  'score': {'magma': 300, 'sticky': 300, 'spread': 300, 'claw': 290, 'guard': 285, 'move': 200, 'shard': 220, 'heart': 60, 'armor': 60,
+                            'range': 90, 'crit': 40, 'speed': 60, 'blade': 0, 'thunder': 0, 'orb': 5, 'nova': 5, 'aura': 5, 'ignite': 20, 'freeze': 5},
+                  'pre': 'P.lavaT=4;window.__OR=260;window.__ONCE=["guard","move"];', 'ban': ['bstorm', 'forge', 'tstorm', 'blastwave', 'fireBone', 'deadeye', 'shock', 'glacier', 'iron']},
     # 위와 같고 칼날·낙뢰 카드를 빼서 피해를 용암탄·장판·파편 쪽으로 몰기
     'lavapure': {'routes': ['lava'], 'targets': ['spore', 'corpse', 'deadeye'],
                  'score': {'magma': 290, 'sticky': 280, 'spread': 270, 'range': 120, 'claw': 120, 'shard': 200, 'blade': 0, 'thunder': 0, 'orb': 5, 'nova': 5, 'aura': 5},
