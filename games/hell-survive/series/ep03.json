@@ -1,0 +1,227 @@
+{
+ "game": "hell-survive",
+ "no": 3,
+ "name": "인수인계서를 반쯤 썼다",
+ "note": "판 ep05_snail = f_snail_monkey_8_30_blavatight (v11.02, Lv.30, 촬영용 용암 피해 계수 +400%, 사실은 facts.md 연재 3화 최종 판). 캡처 780프레임, 처치 608, 결과 창 684~",
+ "viewer": {
+  "ep": "#003",
+  "epTitle": "느린 신입",
+  "pov": "지하 1층 마왕 시점",
+  "portrait": "ep03_monkey.png",
+  "top": 760
+ },
+ "sources": {
+  "B": "out/hell-survive/ep05_snail"
+ },
+ "shots": [
+  {
+   "src": "B",
+   "a": 0,
+   "b": 66,
+   "crop": {
+    "pair": true,
+    "y": 860
+   },
+   "lines": [
+    {
+     "at": -12,
+     "page": 0,
+     "kind": "line",
+     "text": "인수인계서를 반쯤 썼다."
+    },
+    {
+     "at": 12,
+     "page": 0,
+     "kind": "sys",
+     "text": "[알림] 신입 먹이가 내려왔습니다",
+     "sub": "달팽이 · Lv.30"
+    },
+    {
+     "at": 46,
+     "page": 0,
+     "kind": "sys",
+     "text": "[원숭이 마왕] 남은 체력 {hp:B:48}%"
+    }
+   ]
+  },
+  {
+   "src": "B",
+   "a": 66,
+   "b": 186,
+   "crop": {
+    "pair": true,
+    "y": 860
+   },
+   "lines": [
+    {
+     "at": 2,
+     "page": 1,
+     "kind": "line",
+     "text": "달팽이는 느리다."
+    },
+    {
+     "at": 28,
+     "page": 1,
+     "kind": "line",
+     "text": "그래서 안 피한다."
+    },
+    {
+     "at": 46,
+     "page": 1,
+     "kind": "log",
+     "text": "끈적한 용암",
+     "sub": "×5"
+    },
+    {
+     "at": 58,
+     "page": 1,
+     "kind": "log",
+     "text": "용암 강화",
+     "sub": "×5"
+    },
+    {
+     "at": 80,
+     "page": 1,
+     "kind": "line",
+     "text": "기어 다니면서 깐다."
+    }
+   ]
+  },
+  {
+   "src": "B",
+   "a": 270,
+   "b": 400,
+   "crop": {
+    "pair": true,
+    "y": 860
+   },
+   "lines": [
+    {
+     "at": 2,
+     "page": 2,
+     "kind": "line",
+     "text": "바닥이 전부 용암이다."
+    },
+    {
+     "at": 44,
+     "page": 2,
+     "kind": "big",
+     "text": "내 방인데."
+    },
+    {
+     "at": 92,
+     "page": 2,
+     "kind": "sys",
+     "text": "[원숭이 마왕] 남은 체력 {hp:B:390}%"
+    }
+   ]
+  },
+  {
+   "src": "B",
+   "a": 520,
+   "b": 612,
+   "crop": {
+    "pair": true,
+    "y": 860
+   },
+   "lines": [
+    {
+     "at": 2,
+     "page": 3,
+     "kind": "line",
+     "text": "괜찮다. 아직 {hp:B:520}%다."
+    },
+    {
+     "at": 34,
+     "page": 3,
+     "kind": "big",
+     "text": "또 터진다."
+    },
+    {
+     "at": "win",
+     "page": 4,
+     "kind": "sys",
+     "text": "[원숭이 마왕이 쓰러졌습니다]"
+    }
+   ]
+  },
+  {
+   "src": "B",
+   "a": 612,
+   "b": 679,
+   "crop": {
+    "pair": true,
+    "y": 860
+   },
+   "lines": [
+    {
+     "at": 14,
+     "page": 4,
+     "kind": "line",
+     "text": "두 번 연속이다."
+    },
+    {
+     "at": 38,
+     "page": 4,
+     "kind": "big",
+     "text": "은퇴해야 되나."
+    }
+   ],
+   "pad": 24
+  },
+  {
+   "src": "B",
+   "a": 690,
+   "b": 716,
+   "crop": [
+    1380,
+    500
+   ],
+   "pad": 50,
+   "lines": [
+    {
+     "at": 4,
+     "page": 5,
+     "kind": "sys",
+     "text": "전적 1승 2패"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "at": 24,
+  "next": "다음 신입 · 키메라",
+  "title": [
+   "먹이에서",
+   "마왕까지"
+  ],
+  "sub": "인디 게임 · 개발 중"
+ },
+ "cover": {
+  "comp": "CoverNovel",
+  "props": {
+   "bg": "ep05_cover_bg.png",
+   "wolf": "ep05_snail.png",
+   "badge": "3화",
+   "bossTag": "지하 1층 마왕 시점",
+   "title": [
+    "지하 1층 마왕인데",
+    "신입 달팽이가",
+    "내 방을 녹였다"
+   ],
+   "hot": 2,
+   "tags": [
+    "#보스시점",
+    "#은퇴각",
+    "#인수인계"
+   ],
+   "wolfTag": "신입 (Lv.30)"
+  }
+ },
+ "youtube_cover_sec": 0.4,
+ "caption": {
+  "instagram": "지하 1층 마왕 시점 3화.\n이번 신입은 달팽이. 느려서 안 피하고, 기어 다니면서 바닥을 용암으로 깐다.\n\n웹 데모는 프로필 링크에서.\n\n#인디게임 #뱀서라이크 #로그라이크 #픽셀아트 #게임개발",
+  "tiktok": "지하 1층 마왕인데 신입 달팽이가 내 방을 녹였다 3화\n\n#인디게임 #뱀서라이크 #로그라이크 #픽셀아트 #게임추천",
+  "shorts_title": "신입 달팽이가 마왕 방을 용암으로 덮었다 #3"
+ }
+}

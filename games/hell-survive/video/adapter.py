@@ -449,6 +449,12 @@ BUILDS = {
                  'score': {'magma': 290, 'sticky': 280, 'spread': 270, 'range': 120, 'claw': 120, 'shard': 200, 'blade': 0, 'thunder': 0, 'orb': 5, 'nova': 5, 'aura': 5},
                  'pre': 'P.lavaT=4;', 'ban': ['bstorm', 'forge', 'tstorm', 'blastwave', 'fireBone']},   # 용암 루트 해금 조건(용암 지대 4초)을 채운 상태로 시작 — 캐릭터 전부 해금과 같은 촬영용 설정
 }
+# 촬영용 장판 피해 계수(P.trailD, 용암 흔적 피해에만 곱해짐) — 사용자 2026-12-17 "레벨 30까지만, 딜 계수 조정해서 잡게". 실제 게임 밸런스와 다름
+for _nm, _k in (('lavaringx', 2), ('lavaringy', 4), ('lavaringz', 7)):
+    BUILDS[_nm] = dict(BUILDS['lavaringb'], pre=BUILDS['lavaringb']['pre'] + 'P.trailD=(P.trailD||0)+%d;' % _k)
+# 장판이 보스 발밑에 깔리게: 도는 반경을 줄이고 흔적 크기(P.trailR)도 키운다 (같은 촬영용 설정)
+for _nm, _r, _k in (('lavatight', 110, 4), ('lavatightb', 150, 4), ('lavatightc', 110, 7), ('lavatightd', 150, 1), ('lavatighte', 150, 2)):
+    BUILDS[_nm] = dict(BUILDS['lavaringb'], pre='P.lavaT=4;window.__OR=%d;window.__ONCE=["guard","move"];P.trailD=(P.trailD||0)+%d;P.trailR=(P.trailR||0)+0.6;' % (_r, _k))
 
 
 def _fight(char, boss, seed, L, build=None):
@@ -490,7 +496,10 @@ class _Scenes(dict):
 
 SCENES = _Scenes(SCENES)
 
-# 연재 3화(시즌 1 기획서): 달팽이 용암 장판 빌드 Lv.50, 판 f_snail_monkey_4_50_blavapure (v10.99 빌드, 01:41 승리 · 체력 93/255)
-# 찍는 구간만 남기고 건너뜀(마왕방 다시 입장 뒤 10초부터 · 중간 3곳 · 끝과 결과 창)
-SCENES['ep05_snail'] = dict(SCENES['f_snail_monkey_4_50_blavapure'],
-                            skip=[[0, 300], [420, 900], [1020, 1500], [1620, 1980], [2100, 2640]])
+# 연재 3화(시즌 1 기획서): 달팽이 용암 빌드 Lv.30, 판 f_snail_monkey_8_30_blavatight (v11.02 빌드, 2026-12-17)
+# 사용자 "레벨 30까지만, 딜 계수 조정해서 잡게" → 촬영용 용암 피해 계수 +400%(P.trailD, 장판·용암탄에 같이 곱해짐) · 흔적 크기 +60% · 마왕 둘레 반경 110
+# 마왕 피해: 대분출 54% · 용암탄 43% · 장판 4% (장판은 게임이 마왕에게 12%만 들어가게 깎음). 남은 체력 160/287
+# meta에 rp = [달팽이 x, y, 마왕 x, y](카메라 기준, 1920 화면 단위) → pos.json
+SCENES['ep05_snail'] = dict(SCENES['f_snail_monkey_8_30_blavatight'])
+SCENES['ep05_snail']['meta'] = SCENES['ep05_snail']['meta'].replace(
+    "return {", "const _c=G.cam;return {rp:[Math.round(P.x-_c.x),Math.round(P.y-_c.y),B?Math.round(B.x-_c.x):null,B?Math.round(B.y-_c.y):null],", 1)
