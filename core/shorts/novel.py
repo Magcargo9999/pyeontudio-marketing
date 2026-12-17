@@ -17,7 +17,7 @@
      "lines": [{"at": 10, "kind": "line", "text": "Lv.30.", "page": 0},     # at = 이 컷 시작부터 프레임(음수 = 앞 컷 끝)
                {"at": "win+30", ...}]}                         # "win"/"dead" = 이 컷 원본에서 이기거나 쓰러진 프레임 기준
   ],
-  "end": {"at": 22, "next": "다음 화 · ...", "title": ["먹이에서", "마왕까지"], "sub": "웹 데모 · preytodemonlord.org"},  # at = 마지막 컷 기준
+  "end": {"at": 22, "next": "다음 화 · ...", "title": ["먹이에서", "마왕까지"], "sub": "1인 개발 중"},  # at = 마지막 컷 기준
   "cover": {"comp": "CoverShock" | "CoverNovel", "props": {...}},
   "caption": {"instagram": "...", "tiktok": "...", "shorts_title": "..."}
 }
