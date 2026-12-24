@@ -503,3 +503,38 @@ SCENES = _Scenes(SCENES)
 SCENES['ep05_snail'] = dict(SCENES['f_snail_monkey_8_30_blavatight'])
 SCENES['ep05_snail']['meta'] = SCENES['ep05_snail']['meta'].replace(
     "return {", "const _c=G.cam;return {rp:[Math.round(P.x-_c.x),Math.round(P.y-_c.y),B?Math.round(B.x-_c.x):null,B?Math.round(B.y-_c.y):null],", 1)
+
+
+# ── 개발 이야기 1편 「마왕 소리가 사실 트림이었다」 (2026-12-24) ─────────────────────
+# 도트 확인용 빌드(--dotcheck: 마왕 목록에서 바로 보스방, 체력 무한)로 찍는다. HELL_SURVIVE_BUILD=…/hell_survive_dotcheck.html
+#  v10.95(c76eb1f) = 트림·씹는 소리가 실제로 들어 있던 판, 지금 판 = 바뀐 소리
+# window.__D(G,B,P,f) = 장면마다 다른 연기(위치·체력). 마왕 체력만 맞춰 패턴을 부르고 패턴·그림·소리는 게임 그대로.
+_DEV_SETUP = """async (o)=>{const G=__G,S=G.SAVE;S.set.bgm=o.bgm||0;S.set.sfx=o.sfx===undefined?1:o.sfx;
+ document.querySelector('#etcBtn').click();await new Promise(r=>setTimeout(r,300));document.querySelector('#dotBtn').click();await new Promise(r=>setTimeout(r,300));
+ document.querySelector('#dotList .broB[data-b="'+o.bk+'"]').click();
+ for(let i=0;i<200;i++){if(G.state==='play'&&G.boss)break;await new Promise(r=>setTimeout(r,250))}
+ await new Promise(r=>setTimeout(r,o.wait||6000));window.__noRaf=1;__reseed(o.seed||7);window.__f=0;window.__mark={};
+ const pre=o.pre||0;for(let i=0;i<pre;i++){__D(G,G.boss,G.P,i-pre);G.P.inv=9;G.tick(1/30);if(G.state!=='play')break}
+ for(const n of document.querySelectorAll('body *')){const t=(n.childElementCount?'':n.textContent)||'';if(t.indexOf('마왕 목록')>=0)n.style.display='none'}
+ return [G.state,G.boss&&G.boss.st]}"""
+_DEV_STEP = """(a)=>{const G=__G,P=G.P,B=G.boss;window.__vt=a.t*1000;if(G.banner)G.banner.t=0;P.skillTipT=0;P.hp=P.max;P.inv=9;P.hitT=0;__D(G,B,P,window.__f);window.__f++;
+ if(G.state!=='play')return G.state;G.tick(a.dt);if(G.banner)G.banner.t=0;G.render();return 'play'}"""
+_DEV_META = "()=>{const G=__G,P=G.P,B=G.boss;return {st:B?B.st:'',an:B?B.an:'',bx:B?Math.round(B.x-G.cam.x):0,by:B?Math.round(B.y-G.cam.y):0,px:Math.round(P.x-G.cam.x),py:Math.round(P.y-G.cam.y),hp:B?B.hp/B.max:0}}"
+# 이독버섯: 늑대가 둘레를 돌아 웅덩이가 깔린 뒤, 마왕 아래에 서서 체력 70%를 넘기면 [독 역류]. 졸개는 치우고(화면 정리) 늑대 기본 공격은 멈춘다
+_D_TOX = """window.__D=(G,B,P,f)=>{const j=G.joy;if(!B)return;for(let i=G.enemies.length-1;i>=0;i--)if(G.enemies[i]!==B)G.enemies.splice(i,1);P.atkT=9;P.cd=9;P.at=9;
+ if(f<0){const c=window.__c0||(window.__c0={x:B.x,y:B.y});const w=f*0.05;B.hp=B.max;if(B.st!=='chase'&&B.st!=='recover'){B.st='chase';B.an='walk';B.stT=2;B.tele=[]}
+  j.on=true;const tx=c.x+Math.cos(w)*o_r-P.x,ty=c.y+Math.sin(w)*o_r*0.62-P.y,m=Math.hypot(tx,ty)||1;j.x=tx/m;j.y=ty/m;return}
+ j.on=false;if(f===0){B.st='chase';B.an='walk';B.stT=9;B.tele=[];P.x=B.x+o_dx;P.y=B.y+o_dy}
+ if(f>=o_at&&!window.__mark.r){B.st='chase';B.stT=9;B.tele=[];B.hp=B.max*0.69;window.__mark.r=f}}"""
+
+
+def _dev(bk, d, seed=7, pre=0, wait=6000, sfx=1, bgm=0):
+    return {'init': _SEED2 + _VCLOCK, 'step': _DEV_STEP, 'meta': _DEV_META, 'settle': 300,
+            'setup': "()=>{" + d + ";return (" + _DEV_SETUP + ")({bk:'%s',seed:%d,pre:%d,wait:%d,sfx:%s,bgm:%s})}" % (bk, seed, pre, wait, sfx, bgm)}
+
+
+def _tox(at=20, dx=0, dy=120, r=190, pre=900, seed=7):
+    return _dev('tox', _D_TOX.replace('o_dx', str(dx)).replace('o_dy', str(dy)).replace('o_at', str(at)).replace('o_r', str(r)), pre=pre, seed=seed)
+
+
+SCENES['dev1_tox'] = _tox()

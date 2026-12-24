@@ -1,0 +1,78 @@
+{
+ "tox6": {
+  "bk": "tox",
+  "zoom": 6,
+  "n": 115,
+  "pre": 900,
+  "D": "window.__D=(G,B,P,f)=>{const j=G.joy;if(!B)return;for(let i=G.enemies.length-1;i>=0;i--)if(G.enemies[i]!==B)G.enemies.splice(i,1);P.atkT=9;P.cd=9;P.at=9;\n if(f<0){const c=window.__c0||(window.__c0={x:B.x,y:B.y});const w=f*0.05;B.hp=B.max;if(B.st!=='chase'&&B.st!=='recover'){B.st='chase';B.an='walk';B.stT=2;B.tele=[]}\n  j.on=true;const tx=c.x+Math.cos(w)*190-P.x,ty=c.y+Math.sin(w)*190*0.62-P.y,m=Math.hypot(tx,ty)||1;j.x=tx/m;j.y=ty/m;return}\n j.on=false;if(f===0){B.st='chase';B.an='walk';B.stT=9;B.tele=[];P.x=B.x+0;P.y=B.y+120}\n if(f>=4&&!window.__mark.r){B.st='chase';B.stT=9;B.tele=[];B.hp=B.max*0.69;window.__mark.r=f}}",
+  "cam": "G.cam.x=B.x+14;G.cam.y=B.y-70-40.00"
+ },
+ "tox4": {
+  "bk": "tox",
+  "zoom": 4,
+  "n": 70,
+  "pre": 900,
+  "D": "window.__D=(G,B,P,f)=>{const j=G.joy;if(!B)return;for(let i=G.enemies.length-1;i>=0;i--)if(G.enemies[i]!==B)G.enemies.splice(i,1);P.atkT=9;P.cd=9;P.at=9;\n if(f<0){const c=window.__c0||(window.__c0={x:B.x,y:B.y});const w=f*0.05;B.hp=B.max;if(B.st!=='chase'&&B.st!=='recover'){B.st='chase';B.an='walk';B.stT=2;B.tele=[]}\n  j.on=true;const tx=c.x+Math.cos(w)*190-P.x,ty=c.y+Math.sin(w)*190*0.62-P.y,m=Math.hypot(tx,ty)||1;j.x=tx/m;j.y=ty/m;return}\n j.on=false;if(f===0){B.st='chase';B.an='walk';B.stT=9;B.tele=[];P.x=B.x+0;P.y=B.y+120}\n if(f>=4&&!window.__mark.r){B.st='chase';B.stT=9;B.tele=[];B.hp=B.max*0.69;window.__mark.r=f}}",
+  "cam": "G.cam.x=B.x;G.cam.y=B.y-50-60.00"
+ },
+ "tox8": {
+  "bk": "tox",
+  "zoom": 8,
+  "n": 80,
+  "pre": 900,
+  "D": "window.__D=(G,B,P,f)=>{const j=G.joy;if(!B)return;for(let i=G.enemies.length-1;i>=0;i--)if(G.enemies[i]!==B)G.enemies.splice(i,1);P.atkT=9;P.cd=9;P.at=9;\n if(f<0){const c=window.__c0||(window.__c0={x:B.x,y:B.y});const w=f*0.05;B.hp=B.max;if(B.st!=='chase'&&B.st!=='recover'){B.st='chase';B.an='walk';B.stT=2;B.tele=[]}\n  j.on=true;const tx=c.x+Math.cos(w)*190-P.x,ty=c.y+Math.sin(w)*190*0.62-P.y,m=Math.hypot(tx,ty)||1;j.x=tx/m;j.y=ty/m;return}\n j.on=false;if(f===0){B.st='chase';B.an='walk';B.stT=9;B.tele=[];P.x=B.x+0;P.y=B.y+120}\n if(f>=4&&!window.__mark.r){B.st='chase';B.stT=9;B.tele=[];B.hp=B.max*0.69;window.__mark.r=f}}",
+  "cam": "G.cam.x=B.x+26;G.cam.y=B.y-84-30.00"
+ },
+ "wolf8": {
+  "bk": "tox",
+  "zoom": 8,
+  "n": 60,
+  "pre": 900,
+  "D": "window.__D=(G,B,P,f)=>{const j=G.joy;if(!B)return;for(let i=G.enemies.length-1;i>=0;i--)if(G.enemies[i]!==B)G.enemies.splice(i,1);P.atkT=9;P.cd=9;P.at=9;\n if(f<0){const c=window.__c0||(window.__c0={x:B.x,y:B.y});const w=f*0.05;B.hp=B.max;if(B.st!=='chase'&&B.st!=='recover'){B.st='chase';B.an='walk';B.stT=2;B.tele=[]}\n  j.on=true;const tx=c.x+Math.cos(w)*190-P.x,ty=c.y+Math.sin(w)*190*0.62-P.y,m=Math.hypot(tx,ty)||1;j.x=tx/m;j.y=ty/m;return}\n j.on=false;if(f===0){B.st='chase';B.an='walk';B.stT=9;B.tele=[];P.x=B.x+0;P.y=B.y+120}\n if(f>=400&&!window.__mark.r){B.st='chase';B.stT=9;B.tele=[];B.hp=B.max*0.69;window.__mark.r=f}}",
+  "cam": "G.cam.x=P.x;G.cam.y=P.y-22-30.00"
+ },
+ "vft": {
+  "bk": "vft",
+  "zoom": 6,
+  "n": 50,
+  "max": 6000,
+  "D": "window.__D=(G,B,P,f)=>{if(!B)return;for(let i=G.enemies.length-1;i>=0;i--)if(G.enemies[i]!==B&&!G.enemies[i].part)G.enemies.splice(i,1);P.atkT=9;B.hp=B.max*0.8;const j=G.joy;const a=f*0.02;const tx=B.x+Math.cos(a)*150-P.x,ty=B.y+Math.sin(a)*110-P.y,m=Math.hypot(tx,ty)||1;j.on=m>14;j.x=tx/m;j.y=ty/m}",
+  "start": "B.st==='skull'",
+  "cam": "G.cam.x=B.x;G.cam.y=B.y-60-40.00"
+ },
+ "fw": {
+  "bk": "fw",
+  "zoom": 4,
+  "n": 45,
+  "max": 6000,
+  "D": "window.__D=(G,B,P,f)=>{if(!B)return;for(let i=G.enemies.length-1;i>=0;i--)if(G.enemies[i]!==B&&!G.enemies[i].part)G.enemies.splice(i,1);P.atkT=9;B.hp=B.max*0.6;const j=G.joy;const a=f*0.02;const tx=B.x+Math.cos(a)*150-P.x,ty=B.y+Math.sin(a)*110-P.y,m=Math.hypot(tx,ty)||1;j.on=m>14;j.x=tx/m;j.y=ty/m}",
+  "start": "B.st==='bite'",
+  "cam": "G.cam.x=B.x-10;G.cam.y=B.y-30-60.00"
+ },
+ "snk": {
+  "bk": "snk",
+  "zoom": 4,
+  "n": 45,
+  "max": 9000,
+  "D": "window.__D=(G,B,P,f)=>{if(!B)return;for(let i=G.enemies.length-1;i>=0;i--)if(G.enemies[i]!==B&&!G.enemies[i].part)G.enemies.splice(i,1);P.atkT=9;B.hp=B.max*0.6;const j=G.joy;const a=f*0.02;const tx=B.x+Math.cos(a)*150-P.x,ty=B.y+Math.sin(a)*110-P.y,m=Math.hypot(tx,ty)||1;j.on=m>14;j.x=tx/m;j.y=ty/m}",
+  "start": "B.st==='bite'",
+  "cam": "G.cam.x=B.x-10;G.cam.y=B.y-40-60.00"
+ },
+ "whl": {
+  "bk": "whl",
+  "zoom": 3,
+  "n": 45,
+  "max": 9000,
+  "D": "window.__D=(G,B,P,f)=>{if(!B)return;for(let i=G.enemies.length-1;i>=0;i--)if(G.enemies[i]!==B&&!G.enemies[i].part)G.enemies.splice(i,1);P.atkT=9;B.hp=B.max*0.6;const j=G.joy;const a=f*0.02;const tx=B.x+Math.cos(a)*200-P.x,ty=B.y+Math.sin(a)*140-P.y,m=Math.hypot(tx,ty)||1;j.on=m>14;j.x=tx/m;j.y=ty/m}",
+  "start": "B.st==='bite'",
+  "cam": "G.cam.x=B.x;G.cam.y=B.y-40-80.00"
+ },
+ "now4": {
+  "bk": "tox",
+  "zoom": 4,
+  "n": 170,
+  "pre": 900,
+  "D": "window.__D=(G,B,P,f)=>{const j=G.joy;if(!B)return;for(let i=G.enemies.length-1;i>=0;i--)if(G.enemies[i]!==B)G.enemies.splice(i,1);P.atkT=9;P.cd=9;P.at=9;\n if(f<0){const c=window.__c0||(window.__c0={x:B.x,y:B.y});const w=f*0.05;B.hp=B.max;if(B.st!=='chase'&&B.st!=='recover'){B.st='chase';B.an='walk';B.stT=2;B.tele=[]}\n  j.on=true;const tx=c.x+Math.cos(w)*190-P.x,ty=c.y+Math.sin(w)*190*0.62-P.y,m=Math.hypot(tx,ty)||1;j.x=tx/m;j.y=ty/m;return}\n j.on=false;if(f===0){B.st='chase';B.an='walk';B.stT=9;B.tele=[];P.x=B.x+0;P.y=B.y+120}\n if(f>=4&&!window.__mark.r){B.st='chase';B.stT=9;B.tele=[];B.hp=B.max*0.69;window.__mark.r=f}}",
+  "cam": "G.cam.x=B.x;G.cam.y=B.y-50-60.00"
+ }
+}

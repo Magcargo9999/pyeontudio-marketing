@@ -8,6 +8,8 @@ import mob01 from "./mob01.json";
 import ep02b from "./ep02b.json";
 import ep03 from "./ep03.json";
 import ep04 from "./ep04.json";
+import dev1 from "./dev1.json";
+import { SoundOverlay, SoundProps } from "./SoundOverlay";
 import { NovelOverlay, NovelProps } from "./NovelOverlay";
 import { NovelCover, NovelCoverProps } from "./NovelCover";
 import { ShockCover, ShockCoverProps } from "./ShockCover";
@@ -29,6 +31,8 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={(ep03 as { total: number }).total} defaultProps={ep03 as unknown as NovelProps} />
       <Composition id="Ep04Overlay" component={NovelOverlay} width={1080} height={1920} fps={30}
         durationInFrames={(ep04 as { total: number }).total} defaultProps={ep04 as unknown as NovelProps} />
+      <Composition id="Dev1Overlay" component={SoundOverlay} width={1080} height={1920} fps={30}
+        durationInFrames={(dev1 as { total: number }).total} defaultProps={dev1 as unknown as SoundProps} />
       <Composition id="Ep02Cover" component={Cover} width={1080} height={1920} fps={30} durationInFrames={1}
         defaultProps={{ top: "ep02/top.png", bottom: "ep02/bottom.png", topTag: "불길 오라", bottomTag: "지옥의 심장 (체력 +16)",
           lines: [{ text: "체력 올렸는데" }, { text: "먼저 죽음", color: "#ff4d5e" }] } as CoverProps} />
